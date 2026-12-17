@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>저자 및 에이전시 정보 관리 — 아이피스(iPiS) 인세관리 V11 도움말</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #6ee7b7;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --indigo: #4338ca;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, .05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 14px 16px 72px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.container { max-width: 980px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+  color: #fff;
+  padding: 20px 22px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, .22);
+  margin-bottom: 14px;
+}
+.hero-path {
+  display: inline-block;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, .18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: .2px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.hero p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .92);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hero-stat {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, .22);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Sticky TOC */
+.toc-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(8px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .07);
+}
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toc-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+.toc-actions { display: flex; gap: 6px; align-items: center; }
+.toc-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.toc-btn:hover { background: #e2e8f0; }
+.toc-body { margin-top: 8px; }
+.toc-sticky.collapsed .toc-body { display: none; }
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.toc-links a {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all .15s;
+}
+.toc-links a:hover { background: #dbeafe; transform: translateY(-1px); }
+.toc-links a.walkthrough-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+  font-weight: 800;
+}
+.toc-links a.walkthrough-pill:hover { background: #d1fae5; }
+.toc-links a.example-pill {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fdba74;
+  font-weight: 800;
+}
+.toc-links a.example-pill:hover { background: #ffedd5; }
+.toc-links a.xref-pill {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #a5b4fc;
+  font-weight: 700;
+}
+.toc-links a.xref-pill:hover { background: #e0e7ff; }
+
+.search-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, .15); }
+.search-status { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* Sections */
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 118px;
+}
+section.card.highlight-jump {
+  animation: pulseBorder 1.8s ease;
+}
+@keyframes pulseBorder {
+  0% { box-shadow: 0 0 0 4px rgba(29, 78, 216, .35); border-color: #2563eb; }
+  100% { box-shadow: var(--shadow); border-color: var(--border); }
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid #eff6ff;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.back-top {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.back-top:hover { background: #e2e8f0; color: #0f172a; }
+
+.lead { margin: 0 0 12px; color: #334155; }
+
+/* Callouts */
+.callout {
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 10px 0 14px;
+  font-size: 13px;
+  border-left: 4px solid;
+}
+.callout.info { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
+.callout.tip { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.callout.warn { background: #fffbeb; border-color: #d97706; color: #92400e; }
+.callout.danger { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+.callout strong { font-weight: 800; }
+
+/* UI Element Table */
+.el-table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+table.el-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+}
+table.el-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+table.el-table td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+table.el-table tr:nth-child(even) td { background: #fafcff; }
+.cap {
+  display: inline-block;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.2px;
+}
+.badge-kind {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+.why-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #475569;
+  background: #f8fafc;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border-left: 3px solid #94a3b8;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+  font-family: Consolas, monospace;
+}
+
+/* Walkthrough Section */
+section.wt-box {
+  border-color: var(--emerald-border);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 110px);
+}
+section.wt-box .sec-head { border-bottom-color: #a7f3d0; }
+section.wt-box .sec-head h2 { color: #065f46; }
+.wt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wt-tab {
+  border: 1px solid #a7f3d0;
+  background: #ffffff;
+  color: #065f46;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+}
+.wt-tab:hover { background: #d1fae5; }
+.wt-tab.active { background: #047857; color: #fff; border-color: #047857; }
+.wt-card {
+  border: 1px solid #d1fae5;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.wt-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.wt-track-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.wt-track-basic { background: #dcfce7; color: #166534; }
+.wt-track-pro { background: #dbeafe; color: #1e40af; }
+.wt-track-fast { background: #fef9c3; color: #854d0e; }
+.wt-track-exc { background: #ffedd5; color: #9a3412; }
+.wt-card h3 { margin: 0; font-size: 14.5px; color: #0f172a; }
+.wt-goal { margin: 4px 0 10px; font-size: 12.8px; color: #475569; }
+ol.wt-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+ol.wt-steps li {
+  margin-bottom: 7px;
+  line-height: 1.65;
+}
+.wt-result {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px dashed #6ee7b7;
+  font-size: 12.5px;
+  color: #065f46;
+}
+
+/* Q&A Examples Section */
+section.qa-box {
+  border-color: var(--amber-border);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 110px);
+}
+section.qa-box .sec-head { border-bottom-color: #fde68a; }
+section.qa-box .sec-head h2 { color: #9a3412; }
+.qa-list { display: flex; flex-direction: column; gap: 10px; }
+.qa-card {
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.qa-q {
+  font-weight: 800;
+  color: #9a3412;
+  font-size: 13.8px;
+  margin-bottom: 6px;
+}
+.qa-a { color: #1e293b; font-size: 13px; }
+.qa-a p { margin: 4px 0; }
+.qa-formula {
+  margin-top: 6px;
+  padding: 7px 10px;
+  background: #fff7ed;
+  border-left: 3px solid #f97316;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #7c2d12;
+}
+
+/* Cross Reference Section */
+section.xref-box {
+  border-color: var(--indigo-border);
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100px);
+}
+section.xref-box .sec-head { border-bottom-color: #c7d2fe; }
+section.xref-box .sec-head h2 { color: #3730a3; }
+.xref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.xref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #c7d2fe;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .15s;
+}
+.xref-card:hover {
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, .12);
+  transform: translateY(-1px);
+}
+.xref-title {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #3730a3;
+}
+.xref-benefit {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+.xref-when {
+  font-size: 11.5px;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Floating Back-To-Top */
+.float-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  background: #1e3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, .35);
+  font-family: inherit;
+}
+.float-top:hover { background: #1d4ed8; }
+.hidden-by-filter { display: none !important; }
+mark.hl { background: #fef08a; padding: 0 2px; border-radius: 3px; }
+/* 초슬림 통합 헤더+목차 바 (기본 접힘 -> 본문 공간 극대화) */
+body { padding: 8px 12px 64px !important; }
+.toc-sticky {
+  padding: 7px 11px !important;
+  margin-bottom: 10px !important;
+  border-color: #bfdbfe !important;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%) !important;
+}
+.toc-brand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.toc-crumb {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.toc-form-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.toc-summary {
+  font-size: 12.2px;
+  color: #334155;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+section.card { padding: 14px 16px !important; margin-bottom: 11px !important; scroll-margin-top: 64px !important; }
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <nav id="tocBox" class="toc-sticky collapsed" aria-label="도움말 제목 및 목차">
+    <div class="toc-header">
+      <div class="toc-brand">
+        <span class="toc-crumb">인세관리V11 &gt; 저자 및 에이전시 정보 관리</span>
+        <span class="toc-form-name">📖 저자 및 에이전시 정보 관리</span>
+      </div>
+      <div class="toc-actions">
+        <button id="btnToggleToc" type="button" class="toc-btn" onclick="toggleToc()">📑 목차·요약 펼치기 ▾</button>
+      </div>
+    </div>
+    <div class="toc-body">
+      <p class="toc-summary">국내외 저자·번역가·삽화가·에이전시·원출판사의 기본 정보, 계좌, 원천징수·부가세 세무 기준, 보고서 발송 방법, 정산 주의사항을 한곳에서 관리하는 기준 정보 화면이에요.</p>
+      <div class="toc-links"><a href="#sec-overview" onclick="jumpToSection('sec-overview');return false;">① 화면 개요&#183;탭 구조</a><a href="#sec-search" onclick="jumpToSection('sec-search');return false;">② 검색&#183;툴바 버튼</a><a href="#sec-basic" onclick="jumpToSection('sec-basic');return false;">③ 1. 기본 정보</a><a href="#sec-tax" onclick="jumpToSection('sec-tax');return false;">④ 2. 계좌 및 세무 정보</a><a href="#sec-agency" onclick="jumpToSection('sec-agency');return false;">⑤ 3. 인세보고 사이트</a><a href="#sec-notice" onclick="jumpToSection('sec-notice');return false;">⑥ 4. 비고 및 주의사항</a><a class="walkthrough-pill" href="#sec-walkthrough" onclick="jumpToSection('sec-walkthrough');return false;">👣 따라하기</a><a class="example-pill" href="#sec-examples" onclick="jumpToSection('sec-examples');return false;">★ 예시를 통한 사용법</a><a class="xref-pill" href="#sec-xref" onclick="jumpToSection('sec-xref');return false;">🔗 연관 도움말</a></div>
+      <div class="search-row">
+        <input id="helpSearchInput" class="search-input" type="search" placeholder="🔍 이 도움말 안에서 캡션·컬럼·질문 검색 (예: 선인세, 상계, 원천세...)" oninput="runHelpSearch()" />
+        <span id="helpSearchStatus" class="search-status"></span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="sec-overview" class="card"><div class="sec-head"><h2>① 화면 개요 및 탭 &#183; 영역 구조</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">이 화면은 <strong>좌측 목록(저자 및 에이전시 목록)</strong>에서 대상을 고르면 <strong>우측 상세(저자/에이전시 상세 정보)</strong>가 단일 페이지 연속 스크롤로 열리는 구조예요. 상단의 4개 바로가기 버튼으로 원하는 구역으로 0.1초 만에 점프할 수 있어요.</p><div class="callout info"><strong>왜 저자와 에이전시를 한 화면에 함께 등록할까요?</strong> 출판 실무에서는 인세를 받는 상대방이 개인 저자일 수도, 법인 사업자일 수도, 해외 판권을 중개하는 에이전시나 원출판사일 수도 있어요. 모두 “계좌·세무·보고서 발송”이라는 동일한 속성을 가지므로 하나의 마스터로 통합해 계약·정산·지급 전 화면에서 누락 없이 연결되도록 설계했어요.</div><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">저자 및 에이전시 정보 관리 (탭)</span></td><td><span class="badge-kind">메인 탭</span></td><td>저자·에이전시 목록 조회와 상세 등록/수정을 수행하는 기본 작업 공간이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 메뉴 이름과 100% 동일한 이름을 써서 여러 창을 열어도 지금 어느 화면인지 한눈에 구분되게 했어요.</span></td><td>기본 진입 탭이며, 좌측 목록 행을 클릭하면 우측 상세에 즉시 로드돼요.</td></tr><tr><td><span class="cap">옵션 (탭)</span></td><td><span class="badge-kind">설정 탭</span></td><td>도움말 힌트 표시 방식(<strong>도움말 힌트 카드(권장)</strong> / <strong>간단한 기본 툴팁만</strong> / <strong>표시 안 함</strong>)을 개인 취향에 맞게 고르는 탭이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 업무 화면에 설정 버튼이 어지럽게 섞이지 않도록 별도 탭으로 분리했어요.</span></td><td>설정은 내 PC·계정에 자동 기억돼 다음 실행 때도 그대로 유지돼요.</td></tr><tr><td><span class="cap">&amp;1. 기본 정보 / &amp;2. 계좌 및 세무 정보 / &amp;3. 인세보고 사이트 / &amp;4. 비고 및 주의사항</span></td><td><span class="badge-kind">섹션 이동 버튼</span></td><td>우측 상세 영역의 4개 구역으로 스크롤을 즉시 이동하는 상단 고정 버튼이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 탭을 4개로 쪼개면 세무 정보를 보면서 이름을 확인하기 불편해서, 한 페이지 스크롤 + 빠른 점프 버튼 방식을 채택했어요.</span></td><td><kbd>Alt+1</kbd>~<kbd>Alt+4</kbd>로 마우스 없이 구역 간 이동이 가능해요.</td></tr><tr><td><span class="cap">저자 및 에이전시 목록 / ☰</span></td><td><span class="badge-kind">좌측 그리드</span></td><td>등록된 전체 저자·에이전시를 표로 보여줘요. 좌상단 <strong>☰</strong> 아이콘에서 열 선택·레이아웃 저장·엑셀 출력·인쇄를 열 수 있어요.<span class="why-note">💡 왜 이 캡션/기능인가요? 외부에 중복 메뉴 버튼을 두지 않고 그리드 좌상단 <strong>☰</strong> 하나로 모든 표 기능을 통일했어요.</span></td><td>행을 클릭하면 우측 상세가 열리며, 수정 중 다른 행을 클릭하면 저장 여부를 안내해요.</td></tr></tbody></table></div></section><section id="sec-search" class="card"><div class="sec-head"><h2>② 상단 검색 바 및 툴바 버튼 완전 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">상단 툴바의 모든 검색 필터와 기능 버튼은 단축키(<kbd>Alt+영문</kbd>)로도 조작할 수 있어요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">구분</span></td><td><span class="badge-kind">검색 콤보</span></td><td><strong>전체 / 개인 / 사업자 / 에이전시 / 원출판사</strong> 중 원하는 유형만 걸러서 조회해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 수백 명의 개인 저자 사이에서 에이전시만 빠르게 찾을 때 필수라서 맨 앞 필터로 배치했어요.</span></td><td>선택 즉시 또는 [조회(Q)] 클릭 시 목록이 갱신돼요.</td></tr><tr><td><span class="cap">검색어</span></td><td><span class="badge-kind">검색 입력칸</span></td><td>저자명·필명·상호·코드·연락처·이메일의 일부만 입력해도 초성·부분 일치로 찾아줘요.<span class="why-note">💡 왜 이 캡션/기능인가요? 정확한 풀네임을 모르더라도 “김인”이나 초성만으로 찾을 수 있게 스마트 검색을 적용했어요.</span></td><td><kbd>Enter</kbd> 키를 누르면 [조회(Q)] 버튼이 바로 실행돼요.</td></tr><tr><td><span class="cap">조회(&amp;Q)</span></td><td><span class="badge-kind">버튼 &#183; Alt+Q</span></td><td>선택한 [구분]과 [검색어] 조건으로 목록을 새로 불러와요.<span class="why-note">💡 왜 이 캡션/기능인가요? 아이피스 전 화면 공통 단축키 규칙(조회=Q)에 맞춰 어떤 화면에서도 손이 기억하도록 통일했어요.</span></td><td>DB 최신 상태를 다시 읽으므로 다른 담당자가 추가한 저자도 즉시 확인돼요.</td></tr><tr><td><span class="cap">신규(&amp;A)</span></td><td><span class="badge-kind">버튼 &#183; Alt+A</span></td><td>우측 입력칸을 모두 비우고 새 저자·에이전시 등록 모드로 전환해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 신규(Add=A) 단축키를 통일하고, 등록 중임을 놓치지 않도록 안내 배너(“신규 저자를 등록하는 중입니다...”)를 함께 띄워요.</span></td><td>기본값으로 [사용함 (활성 레코드)], 거주자·사업소득(3%)·지방소득세율(10%)이 자동 세팅돼요.</td></tr><tr><td><span class="cap">복사(&amp;R)</span></td><td><span class="badge-kind">버튼 &#183; Alt+R</span></td><td>현재 선택한 저자 정보를 그대로 복사한 새 등록 초안을 만들어요.<span class="why-note">💡 왜 이 캡션/기능인가요? 같은 해외 에이전시 소속 담당자나 동일 세무 조건의 공동저자를 반복 등록할 때 입력 시간을 80% 줄여줘요.</span></td><td>복사 직후 [저자 ID]는 “(복사 저장 시 자동 생성)”으로 초기화되며, 성명·계좌만 바꿔 [저장(S)]하면 돼요.</td></tr><tr><td><span class="cap">저장(&amp;S)</span></td><td><span class="badge-kind">버튼 &#183; Alt+S</span></td><td>작성하거나 수정한 상세 정보를 DB에 저장해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 필수 항목 누락이나 잘못된 세율 입력을 저장 직전에 검증해 정산 오류를 원천 차단해요.</span></td><td>저장 즉시 좌측 목록과 계약·정산·이체내역서 화면에 최신 정보가 반영돼요.</td></tr><tr><td><span class="cap">삭제(&amp;D)</span></td><td><span class="badge-kind">버튼 &#183; Alt+D</span></td><td>선택한 저자 레코드를 삭제해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 단, 이미 계약이나 정산 이력이 연결된 저자는 회계·세무 증빙 보존을 위해 삭제가 제한될 수 있어요.</span></td><td>과거 거래가 있는 저자는 삭제 대신 [사용 여부] 체크를 해제해 숨기는 것을 권장해요.</td></tr><tr><td><span class="cap">취소(&amp;C)</span></td><td><span class="badge-kind">버튼 &#183; Alt+C</span></td><td>작성·수정 중인 변경을 취소하거나 창을 닫아요.<span class="why-note">💡 왜 이 캡션/기능인가요? 실수로 고친 내용을 저장하지 않고 안전하게 되돌릴 수 있는 탈출구예요.</span></td><td>수정 중인 상태에서는 원복 확인을 거치므로 실수 데이터 유실을 막아줘요.</td></tr></tbody></table></div></section><section id="sec-basic" class="card"><div class="sec-head"><h2>③ [1. 기본 정보] 모든 항목 상세 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">저자·에이전시의 신원과 연락처, 사업자 등록 정보를 입력하는 구역이에요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">사용 여부 / 사용함 (활성 레코드)</span></td><td><span class="badge-kind">체크박스</span></td><td>현재 거래 중인 활성 저자인지 표시해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 과거 정산 이력이 남아 있어 삭제할 수 없는 저자를 목록·계약 선택 팝업에서 깔끔하게 걸러내기 위해 존재해요.</span></td><td>체크를 해제하면 과거 정산내역은 그대로 보존되면서 신규 계약 검색에서는 제외돼요.</td></tr><tr><td><span class="cap">저자 ID</span></td><td><span class="badge-kind">자동 읽기전용</span></td><td>시스템 내부에서 부여하는 고유 일련번호예요.<span class="why-note">💡 왜 이 캡션/기능인가요? 동명이인 저자가 있더라도 내부적으로 100% 정확히 구분하기 위한 불변 키예요.</span></td><td>사용자가 직접 입력하지 않으며, 저장 시 자동 생성돼요.</td></tr><tr><td><span class="cap">저자 코드</span></td><td><span class="badge-kind">텍스트</span></td><td>출판사 내부 관리 코드(예: <code>a00001</code>, <code>AG00001</code>)예요.<span class="why-note">💡 왜 이 캡션/기능인가요? 기존 아이피스 거래처 코드나 엑셀 관리번호와 매칭해 검색·이관할 때 쓰기 위해 유지해요.</span></td><td>신규 등록 시 자동 채번되며 필요하면 출판사 규칙대로 수정할 수 있어요.</td></tr><tr><td><span class="cap">저자/에이전시명</span></td><td><span class="badge-kind">필수 텍스트</span></td><td>계약서·인세보고서·이체내역서에 표시되는 공식 이름(필명 또는 상호)이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 개인 저자와 법인·에이전시 상호를 모두 담는 칸이라 “저자명” 대신 “저자/에이전시명”으로 명시했어요.</span></td><td>필수 입력이며, 동명이인이면 괄호로 구분(예: <code>김인세(번역)</code>)하면 혼선을 막을 수 있어요.</td></tr><tr><td><span class="cap">저자 구분</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>개인 / 사업자 / 에이전시 / 원출판사</strong> 중 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 유형에 따라 세금계산서(부가세), 에이전시 인세보고 사이트, 계약 화면의 중개에이전시 팝업 노출 대상이 달라져요.</span></td><td><strong>에이전시</strong>로 지정해야 계약 화면의 [에이전시] 선택 팝업 목록에 자동으로 나타나요.</td></tr><tr><td><span class="cap">분야</span></td><td><span class="badge-kind">콤보(직접입력)</span></td><td><strong>인세 / 번역인세 / 그림인세 / 일러스트인세 / 기획인세</strong> 등 역할 분야를 지정해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 저자 목록에서 번역가·삽화가만 골라보거나 역할별 정산 통계를 낼 때 유용해요.</span></td><td>목록에 없는 분야도 직접 타이핑해 저장할 수 있어요.</td></tr><tr><td><span class="cap">주민/사업자번호</span></td><td><span class="badge-kind">텍스트</span></td><td>개인은 주민등록번호(13자리), 사업자·법인은 사업자등록번호(10자리)를 입력해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 원천징수영수증·이체내역서·국세청 지급명세서 신고 및 기존 아이피스 거래처 자동 매칭의 핵심 키예요.</span></td><td>하이픈(-) 포함·미포함 모두 입력 가능하며, 국세청 신고 시 정확성이 매우 중요해요.</td></tr><tr><td><span class="cap">대표자명 / 담당자명 / 업태 / 종목</span></td><td><span class="badge-kind">사업자 전용</span></td><td>법인·개인사업자 또는 에이전시의 대표자, 실무 담당자, 세금계산서용 업태·종목이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 세금계산서 수취·검토나 에이전시 담당자 연락 시 별도 엑셀을 뒤지지 않도록 함께 보관해요.</span></td><td>개인 저자라면 비워 두어도 저장에 문제없어요.</td></tr><tr><td><span class="cap">연락처 1 / 연락처 2 / 주소</span></td><td><span class="badge-kind">연락처</span></td><td>휴대폰·사무실 전화번호와 우편물·원천징수영수증 발송 주소예요.<span class="why-note">💡 왜 이 캡션/기능인가요? 주 연락처와 비상 연락처를 분리해 담당자 부재 시에도 연락이 끊기지 않게 했어요.</span></td><td>우편발송 체크 시 인세보고서 봉투 주소 자료로 활용돼요.</td></tr></tbody></table></div></section><section id="sec-tax" class="card"><div class="sec-head"><h2>④ [2. 계좌 및 세무 정보] 세율&#183;계좌&#183;발송 완벽 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">여기에 입력한 계좌와 세율은 <strong>인세보고서(출력/메일)</strong>와 <strong>이체내역서 및 원천징수</strong>에 그대로 자동 연동돼요. 한 번만 정확히 맞춰 두면 매 분기 세금 계산을 손으로 할 필요가 없어요.</p><div class="callout warn"><strong>지방소득세율이 0.3%가 아니라 10%인 이유 (국고금관리법 제47조):</strong> 지방소득세는 지급 원금의 0.3%가 아니라, <strong>10원 미만 절사된 [소득세액]의 10%</strong>예요. 예를 들어 소득세가 27,270원이면 지방소득세는 2,727원 → 10원 미만 절사해 <strong>2,720원</strong>이 됩니다. 원금에 0.3%를 바로 곱하면 10원 단위 오차가 생기므로, 아이피스는 세법 그대로 <strong>소득세율 3% · 지방소득세율 10%</strong>로 표시·저장해요.</div><div class="callout info"><strong>세율 저장 표준 (0~100 백분율 통일):</strong> 화면에서 <code>3</code>을 입력하면 <code>3%</code>로 표시되고 DB에도 <code>3.0000</code> 그대로 저장돼요(<code>10% → 10.0000</code>).</div><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">거래 은행 / 계좌 번호 / 예금주</span></td><td><span class="badge-kind">계좌 3종</span></td><td>인세를 실제 송금할 은행·계좌번호·예금주명이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 이체내역서 은행 대량이체 엑셀 파일과 저자 인세보고서 하단 계좌 안내에 자동 인쇄돼요.</span></td><td>예금주가 저자명과 다를 때(가족·법인 계좌 등)는 반드시 실제 예금주명을 적고 [정산 주의사항]에도 메모해 두세요.</td></tr><tr><td><span class="cap">세금 부담 주체</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>저자 부담 (세전 금액)</strong> 또는 <strong>출판사 부담 (세후 금액)</strong>을 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 일반 계약은 세전 인세에서 세금을 떼고 주지만(저자 부담), 해외·특수 계약 중 “실수령액 보장(Gross-up)” 조건을 지원하기 위해 마련했어요.</span></td><td><strong>출판사 부담</strong> 선택 시 세후 실수령액을 보장하기 위해 세전 금액을 역산해 원천세를 산출해요.</td></tr><tr><td><span class="cap">거주자 구분</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>거주자</strong>(국내 183일 이상 거주) vs <strong>비거주자</strong>(해외 거주)를 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 소득세법상 거주자와 비거주자는 적용 소득유형과 원천징수 세율(3.3% vs 22% 또는 조세조약 10~15%)이 완전히 다르기 때문이에요.</span></td><td><strong>비거주자</strong>로 바꾸면 아래 [소득 유형] 목록이 해외용(사용료소득·인적용역소득 등)으로 자동 전환되고 [조세조약 적용 서류 확인 완료]가 활성화돼요.</td></tr><tr><td><span class="cap">소득 유형</span></td><td><span class="badge-kind">콤보박스</span></td><td>거주자: <strong>사업소득(3%) / 기타소득(20%, 필요경비 60% → 실효 8%) / 기타</strong> · 비거주자: <strong>사용료소득 / 인적용역소득 / 사업소득 / 기타소득</strong><span class="why-note">💡 왜 이 캡션/기능인가요? 소득 유형만 고르면 소득세율·필요경비율·지방소득세율이 세법 표준값으로 자동 입력되어 오입력을 막아줘요.</span></td><td>정기적으로 책을 쓰는 전업 저자는 <strong>사업소득</strong>, 일회성 기고·감수 등은 <strong>기타소득</strong>을 선택하는 것이 실무 표준이에요.</td></tr><tr><td><span class="cap">거주 국가</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>대한민국 (KR) / 미국 (US) / 일본 (JP) / 기타 (OTHER)</strong> 등 조세조약 기준 국가예요.<span class="why-note">💡 왜 이 캡션/기능인가요? 비거주자 해외 송금 시 국가별 조세조약 제한세율(예: 미국 10~15%, 일본 10%)을 확인하는 기준이 돼요.</span></td><td>해외 저자·에이전시는 반드시 실제 거주 국가를 정확히 선택해 두세요.</td></tr><tr><td><span class="cap">조세조약 적용 서류 확인 완료 (비거주자)</span></td><td><span class="badge-kind">체크박스</span></td><td>비거주자 제한세율 적용 신청서 및 거주자증명서를 수령·확인했는지 기록해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 서류 없이 임의로 낮은 세율을 적용하면 추후 세무조사 시 추징 위험이 있어 확인 이력을 명시적으로 남기도록 했어요.</span></td><td>체크하면 비거주자 기본 세율(20%)이 조세조약 표준 세율(10%)로 자동 조정되며, 국가별 협정 세율이 다르면 직접 수정할 수 있어요.</td></tr><tr><td><span class="cap">소득세율 / 지방소득세율</span></td><td><span class="badge-kind">숫자(%)</span></td><td>원천징수 소득세율(예: <code>3%</code>, <code>10%</code>, <code>20%</code>)과 소득세 대비 지방소득세율(기본 <code>10%</code>)이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 지방소득세율은 원금 대비 0.3%가 아니라 <strong>소득세액의 10%</strong>임을 명확히 하기 위해 <code>10%</code>로 표기해요.</span></td><td>조세조약상 지방소득세가 포함(면제)되는 국가는 지방소득세율을 <code>0</code>으로 조정하세요.</td></tr><tr><td><span class="cap">부가가치세 / 부가세율</span></td><td><span class="badge-kind">콤보 &#183; 숫자</span></td><td><strong>해당 없음 / 부가세 별도 / 부가세 포함</strong>과 세율(기본 <code>10%</code>)을 지정해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 법인·과세사업자 저자는 원천징수 대신 세금계산서를 발행하므로 부가세 처리 방식을 구분해야 해요.</span></td><td><strong>해당 없음</strong>이면 부가세율은 <code>0%</code>로 잠기고, 별도/포함 선택 시 <code>10%</code>가 자동 세팅돼요.</td></tr><tr><td><span class="cap">필요경비율</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>없음 (0%) / 기타소득 필요경비 (60% / 70% / 80%)</strong> 중 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 거주자 기타소득은 총수입의 60%를 필요경비로 공제한 나머지 40%에만 20% 세율(= 실효 8%)을 매기기 때문이에요.</span></td><td>거주자 기타소득이 아니면 <strong>없음 (0%)</strong>을 유지하세요.</td></tr><tr><td><span class="cap">보고서 발송 / 이메일 발송 / 우편발송 / 이메일 1~3</span></td><td><span class="badge-kind">체크 &#183; 텍스트</span></td><td>저자 인세보고서를 보낼 채널(이메일/우편)과 수신 메일 주소(최대 3개)예요.<span class="why-note">💡 왜 이 캡션/기능인가요? 담당자·공동저자·회계팀에 동시 발송(CC)이 필요한 출판사 실무를 반영해 이메일 칸을 3개까지 제공해요.</span></td><td><strong>이메일 1</strong>은 주 수신자, <strong>이메일 2·3</strong>은 참조 수신자로 [저자 인세보고서 (출력/메일)] 발송 시 자동 채워져요.</td></tr></tbody></table></div></section><section id="sec-agency" class="card"><div class="sec-head"><h2>⑤ [3. 인세보고 사이트 (에이전시)] 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">해외 에이전시나 원출판사 중에는 이메일 대신 전용 웹 포털에 직접 로그인해 판매량을 업로드해야 하는 곳이 많아요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">인세보고 사이트 접속 정보</span></td><td><span class="badge-kind">멀티라인 메모</span></td><td>에이전시 인세보고 포털 URL, 회사별 로그인 ID/PW, 업로드 양식 주의사항을 여러 줄로 기록해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 안내 문구(* 사이트 URL 및 각 출판사의 ID/PW를 여러 줄로 입력합니다)처럼 담당자가 바뀌어도 인수인계 누락 없이 바로 접속할 수 있게 만든 전용 메모 칸이에요.</span></td><td>에이전시·원출판사 유형에 특히 유용하며, 포털 마감일이나 파일명 규칙도 함께 적어 두면 좋아요.</td></tr></tbody></table></div></section><section id="sec-notice" class="card"><div class="sec-head"><h2>⑥ [4. 비고 및 주의사항] 및 등록&#183;수정 이력</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">일반 참고 메모([비고])와 정산 시 팝업으로 강제 알림을 띄우는 핵심 경고([정산 주의사항])를 구분해 관리해요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">비고</span></td><td><span class="badge-kind">멀티라인 메모</span></td><td>저자와의 일반 커뮤니케이션 이력, 계좌 변경 배경 등 자유 메모예요.<span class="why-note">💡 왜 이 캡션/기능인가요? 정산할 때마다 팝업으로 뜰 필요는 없지만 기록해 두어야 할 배경 정보를 보관하는 칸이에요.</span></td><td>정산 팝업 알람에는 뜨지 않고 상세 화면·목록에서만 확인돼요.</td></tr><tr><td><span class="cap">정산 주의사항 (정산 시 관리자 알람 연동)</span></td><td><span class="badge-kind">경고 메모</span></td><td>“계좌 변경 확인 필수”, “세금계산서 선발행 후 이체”, “지급 보류 요청” 등 절대 놓치면 안 되는 핵심 주의사항이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 담당자가 기억에 의존하다가 송금 사고를 내는 일을 막기 위해 정산·지급 화면 진입 시 자동 알람으로 연동되도록 설계했어요.</span></td><td>여기에 내용이 있으면 [인세일괄정산]·[정산·지급 주의사항 관리] 화면에서 즉시 강조 표시돼요.</td></tr><tr><td><span class="cap">등록자 / 등록일시 / 수정자 / 수정일시</span></td><td><span class="badge-kind">읽기전용 감사</span></td><td>최초 등록자와 최종 수정자 및 시각이 자동 기록돼요.<span class="why-note">💡 왜 이 캡션/기능인가요? 계좌번호나 세율이 언제 누구에 의해 바뀌었는지 내부 통제·감사 추적을 위해 필수예요.</span></td><td>[저장(S)]을 누를 때마다 현재 로그인 계정과 서버 시각이 자동 갱신돼요.</td></tr></tbody></table></div></section>
+    <section id="sec-walkthrough" class="card wt-box">
+  <div class="sec-head"><h2>👣 따라하기 — 상황별 단계별 실습 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">화면의 실제 버튼·입력칸 캡션을 그대로 따라 누르며 익힐 수 있도록 <strong>기본·전문·신속·예외 4가지 트랙</strong>으로 구성했어요. 원하는 트랙만 골라 보실 수도 있어요.</p>
+  <div class="wt-tabs">
+    <button type="button" class="wt-tab active" onclick="filterWalkthrough('all',this)">전체 보기 (4)</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('basic',this)">🟢 기본·단순</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('pro',this)">🔵 전문·복합</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('fast',this)">⚡ 신속 처리</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('exc',this)">🟠 예외 대처</button>
+  </div>
+  <div class="wt-card" data-track="basic"><div class="wt-card-head"><span class="wt-track-badge wt-track-basic">🟢 기본&#183;단순</span><h3>국내 개인 저자(사업소득 3.3%) 신규 등록하기</h3></div><p class="wt-goal">가장 흔한 국내 개인 저자 『김인세』 님을 처음 등록하고 계좌·이메일을 저장하는 기본 절차예요.</p><ol class="wt-steps"><li>상단 툴바에서 <strong>[신규(&amp;A)]</strong> 버튼(또는 <kbd>Alt+A</kbd>)을 눌러 입력칸을 비워요. 상단에 “신규 저자를 등록하는 중입니다...” 안내가 뜨는지 확인해요.</li><li>[1. 기본 정보]에서 <strong>[저자/에이전시명]</strong>에 <code>김인세</code>를 입력하고, <strong>[저자 구분]</strong>을 <code>개인</code>, <strong>[분야]</strong>를 <code>인세</code>로 선택해요.</li><li><strong>[주민/사업자번호]</strong>에 주민등록번호 13자리를 입력하고, <strong>[연락처 1]</strong>에 휴대폰 번호를 적어요.</li><li>상단 <strong>[&amp;2. 계좌 및 세무 정보]</strong> 버튼을 눌러 스크롤을 내린 뒤, <strong>[거래 은행]</strong>·<strong>[계좌 번호]</strong>·<strong>[예금주]</strong>를 입력해요.</li><li><strong>[거주자 구분]</strong>=<code>거주자</code>, <strong>[소득 유형]</strong>=<code>사업소득</code>으로 두면 <strong>[소득세율]</strong> <code>3%</code>, <strong>[지방소득세율]</strong> <code>10%</code>, <strong>[부가가치세]</strong> <code>해당 없음</code>이 자동 세팅돼요.</li><li><strong>[이메일 발송]</strong> 체크를 확인하고 <strong>[이메일 1]</strong>에 저자 이메일 주소를 입력한 뒤 <strong>[저장(&amp;S)]</strong>(<kbd>Alt+S</kbd>)을 눌러 완료해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 좌측 [저자 및 에이전시 목록]에 김인세 님이 추가되고, 이제 [계약 정보 등록 관리]에서 대표저자/공동저자로 바로 선택할 수 있어요.</div></div><div class="wt-card" data-track="pro"><div class="wt-card-head"><span class="wt-track-badge wt-track-pro">🔵 전문&#183;복합</span><h3>해외 에이전시(비거주자 &#183; 조세조약 10% &#183; 포털 접속정보) 등록하기</h3></div><p class="wt-goal">외서 계약을 중개하는 해외 에이전시 『A 에이전시』를 조세조약 서류 확인 및 보고 사이트 정보까지 완벽하게 등록해요.</p><ol class="wt-steps"><li><strong>[신규(&amp;A)]</strong>를 누르고 <strong>[저자/에이전시명]</strong>에 <code>A 에이전시</code>, <strong>[저자 구분]</strong>에 <code>에이전시</code>를 선택해요.</li><li><strong>[담당자명]</strong>과 <strong>[연락처 1]</strong>에 한국 담당자 정보를 입력해요.</li><li><strong>[&amp;2. 계좌 및 세무 정보]</strong>로 이동해 <strong>[거주자 구분]</strong>을 <code>비거주자</code>로 바꾸고, <strong>[거주 국가]</strong>를 <code>미국 (US)</code>, <strong>[소득 유형]</strong>을 <code>사용료소득</code>으로 선택해요.</li><li>제한세율 적용 신청서를 수령했다면 <strong>[조세조약 적용 서류 확인 완료 (비거주자)]</strong>에 체크해요 → <strong>[소득세율]</strong>이 <code>20%</code>에서 <code>10%</code>로 자동 변경되는지 확인해요.</li><li>조세조약상 지방소득세 별도 부과 여부에 따라 <strong>[지방소득세율]</strong>을 <code>10%</code>(별도) 또는 <code>0%</code>(포함)로 맞춰요.</li><li><strong>[&amp;3. 인세보고 사이트]</strong>로 이동해 <strong>[인세보고 사이트 접속 정보]</strong>에 포털 URL·ID·PW와 반기 마감 일정을 적어 두고 <strong>[저장(&amp;S)]</strong>해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 외서 계약 등록 시 [에이전시] 선택 팝업에 A 에이전시가 즉시 나타나며, 이체·보고서 계산 시 비거주자 10% 세율이 자동 적용돼요.</div></div><div class="wt-card" data-track="fast"><div class="wt-card-head"><span class="wt-track-badge wt-track-fast">⚡ 신속 처리</span><h3>[복사(R)] 버튼으로 동일 조건 공동저자 3명 1분 만에 등록하기</h3></div><p class="wt-goal">같은 출판사·같은 세무 조건(예: 기타소득 60% 경비)의 번역가·기고자 여러 명을 빠르게 연속 등록해요.</p><ol class="wt-steps"><li>좌측 [저자 및 에이전시 목록]에서 기준이 될 기존 저자(예: 기타소득 60%로 세팅된 저자)를 클릭해요.</li><li>상단 <strong>[복사(&amp;R)]</strong>(<kbd>Alt+R</kbd>)을 누르면 모든 세무·발송 설정이 그대로 복사된 새 입력 상태가 돼요.</li><li><strong>[저자/에이전시명]</strong>, <strong>[주민/사업자번호]</strong>, <strong>[계좌 번호]</strong>, <strong>[예금주]</strong>, <strong>[이메일 1]</strong> 5칸만 새 저자 정보로 바꿔요.</li><li><kbd>Alt+S</kbd>로 저장한 뒤, 바로 다시 <kbd>Alt+R</kbd>을 눌러 다음 저자를 연속 입력해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 거주자 구분·소득유형·세율·경비율·발송 체크를 매번 다시 고를 필요 없이 1명당 20초 만에 정확하게 등록할 수 있어요.</div></div><div class="wt-card" data-track="exc"><div class="wt-card-head"><span class="wt-track-badge wt-track-exc">🟠 예외 대처</span><h3>법인 사업자(부가세 별도) 전환 &#183; 거래 종료 저자 비활성화 처리하기</h3></div><p class="wt-goal">개인 저자가 법인(1인 출판사/기획사)으로 사업자를 전환했거나, 더 이상 거래하지 않는 저자를 안전하게 정리해요.</p><ol class="wt-steps"><li><strong>[예외 A: 개인 → 법인(부가세 별도) 전환]</strong> 해당 저자를 조회한 뒤 <strong>[저자 구분]</strong>을 <code>사업자</code>로, <strong>[주민/사업자번호]</strong>를 10자리 사업자번호로 수정하고 <strong>[대표자명]</strong>·<strong>[업태]</strong>·<strong>[종목]</strong>을 채워요.</li><li>[2. 계좌 및 세무 정보]에서 <strong>[소득세율]</strong>과 <strong>[지방소득세율]</strong>을 <code>0%</code>로 바꾸고, <strong>[부가가치세]</strong>를 <code>부가세 별도</code>로 선택해 <strong>[부가세율]</strong> <code>10%</code>를 확인한 뒤 <strong>[정산 주의사항]</strong>에 “2026년 3분기부터 법인 세금계산서 발행”을 기록하고 <strong>[저장(&amp;S)]</strong>해요.</li><li><strong>[예외 B: 거래 종료 저자 정리]</strong> 과거 정산 이력이 있는 저자는 <strong>[삭제(&amp;D)]</strong> 대신 [1. 기본 정보]의 <strong>[사용함 (활성 레코드)]</strong> 체크를 해제하고 <strong>[저장(&amp;S)]</strong>해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 과거 원천징수·정산 이력은 1원도 손상되지 않고 보존되면서, 앞으로의 정산에는 새 법인 세무 기준이 안전하게 적용돼요.</div></div>
+</section>
+    <section id="sec-examples" class="card qa-box">
+  <div class="sec-head"><h2>★ 예시를 통한 사용법 — 실무 Q&amp;A 완전 정복</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">출판사 인세 담당자분들이 실제 정산 현장에서 가장 자주 묻고 헷갈려하는 질문들을 가상 예시(『하루 10분 공부법』, 김인세, A 에이전시 등)로 명쾌하게 정리했어요.</p>
+  <div class="qa-list"><div class="qa-card"><div class="qa-q">Q1. 소득세 3%인데 지방소득세율이 왜 0.3%가 아니라 10%라고 적혀 있나요?</div><div class="qa-a"><p>지방세법과 국고금관리법 제47조에 따라 지방소득세는 <strong>지급 원금 × 0.3%</strong>가 아니라, <strong>먼저 10원 미만 절사한 소득세액 × 10%</strong>로 계산하기 때문이에요.</p><div class="qa-formula">예) 인세 909,085원 → 소득세 = 절사(909,085 × 3% = 27,272.55) = <strong>27,270원</strong> → 지방소득세 = 절사(27,270 × 10% = 2,727) = <strong>2,720원</strong> (원금에 0.3%를 바로 곱하면 2,720원이 아닌 오차 발생 가능)</div></div></div><div class="qa-card"><div class="qa-q">Q2. 개인 저자가 가족 명의 계좌로 입금해 달라고 합니다. 어떻게 등록하나요?</div><div class="qa-a"><p><strong>[저자/에이전시명]</strong>과 <strong>[주민/사업자번호]</strong>는 반드시 <strong>실제 계약 당사자(세금 신고 명의자)</strong>로 두고, [2. 계좌 및 세무 정보]의 <strong>[예금주]</strong>만 실제 계좌주 성명으로 입력하세요. 그리고 <strong>[정산 주의사항]</strong>에 “가족 계좌 대리 수령(위임장 수령 완료)”을 꼭 남겨 두세요.</p></div></div><div class="qa-card"><div class="qa-q">Q3. 거주자 기타소득(필요경비 60%)은 실제 세율이 몇 %로 계산되나요?</div><div class="qa-a"><p>[소득 유형]을 <code>기타소득</code>, [필요경비율]을 <code>기타소득 필요경비 (60%)</code>로 두면 과세표준이 원금의 40%가 되고, 여기에 소득세 20% + 지방소득세(소득세의 10%)가 적용되어 실효세율 <strong>8.8%</strong>(소득세 8% + 지방소득세 0.8%)로 자동 산출돼요.</p><div class="qa-formula">예) 인세 1,000,000원 → 과세표준 400,000원 → 소득세 80,000원 + 지방소득세 8,000원 → 실지급액 <strong>912,000원</strong></div></div></div><div class="qa-card"><div class="qa-q">Q4. 에이전시를 등록했는데 계약 화면의 [에이전시] 선택 팝업에 안 보여요!</div><div class="qa-a"><p>해당 항목의 <strong>[저자 구분]</strong>이 <code>개인</code>이나 <code>사업자</code>로 되어 있을 가능성이 높아요. <strong>[저자 구분]</strong>을 반드시 <code>에이전시</code>로 바꾸고 <strong>[사용함 (활성 레코드)]</strong>가 체크된 상태로 저장해 보세요.</p></div></div><div class="qa-card"><div class="qa-q">Q5. 한 저자의 이메일 주소가 2개(본인 + 매니저)인데 둘 다 인세보고서를 보낼 수 있나요?</div><div class="qa-a"><p>네! <strong>[이메일 1]</strong>에 저자 본인 메일, <strong>[이메일 2]</strong>에 매니저 메일을 입력해 두면 [저자 인세보고서 (출력/메일)] 발송 시 두 주소로 함께 발송돼요. 최대 3개([이메일 1~3])까지 지원해요.</p></div></div><div class="qa-card"><div class="qa-q">Q6. 세금을 출판사가 부담하는 “세후 실수령액 보장” 계약은 어떻게 세팅하나요?</div><div class="qa-a"><p>[2. 계좌 및 세무 정보]의 <strong>[세금 부담 주체]</strong>를 <code>출판사 부담 (세후 금액)</code>으로 선택하세요. 그러면 이체내역서에서 실수령액을 보장하도록 세전 금액과 원천세를 자동 역산해 줘요.</p><div class="qa-formula">예) 세후 1,000,000원 보장(3.3%) → 세전 환산 약 1,034,126원 → 원천세 34,120원 출판사 부담 → 저자 실수령 1,000,000원</div></div></div><div class="qa-card"><div class="qa-q">Q7. 해외 저자의 조세조약 서류를 아직 못 받았습니다. 어떻게 해야 하나요?</div><div class="qa-a"><p><strong>[조세조약 적용 서류 확인 완료 (비거주자)]</strong> 체크를 비워 두세요. 그러면 비거주자 기본 세율(20%+지방세)이 적용되며, 추후 서류를 수령한 시점에 체크해 제한세율(예: 10%)로 전환하면 세무 리스크를 막을 수 있어요.</p></div></div><div class="qa-card"><div class="qa-q">Q8. 저자 정보를 여기서 수정하면 이미 마감된 과거 정산내역도 바뀌나요?</div><div class="qa-a"><p>아니요! 이미 마감된 과거 정산 및 지급 이력은 당시 스냅샷 그대로 안전하게 보존돼요. 수정된 계좌·세율·이메일은 <strong>앞으로 진행할 미마감 정산·보고서·이체내역서</strong>부터 반영돼요.</p></div></div></div>
+</section>
+    <section id="sec-xref" class="card xref-box">
+  <div class="sec-head"><h2>🔗 연관 도움말 — 이어서 보면 좋은 화면 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">이 화면과 데이터·업무가 직접 이어지는 다른 화면의 도움말이에요. 각 카드를 읽고 지금 필요한 도움이 맞는지 확인한 뒤 클릭해 보세요.</p>
+  <div class="xref-grid"><a class="xref-card" href="frm_V11_RoyaltyContractManage.html#sec-authors"><div class="xref-title">🔗 계약 정보 등록 관리 — 저자 연결&#183;지분&#183;구간 인세율 →</div><div class="xref-when">언제 보면 좋을까요? 저자 등록을 마친 뒤 실제 도서 계약을 연결할 때</div><div class="xref-benefit">방금 등록한 저자와 에이전시를 도서 계약에 연결하고, 공동저자 지분율·누진 구간 인세율·선인세를 설정하는 방법을 단계별로 안내해요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementNoticeManage.html#sec-link"><div class="xref-title">🔗 정산&#183;지급 주의사항 관리 →</div><div class="xref-when">언제 보면 좋을까요? 여러 저자&#183;계약의 주의사항을 한눈에 모아 점검하고 싶을 때</div><div class="xref-benefit">여기서 적은 [정산 주의사항]이 전체 계약 주의사항 대시보드와 일괄정산 팝업 알람에 어떻게 연동되는지 확인할 수 있어요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementPaymentManage.html#sec-tax"><div class="xref-title">🔗 이체내역서 및 원천징수 — 세액 계산과 은행 이체 파일 →</div><div class="xref-when">언제 보면 좋을까요? 여기서 설정한 소득세율&#183;지방소득세율&#183;부가세&#183;계좌가 실제 송금에 어떻게 쓰이는지 궁금할 때</div><div class="xref-benefit">원천징수 10원 미만 절사, 세금계산서 부가세, 은행 대량이체 파일 생성까지 실제 지급 흐름을 예시와 함께 보여줘요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementReportManage.html#sec-mail"><div class="xref-title">🔗 저자 인세보고서 (출력/메일) — 이메일 발송 설정 →</div><div class="xref-when">언제 보면 좋을까요? 이메일 1~3과 발송 체크가 실제 메일 발송에 어떻게 반영되는지 보고 싶을 때</div><div class="xref-benefit">5가지 보고서 양식(T1~T5) 선택부터 테스트 발송, 다중 수신자 일괄 발송 안전장치까지 자세히 안내해요.</div></a></div>
+</section>
+  </main>
+</div>
+
+<button type="button" class="float-top" onclick="scrollToTop()">↑ 목차</button>
+<script>
+function toggleToc() {
+  var toc = document.getElementById('tocBox');
+  var btn = document.getElementById('btnToggleToc');
+  if (!toc || !btn) return;
+  toc.classList.toggle('collapsed');
+  btn.textContent = toc.classList.contains('collapsed') ? '📑 목차·요약 펼치기 ▾' : '📑 목차·요약 접기 ▴';
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('highlight-jump');
+  void el.offsetWidth;
+  el.classList.add('highlight-jump');
+}
+
+function filterWalkthrough(track, btn) {
+  var tabs = document.querySelectorAll('.wt-tab');
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var cards = document.querySelectorAll('.wt-card');
+  cards.forEach(function(c) {
+    if (track === 'all' || c.getAttribute('data-track') === track) {
+      c.classList.remove('hidden-by-filter');
+    } else {
+      c.classList.add('hidden-by-filter');
+    }
+  });
+}
+
+function runHelpSearch() {
+  var input = document.getElementById('helpSearchInput');
+  var status = document.getElementById('helpSearchStatus');
+  if (!input || !status) return;
+  var q = input.value.trim().toLowerCase();
+  var sections = document.querySelectorAll('section.card');
+  if (!q) {
+    sections.forEach(function(s) { s.classList.remove('hidden-by-filter'); });
+    document.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(el) {
+      el.classList.remove('hidden-by-filter');
+    });
+    status.textContent = '';
+    return;
+  }
+  var hitSections = 0;
+  sections.forEach(function(sec) {
+    var text = sec.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) {
+      sec.classList.remove('hidden-by-filter');
+      hitSections++;
+      sec.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(item) {
+        if (item.textContent.toLowerCase().indexOf(q) >= 0) {
+          item.classList.remove('hidden-by-filter');
+        } else {
+          item.classList.add('hidden-by-filter');
+        }
+      });
+    } else {
+      sec.classList.add('hidden-by-filter');
+    }
+  });
+  status.textContent = hitSections + '개 섹션 일치';
+}
+</script>
+</body>
+</html>

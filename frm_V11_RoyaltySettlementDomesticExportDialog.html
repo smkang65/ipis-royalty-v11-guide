@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>인세일괄정산 (국내서 : 수출&#183;2차저작권) — 아이피스(iPiS) 인세관리 V11 도움말</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #6ee7b7;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --indigo: #4338ca;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, .05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 14px 16px 72px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.container { max-width: 980px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+  color: #fff;
+  padding: 20px 22px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, .22);
+  margin-bottom: 14px;
+}
+.hero-path {
+  display: inline-block;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, .18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: .2px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.hero p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .92);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hero-stat {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, .22);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Sticky TOC */
+.toc-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(8px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .07);
+}
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toc-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+.toc-actions { display: flex; gap: 6px; align-items: center; }
+.toc-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.toc-btn:hover { background: #e2e8f0; }
+.toc-body { margin-top: 8px; }
+.toc-sticky.collapsed .toc-body { display: none; }
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.toc-links a {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all .15s;
+}
+.toc-links a:hover { background: #dbeafe; transform: translateY(-1px); }
+.toc-links a.walkthrough-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+  font-weight: 800;
+}
+.toc-links a.walkthrough-pill:hover { background: #d1fae5; }
+.toc-links a.example-pill {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fdba74;
+  font-weight: 800;
+}
+.toc-links a.example-pill:hover { background: #ffedd5; }
+.toc-links a.xref-pill {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #a5b4fc;
+  font-weight: 700;
+}
+.toc-links a.xref-pill:hover { background: #e0e7ff; }
+
+.search-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, .15); }
+.search-status { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* Sections */
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 118px;
+}
+section.card.highlight-jump {
+  animation: pulseBorder 1.8s ease;
+}
+@keyframes pulseBorder {
+  0% { box-shadow: 0 0 0 4px rgba(29, 78, 216, .35); border-color: #2563eb; }
+  100% { box-shadow: var(--shadow); border-color: var(--border); }
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid #eff6ff;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.back-top {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.back-top:hover { background: #e2e8f0; color: #0f172a; }
+
+.lead { margin: 0 0 12px; color: #334155; }
+
+/* Callouts */
+.callout {
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 10px 0 14px;
+  font-size: 13px;
+  border-left: 4px solid;
+}
+.callout.info { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
+.callout.tip { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.callout.warn { background: #fffbeb; border-color: #d97706; color: #92400e; }
+.callout.danger { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+.callout strong { font-weight: 800; }
+
+/* UI Element Table */
+.el-table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+table.el-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+}
+table.el-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+table.el-table td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+table.el-table tr:nth-child(even) td { background: #fafcff; }
+.cap {
+  display: inline-block;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.2px;
+}
+.badge-kind {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+.why-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #475569;
+  background: #f8fafc;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border-left: 3px solid #94a3b8;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+  font-family: Consolas, monospace;
+}
+
+/* Walkthrough Section */
+section.wt-box {
+  border-color: var(--emerald-border);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 110px);
+}
+section.wt-box .sec-head { border-bottom-color: #a7f3d0; }
+section.wt-box .sec-head h2 { color: #065f46; }
+.wt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wt-tab {
+  border: 1px solid #a7f3d0;
+  background: #ffffff;
+  color: #065f46;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+}
+.wt-tab:hover { background: #d1fae5; }
+.wt-tab.active { background: #047857; color: #fff; border-color: #047857; }
+.wt-card {
+  border: 1px solid #d1fae5;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.wt-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.wt-track-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.wt-track-basic { background: #dcfce7; color: #166534; }
+.wt-track-pro { background: #dbeafe; color: #1e40af; }
+.wt-track-fast { background: #fef9c3; color: #854d0e; }
+.wt-track-exc { background: #ffedd5; color: #9a3412; }
+.wt-card h3 { margin: 0; font-size: 14.5px; color: #0f172a; }
+.wt-goal { margin: 4px 0 10px; font-size: 12.8px; color: #475569; }
+ol.wt-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+ol.wt-steps li {
+  margin-bottom: 7px;
+  line-height: 1.65;
+}
+.wt-result {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px dashed #6ee7b7;
+  font-size: 12.5px;
+  color: #065f46;
+}
+
+/* Q&A Examples Section */
+section.qa-box {
+  border-color: var(--amber-border);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 110px);
+}
+section.qa-box .sec-head { border-bottom-color: #fde68a; }
+section.qa-box .sec-head h2 { color: #9a3412; }
+.qa-list { display: flex; flex-direction: column; gap: 10px; }
+.qa-card {
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.qa-q {
+  font-weight: 800;
+  color: #9a3412;
+  font-size: 13.8px;
+  margin-bottom: 6px;
+}
+.qa-a { color: #1e293b; font-size: 13px; }
+.qa-a p { margin: 4px 0; }
+.qa-formula {
+  margin-top: 6px;
+  padding: 7px 10px;
+  background: #fff7ed;
+  border-left: 3px solid #f97316;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #7c2d12;
+}
+
+/* Cross Reference Section */
+section.xref-box {
+  border-color: var(--indigo-border);
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100px);
+}
+section.xref-box .sec-head { border-bottom-color: #c7d2fe; }
+section.xref-box .sec-head h2 { color: #3730a3; }
+.xref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.xref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #c7d2fe;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .15s;
+}
+.xref-card:hover {
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, .12);
+  transform: translateY(-1px);
+}
+.xref-title {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #3730a3;
+}
+.xref-benefit {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+.xref-when {
+  font-size: 11.5px;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Floating Back-To-Top */
+.float-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  background: #1e3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, .35);
+  font-family: inherit;
+}
+.float-top:hover { background: #1d4ed8; }
+.hidden-by-filter { display: none !important; }
+mark.hl { background: #fef08a; padding: 0 2px; border-radius: 3px; }
+/* 초슬림 통합 헤더+목차 바 (기본 접힘 -> 본문 공간 극대화) */
+body { padding: 8px 12px 64px !important; }
+.toc-sticky {
+  padding: 7px 11px !important;
+  margin-bottom: 10px !important;
+  border-color: #bfdbfe !important;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%) !important;
+}
+.toc-brand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.toc-crumb {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.toc-form-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.toc-summary {
+  font-size: 12.2px;
+  color: #334155;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+section.card { padding: 14px 16px !important; margin-bottom: 11px !important; scroll-margin-top: 64px !important; }
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <nav id="tocBox" class="toc-sticky collapsed" aria-label="도움말 제목 및 목차">
+    <div class="toc-header">
+      <div class="toc-brand">
+        <span class="toc-crumb">인세관리V11 &gt; 인세일괄정산 (국내서 : 수출&#183;2차저작권)</span>
+        <span class="toc-form-name">📖 인세일괄정산 (국내서 : 수출&#183;2차저작권)</span>
+      </div>
+      <div class="toc-actions">
+        <button id="btnToggleToc" type="button" class="toc-btn" onclick="toggleToc()">📑 목차·요약 펼치기 ▾</button>
+      </div>
+    </div>
+    <div class="toc-body">
+      <p class="toc-summary">국내 저자와 맺은 해외 번역출판 수익배분 계약 및 2차저작물 이용허락 계약의 실입금액(총매출)을 불러와 저자 배분율대로 인세를 정산·저장하는 전용 화면이에요.</p>
+      <div class="toc-links"><a href="#sec-overview" onclick="jumpToSection('sec-overview');return false;">① 화면 개요&#183;국내서와 차이</a><a href="#sec-query" onclick="jumpToSection('sec-query');return false;">② 상단 조회 조건&#183;버튼</a><a href="#sec-calc" onclick="jumpToSection('sec-calc');return false;">③ 계산 공식&#183;🔍산출상세</a><a href="#sec-save" onclick="jumpToSection('sec-save');return false;">④ 전 컬럼 해설&#183;저장 연동</a><a class="walkthrough-pill" href="#sec-walkthrough" onclick="jumpToSection('sec-walkthrough');return false;">👣 따라하기</a><a class="example-pill" href="#sec-examples" onclick="jumpToSection('sec-examples');return false;">★ 예시를 통한 사용법</a><a class="xref-pill" href="#sec-xref" onclick="jumpToSection('sec-xref');return false;">🔗 연관 도움말</a></div>
+      <div class="search-row">
+        <input id="helpSearchInput" class="search-input" type="search" placeholder="🔍 이 도움말 안에서 캡션·컬럼·질문 검색 (예: 선인세, 상계, 원천세...)" oninput="runHelpSearch()" />
+        <span id="helpSearchStatus" class="search-status"></span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="sec-overview" class="card"><div class="sec-head"><h2>① 화면 개요 — 왜 수출&#183;2차저작권을 별도 화면으로 분리했나요?</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">종이책·전자책은 매 분기 서점 판매전표(부수×정가)로 정산하지만, <strong>해외 번역출판 수익배분(수출)</strong>과 <strong>2차저작권(영상·굿즈·오디오 극화 등)</strong>은 해외 출판사나 파트너사에서 외화·원화가 실제 입금되었을 때 <strong>[총매출(실입금액)] × [저자 배분 인세율]</strong>로 1회성·수시 정산하는 구조예요.</p><div class="callout info"><strong>데이터 연결 구조:</strong> [해외 번역출판 관리]에서 해외 출판사별 계약과 외화 입금·에이전시 커미션을 기록한 뒤 국내서 정산으로 넘기면, 이 화면의 <strong>[총매출(실입금액)]</strong>에 자동 연결되어 국내 저자 몫을 1원 오차 없이 산출할 수 있어요.</div><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">인세일괄정산 (국내서 : 수출&#183;2차저작권) (탭) / 옵션 (탭)</span></td><td><span class="badge-kind">탭 2종</span></td><td>메인 탭에서 수출·2차저작권 정산 표를 편집·저장하고, [옵션] 탭에서 힌트 표시 방식과 색상 범례 바 표시를 설정해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 국내서 종이책 정산과 화면 구성을 통일해 담당자가 낯설지 않게 바로 다룰 수 있어요.</span></td><td>여기서 저장된 정산 내역은 [인세정산내역 조회 (국내서)]와 [저자 인세보고서], [이체내역서]에 자동 통합돼요.</td></tr><tr><td><span class="cap">주의사항 행만 필터 / 전체 행 다시 보기</span></td><td><span class="badge-kind">토글 버튼</span></td><td>계약·저자에 주의사항이 등록된 행만 모아 보거나 전체 행으로 되돌려요.<span class="why-note">💡 왜 이 캡션/기능인가요? 수출 수익배분은 에이전시 수수료 공제 방식 등 특약이 많아 정산 전 필수 점검용으로 배치했어요.</span></td><td>주의사항이 있는 행이 존재할 때 즉시 필터링할 수 있어요.</td></tr></tbody></table></div></section><section id="sec-query" class="card"><div class="sec-head"><h2>② 상단 조회 조건 및 툴바 버튼 완전 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">정산할 기간과 출판사를 선택해 수출·2차저작권 정산 대상을 불러와요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">회사 / 정산기간 / 품목(검색어)</span></td><td><span class="badge-kind">검색 필터</span></td><td>출판사, 정산 기간(분기/반기/월), 도서명·저자명·계약코드로 정산 대상을 조회해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 수출·2차저작권 건수가 많지 않아도 특정 도서나 저자만 콕 집어 빠르게 확인할 수 있어요.</span></td><td><kbd>Enter</kbd> 키로 즉시 조회할 수 있어요.</td></tr><tr><td><span class="cap">상계 연결 품목 함께 보기</span></td><td><span class="badge-kind">체크박스</span></td><td>수출 계약이 동일 저작물의 종이책·전자책 계약과 상계 연결되어 있으면 짝꿍 품목까지 함께 불러와요.<span class="why-note">💡 왜 이 캡션/기능인가요? 종이책에 미차감인세가 남아 있을 때 수출 수익으로 상계해야 하는 특약을 놓치지 않게 해줘요.</span></td><td>상계 약정이 있는 저자라면 체크한 상태로 조회하세요.</td></tr><tr><td><span class="cap">조회(&amp;Q) / 저장(&amp;S) / 엑셀(&amp;E) / 닫기(&amp;C)</span></td><td><span class="badge-kind">툴바 버튼</span></td><td>대상 조회, 계산·수기 입력값 DB 저장, 엑셀(.xlsx) 내보내기, 창 닫기를 실행해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 단축키 <kbd>Alt+Q/S/E/C</kbd>를 전 화면과 동일하게 유지했어요.</span></td><td>그리드 좌상단 <strong>☰</strong>에서 열 선택기·레이아웃 저장·인쇄 미리보기를 이용할 수 있어요.</td></tr></tbody></table></div></section><section id="sec-calc" class="card"><div class="sec-head"><h2>③ 수출&#183;2차저작권 인세 계산 공식 및 🔍 산출상세 보기</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">해외 입금 실수령액(커미션·송금수수료 공제 후 또는 계약 기준 실입금액)에 저자 배분율을 곱해 인세를 산출해요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">🔍 (산출상세 보기)</span></td><td><span class="badge-kind">상세 팝업</span></td><td>행 맨 왼쪽의 [🔍] 버튼을 누르면 연결된 [해외 번역출판 관리] 보고서 건별 외화 입금액, 환율, 에이전시 커미션, 원화 실입금액과 저자 배분 산출식을 한눈에 보여줘요.<span class="why-note">💡 왜 이 캡션/기능인가요? 저자가 “대만 판권료 5,000달러에서 왜 이 금액이 정산됐나요?”라고 물었을 때 즉시 근거를 제시할 수 있어요.</span></td><td>해외 보고서 연동 건과 수기 입력 건 모두 산출 내역을 투명하게 확인할 수 있어요.</td></tr><tr><td><span class="cap">총매출(실입금액) / 인세율 / 인세소계</span></td><td><span class="badge-kind">핵심 계산</span></td><td><code>인세소계 = 총매출(실입금액) × 저자 배분 인세율(%)</code><span class="why-note">💡 왜 이 캡션/기능인가요? “매출액”이라고만 쓰면 해외 서점 정가 매출로 오해할 수 있어, 출판사에 실제 들어온 돈임을 명확히 하려고 <strong>[총매출(실입금액)]</strong>으로 표기했어요.</span></td><td>실입금액을 수정하면 [인세소계], [인세정산액], [인세지급액], [당기잔액]이 즉시 재계산돼요.</td></tr><tr><td><span class="cap">전기잔액 / 선인세공제 / 기타공제 / 상계액 / 조정액 → 인세정산액 / 인세지급액 / 당기잔액</span></td><td><span class="badge-kind">정산 흐름</span></td><td><code>인세정산액 = 인세소계 + 전기잔액 - 선인세공제 - 기타공제 + 상계액 + 조정액</code><br/><code>당기잔액 = 인세정산액 - 인세지급액</code><span class="why-note">💡 왜 이 캡션/기능인가요? 국내서 종이책 정산과 100% 동일한 정산·이월·상계 구조를 사용해 회계 일관성을 보장해요.</span></td><td>지급할 금액이 확정되면 [인세지급일]을 확인하고 [저장(&S)]하세요.</td></tr></tbody></table></div></section><section id="sec-save" class="card"><div class="sec-head"><h2>④ 그리드 전 컬럼 및 열 선택기(계약처&#183;지급처&#183;세금 명의) 활용</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">표의 모든 컬럼과 저장 후 보고서·이체내역서 연동 흐름을 정리했어요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">국내외 / 계약코드 / 품목코드 / 품목명 / 저자명 / 지급처 / 발행일 / 정가 / 계약기간 / 정산기간 / 판권구분 / 정산연월 / 정산주기 / 지급주기 / 정산방식</span></td><td><span class="badge-kind">식별&#183;조건</span></td><td>수출·2차저작권 계약의 기본 정보와 지급처(저자/에이전시/법인 등)를 보여줘요.<span class="why-note">💡 왜 이 캡션/기능인가요? 수출·2차저작권은 저자 본인 대신 에이전시나 기획사로 지급하는 경우가 많아 <strong>[지급처]</strong>를 기본 컬럼으로 앞쪽에 배치했어요.</span></td><td>열 선택기에서 [계약처], [세금 명의], [저작물코드], [저작물], [회사]도 추가할 수 있어요.</td></tr><tr><td><span class="cap">순판매 / 총매출(실입금액) / 인세소계 ~ 당기잔액 / 인세지급일 / 상계여부 / 비고 / 주의사항 / 은행 / 계좌 / 예금주</span></td><td><span class="badge-kind">금액&#183;지급</span></td><td>입금액 기반 인세 계산 결과와 송금 계좌·비고를 한 행에서 완결해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 저장 즉시 [인세정산내역 조회 (국내서)]의 [수출·저작권 매출/인세] 컬럼과 [저자 인세보고서], [이체내역서]에 자동 합산돼요.</span></td><td>여러 나라 판권료가 한 분기에 들어왔다면 [비고]에 “대만·일본 2차 입금 합산”처럼 메모해 두면 저자 안내가 깔끔해요.</td></tr></tbody></table></div></section>
+    <section id="sec-walkthrough" class="card wt-box">
+  <div class="sec-head"><h2>👣 따라하기 — 상황별 단계별 실습 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">화면의 실제 버튼·입력칸 캡션을 그대로 따라 누르며 익힐 수 있도록 <strong>기본·전문·신속·예외 4가지 트랙</strong>으로 구성했어요. 원하는 트랙만 골라 보실 수도 있어요.</p>
+  <div class="wt-tabs">
+    <button type="button" class="wt-tab active" onclick="filterWalkthrough('all',this)">전체 보기 (4)</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('basic',this)">🟢 기본·단순</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('pro',this)">🔵 전문·복합</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('fast',this)">⚡ 신속 처리</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('exc',this)">🟠 예외 대처</button>
+  </div>
+  <div class="wt-card" data-track="basic"><div class="wt-card-head"><span class="wt-track-badge wt-track-basic">🟢 기본&#183;단순</span><h3>해외 번역출판 선인세 입금분 국내 저자 배분 정산하기</h3></div><p class="wt-goal">『하루 10분 공부법』 대만 번역출판 실입금액 4,000,000원을 저자 배분율 70%로 정산·저장해요.</p><ol class="wt-steps"><li>상단 <strong>[회사]</strong>와 <strong>[정산기간]</strong>을 선택하고 <strong>[조회(&amp;Q)]</strong>(<kbd>Alt+Q</kbd>)를 눌러요.</li><li>목록에서 『하루 10분 공부법』 (판권구분: <code>수출</code>) 행을 찾아요.</li><li><strong>[총매출(실입금액)]</strong>에 연동된 <code>4,000,000</code>원(또는 직접 입력)과 <strong>[인세율]</strong> <code>70%</code> → <strong>[인세소계]</strong> <code>2,800,000</code>원을 확인해요.</li><li><strong>[인세지급일]</strong>을 확인하고 <strong>[비고]</strong>에 <code>대만 번역출판 계약 선인세 배분</code>을 적은 뒤 <strong>[저장(&amp;S)]</strong>(<kbd>Alt+S</kbd>)해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 저자 인세보고서와 이체내역서에 수출 인세 2,800,000원(세전)이 자동 반영돼요.</div></div><div class="wt-card" data-track="pro"><div class="wt-card-head"><span class="wt-track-badge wt-track-pro">🔵 전문&#183;복합</span><h3>2차저작권(영상화 판권) 공동저자 배분 + 종이책 미차감인세 상계 처리하기</h3></div><p class="wt-goal">영상화 판권 실입금액을 공동저자 2명에게 나누고, 기존 종이책 미차감인세와 상계해요.</p><ol class="wt-steps"><li><strong>[상계 연결 품목 함께 보기]</strong>를 체크하고 <strong>[품목]</strong> 검색어에 도서명을 넣어 <strong>[조회(&amp;Q)]</strong>해요.</li><li>2차저작권 행의 <strong>[총매출(실입금액)]</strong>을 확인하고, 공동저자별 지분대로 산출된 <strong>[인세소계]</strong>를 검토해요.</li><li>상계 연결된 종이책에 미차감인세가 남아 있다면 <strong>[상계액]</strong>과 <strong>[상계여부]</strong>가 균형(합계 0원) 있게 반영되었는지 확인해요.</li><li><strong>[🔍]</strong> 버튼으로 상세 산출식을 최종 검수한 뒤 <strong>[저장(&amp;S)]</strong>해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 공동저자별 2차저작권 수익배분과 종이책 미차감인세 상계가 1원 오차 없이 동시 정리돼요.</div></div><div class="wt-card" data-track="fast"><div class="wt-card-head"><span class="wt-track-badge wt-track-fast">⚡ 신속 처리</span><h3>정렬 1&#183;2&#183;3순위 설정 + 엑셀(&amp;E)로 경영진 보고용 수출 정산표 10초 완성하기</h3></div><p class="wt-goal">분기 말 수출·2차저작권 정산 내역만 깔끔히 정렬해 결재용 엑셀을 바로 뽑아요.</p><ol class="wt-steps"><li><strong>[조회(&amp;Q)]</strong>로 전체 수출·2차저작권 건을 불러온 뒤, 그리드 상단 정렬 설정에서 1순위=<code>판권구분</code>, 2순위=<code>품목명</code>으로 지정해요.</li><li><strong>[주의사항 행만 필터]</strong>로 특이사항을 한 번 점검한 뒤 <strong>[전체 행 다시 보기]</strong>로 복귀해요.</li><li>상단 <strong>[엑셀(&amp;E)]</strong>(<kbd>Alt+E</kbd>)을 눌러 즉시 결재용 엑셀 파일을 저장해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 수출과 2차저작권이 깔끔하게 구분된 엑셀 정산표가 10초 만에 생성돼요.</div></div><div class="wt-card" data-track="exc"><div class="wt-card-head"><span class="wt-track-badge wt-track-exc">🟠 예외 대처</span><h3>해외 송금 수수료&#183;현지 원천세 추가 공제 발생 시 [기타공제]/[조정액] 반영하기</h3></div><p class="wt-goal">계약상 국내 은행 수수료나 추가 번역 검수비를 정산 시 공제해야 하는 예외 상황을 처리해요.</p><ol class="wt-steps"><li>해당 행의 <strong>[기타공제]</strong>(또는 <strong>[조정액]</strong>에 음수)에 공제 금액(예: <code>35000</code>)을 입력해요.</li><li><strong>[비고]</strong>에 <code>해외 송금 중계수수료 35,000원 계약 기준 공제</code>처럼 저자가 이해할 수 있는 구체적 사유를 적어요.</li><li>[인세정산액]과 [인세지급액]이 35,000원 차감된 것을 확인하고 <strong>[저장(&amp;S)]</strong>해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 저자 인세보고서에 공제 금액과 사유가 그대로 표시되어 추후 문의를 예방할 수 있어요.</div></div>
+</section>
+    <section id="sec-examples" class="card qa-box">
+  <div class="sec-head"><h2>★ 예시를 통한 사용법 — 실무 Q&amp;A 완전 정복</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">출판사 인세 담당자분들이 실제 정산 현장에서 가장 자주 묻고 헷갈려하는 질문들을 가상 예시(『하루 10분 공부법』, 김인세, A 에이전시 등)로 명쾌하게 정리했어요.</p>
+  <div class="qa-list"><div class="qa-card"><div class="qa-q">Q1. [총매출(실입금액)]에는 해외 출판사가 보낸 원화 총액을 쓰나요, 에이전시 커미션을 뺀 금액을 쓰나요?</div><div class="qa-a"><p>국내 저자와의 <strong>해외 번역출판 수익배분 계약서 기준</strong>을 따르세요. 보통 “순수령액(에이전시 커미션·현지 원천세 공제 후 출판사 실입금액)의 70%”라면 [해외 번역출판 관리]에서 커미션이 공제된 <strong>실입금액</strong>을 그대로 불러오면 정확해요.</p></div></div><div class="qa-card"><div class="qa-q">Q2. 같은 도서의 수출 계약이 대만&#183;일본&#183;태국 3곳인데, 이 화면에는 왜 1행만 나오나요?</div><div class="qa-a"><p>국내 저자와 맺은 <strong>수익배분 계약은 도서당 1건(1)</strong>이고, 해외 출판사별 계약(대만·일본·태국)은 <strong>[해외 번역출판 관리]에 국가별 N건</strong>으로 관리돼요. 여러 국가에서 들어온 실입금액이 이 화면의 국내 저자 1행에 합산 연동되며, <strong>[🔍]</strong> 버튼을 누르면 국가별 상세 내역을 모두 볼 수 있어요.</p></div></div><div class="qa-card"><div class="qa-q">Q3. 수출 계약이 목록에 안 보여요!</div><div class="qa-a"><p>[계약 정보 등록 관리]에서 해당 계약의 <strong>[판권구분 *]</strong>이 <code>수출</code> 또는 <code>2차저작권</code>으로 되어 있는지, <strong>[정산대상]</strong>이 체크되어 있는지 확인해 주세요.</p></div></div><div class="qa-card"><div class="qa-q">Q4. 여기서 저장한 수출 인세도 일반 종이책 인세와 합쳐서 저자 1명에게 한 번에 이체할 수 있나요?</div><div class="qa-a"><p>네! 같은 [정산기간]과 [인세지급일]로 저장하면 [저자 인세보고서]와 [이체내역서 및 원천징수]에서 종이책·전자책·수출 인세가 저자별로 깔끔하게 합산되어 원천세 1회 계산 + 이체 1건으로 처리할 수 있어요.</p></div></div><div class="qa-card"><div class="qa-q">Q5. 계약처&#183;지급처&#183;세금 명의 컬럼이 화면에 안 보이는데 어디서 꺼내나요?</div><div class="qa-a"><p>그리드 헤더 우클릭(또는 좌상단 <strong>☰</strong>) → <strong>[열 선택기]</strong>에서 <code>계약처</code>, <code>지급처</code>, <code>세금 명의</code>를 원하는 위치로 드래그해 배치하고 <strong>[레이아웃 저장]</strong>을 누르면 계속 유지돼요.</p></div></div><div class="qa-card"><div class="qa-q">Q6. 2차저작권(예: 굿즈&#183;드라마 판권)은 [해외 번역출판 관리]를 거치지 않고 바로 여기서 입력해도 되나요?</div><div class="qa-a"><p>네! 국내 2차저작권은 [계약 정보 등록 관리]에 판권구분=<code>2차저작권</code>으로 등록해 둔 뒤, 이 화면에서 <strong>[총매출(실입금액)]</strong>에 입금액을 직접 입력하고 [저장(&S)]하면 바로 정산돼요.</p></div></div></div>
+</section>
+    <section id="sec-xref" class="card xref-box">
+  <div class="sec-head"><h2>🔗 연관 도움말 — 이어서 보면 좋은 화면 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">이 화면과 데이터·업무가 직접 이어지는 다른 화면의 도움말이에요. 각 카드를 읽고 지금 필요한 도움이 맞는지 확인한 뒤 클릭해 보세요.</p>
+  <div class="xref-grid"><a class="xref-card" href="frm_V11_RoyaltySettlementExportManage.html#sec-domestic"><div class="xref-title">🔗 해외 번역출판 관리 — 외화 입금 및 국내서 정산 연동 →</div><div class="xref-when">언제 보면 좋을까요? 국가별 해외 출판사 계약&#183;외화 입금&#183;에이전시 커미션을 먼저 입력하고 이 화면으로 넘길 때</div><div class="xref-benefit">해외 출판사별 보고서를 등록하고 [국내서 정산 연동]으로 실입금액을 이 화면에 자동 연결하는 방법을 안내해요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementDomesticManage.html#sec-calc"><div class="xref-title">🔗 인세일괄정산 (국내서 : 종이책&#183;전자책&#183;오디오북) →</div><div class="xref-when">언제 보면 좋을까요? 같은 기간 국내서 종이책&#183;전자책 정산과 상계 관계를 함께 확인할 때</div><div class="xref-benefit">종이책·전자책 일괄정산 계산식과 상계 연동 흐름을 상세히 볼 수 있어요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementReportManage.html#sec-templates"><div class="xref-title">🔗 저자 인세보고서 (출력/메일) →</div><div class="xref-when">언제 보면 좋을까요? 수출&#183;2차저작권 정산 결과를 저자 인세보고서로 출력&#183;발송할 때</div><div class="xref-benefit">수출·2차저작권 금액이 포함된 저자 보고서 양식과 메일 발송 방법을 안내해요.</div></a></div>
+</section>
+  </main>
+</div>
+
+<button type="button" class="float-top" onclick="scrollToTop()">↑ 목차</button>
+<script>
+function toggleToc() {
+  var toc = document.getElementById('tocBox');
+  var btn = document.getElementById('btnToggleToc');
+  if (!toc || !btn) return;
+  toc.classList.toggle('collapsed');
+  btn.textContent = toc.classList.contains('collapsed') ? '📑 목차·요약 펼치기 ▾' : '📑 목차·요약 접기 ▴';
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('highlight-jump');
+  void el.offsetWidth;
+  el.classList.add('highlight-jump');
+}
+
+function filterWalkthrough(track, btn) {
+  var tabs = document.querySelectorAll('.wt-tab');
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var cards = document.querySelectorAll('.wt-card');
+  cards.forEach(function(c) {
+    if (track === 'all' || c.getAttribute('data-track') === track) {
+      c.classList.remove('hidden-by-filter');
+    } else {
+      c.classList.add('hidden-by-filter');
+    }
+  });
+}
+
+function runHelpSearch() {
+  var input = document.getElementById('helpSearchInput');
+  var status = document.getElementById('helpSearchStatus');
+  if (!input || !status) return;
+  var q = input.value.trim().toLowerCase();
+  var sections = document.querySelectorAll('section.card');
+  if (!q) {
+    sections.forEach(function(s) { s.classList.remove('hidden-by-filter'); });
+    document.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(el) {
+      el.classList.remove('hidden-by-filter');
+    });
+    status.textContent = '';
+    return;
+  }
+  var hitSections = 0;
+  sections.forEach(function(sec) {
+    var text = sec.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) {
+      sec.classList.remove('hidden-by-filter');
+      hitSections++;
+      sec.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(item) {
+        if (item.textContent.toLowerCase().indexOf(q) >= 0) {
+          item.classList.remove('hidden-by-filter');
+        } else {
+          item.classList.add('hidden-by-filter');
+        }
+      });
+    } else {
+      sec.classList.add('hidden-by-filter');
+    }
+  });
+  status.textContent = hitSections + '개 섹션 일치';
+}
+</script>
+</body>
+</html>

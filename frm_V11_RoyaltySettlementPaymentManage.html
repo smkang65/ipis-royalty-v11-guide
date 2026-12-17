@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>이체내역서 및 원천징수 — 아이피스(iPiS) 인세관리 V11 도움말</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #6ee7b7;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --indigo: #4338ca;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, .05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 14px 16px 72px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.container { max-width: 980px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+  color: #fff;
+  padding: 20px 22px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, .22);
+  margin-bottom: 14px;
+}
+.hero-path {
+  display: inline-block;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, .18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: .2px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.hero p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .92);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hero-stat {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, .22);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Sticky TOC */
+.toc-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(8px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .07);
+}
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toc-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+.toc-actions { display: flex; gap: 6px; align-items: center; }
+.toc-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.toc-btn:hover { background: #e2e8f0; }
+.toc-body { margin-top: 8px; }
+.toc-sticky.collapsed .toc-body { display: none; }
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.toc-links a {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all .15s;
+}
+.toc-links a:hover { background: #dbeafe; transform: translateY(-1px); }
+.toc-links a.walkthrough-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+  font-weight: 800;
+}
+.toc-links a.walkthrough-pill:hover { background: #d1fae5; }
+.toc-links a.example-pill {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fdba74;
+  font-weight: 800;
+}
+.toc-links a.example-pill:hover { background: #ffedd5; }
+.toc-links a.xref-pill {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #a5b4fc;
+  font-weight: 700;
+}
+.toc-links a.xref-pill:hover { background: #e0e7ff; }
+
+.search-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, .15); }
+.search-status { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* Sections */
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 118px;
+}
+section.card.highlight-jump {
+  animation: pulseBorder 1.8s ease;
+}
+@keyframes pulseBorder {
+  0% { box-shadow: 0 0 0 4px rgba(29, 78, 216, .35); border-color: #2563eb; }
+  100% { box-shadow: var(--shadow); border-color: var(--border); }
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid #eff6ff;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.back-top {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.back-top:hover { background: #e2e8f0; color: #0f172a; }
+
+.lead { margin: 0 0 12px; color: #334155; }
+
+/* Callouts */
+.callout {
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 10px 0 14px;
+  font-size: 13px;
+  border-left: 4px solid;
+}
+.callout.info { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
+.callout.tip { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.callout.warn { background: #fffbeb; border-color: #d97706; color: #92400e; }
+.callout.danger { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+.callout strong { font-weight: 800; }
+
+/* UI Element Table */
+.el-table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+table.el-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+}
+table.el-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+table.el-table td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+table.el-table tr:nth-child(even) td { background: #fafcff; }
+.cap {
+  display: inline-block;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.2px;
+}
+.badge-kind {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+.why-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #475569;
+  background: #f8fafc;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border-left: 3px solid #94a3b8;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+  font-family: Consolas, monospace;
+}
+
+/* Walkthrough Section */
+section.wt-box {
+  border-color: var(--emerald-border);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 110px);
+}
+section.wt-box .sec-head { border-bottom-color: #a7f3d0; }
+section.wt-box .sec-head h2 { color: #065f46; }
+.wt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wt-tab {
+  border: 1px solid #a7f3d0;
+  background: #ffffff;
+  color: #065f46;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+}
+.wt-tab:hover { background: #d1fae5; }
+.wt-tab.active { background: #047857; color: #fff; border-color: #047857; }
+.wt-card {
+  border: 1px solid #d1fae5;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.wt-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.wt-track-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.wt-track-basic { background: #dcfce7; color: #166534; }
+.wt-track-pro { background: #dbeafe; color: #1e40af; }
+.wt-track-fast { background: #fef9c3; color: #854d0e; }
+.wt-track-exc { background: #ffedd5; color: #9a3412; }
+.wt-card h3 { margin: 0; font-size: 14.5px; color: #0f172a; }
+.wt-goal { margin: 4px 0 10px; font-size: 12.8px; color: #475569; }
+ol.wt-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+ol.wt-steps li {
+  margin-bottom: 7px;
+  line-height: 1.65;
+}
+.wt-result {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px dashed #6ee7b7;
+  font-size: 12.5px;
+  color: #065f46;
+}
+
+/* Q&A Examples Section */
+section.qa-box {
+  border-color: var(--amber-border);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 110px);
+}
+section.qa-box .sec-head { border-bottom-color: #fde68a; }
+section.qa-box .sec-head h2 { color: #9a3412; }
+.qa-list { display: flex; flex-direction: column; gap: 10px; }
+.qa-card {
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.qa-q {
+  font-weight: 800;
+  color: #9a3412;
+  font-size: 13.8px;
+  margin-bottom: 6px;
+}
+.qa-a { color: #1e293b; font-size: 13px; }
+.qa-a p { margin: 4px 0; }
+.qa-formula {
+  margin-top: 6px;
+  padding: 7px 10px;
+  background: #fff7ed;
+  border-left: 3px solid #f97316;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #7c2d12;
+}
+
+/* Cross Reference Section */
+section.xref-box {
+  border-color: var(--indigo-border);
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100px);
+}
+section.xref-box .sec-head { border-bottom-color: #c7d2fe; }
+section.xref-box .sec-head h2 { color: #3730a3; }
+.xref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.xref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #c7d2fe;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .15s;
+}
+.xref-card:hover {
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, .12);
+  transform: translateY(-1px);
+}
+.xref-title {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #3730a3;
+}
+.xref-benefit {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+.xref-when {
+  font-size: 11.5px;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Floating Back-To-Top */
+.float-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  background: #1e3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, .35);
+  font-family: inherit;
+}
+.float-top:hover { background: #1d4ed8; }
+.hidden-by-filter { display: none !important; }
+mark.hl { background: #fef08a; padding: 0 2px; border-radius: 3px; }
+/* 초슬림 통합 헤더+목차 바 (기본 접힘 -> 본문 공간 극대화) */
+body { padding: 8px 12px 64px !important; }
+.toc-sticky {
+  padding: 7px 11px !important;
+  margin-bottom: 10px !important;
+  border-color: #bfdbfe !important;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%) !important;
+}
+.toc-brand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.toc-crumb {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.toc-form-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.toc-summary {
+  font-size: 12.2px;
+  color: #334155;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+section.card { padding: 14px 16px !important; margin-bottom: 11px !important; scroll-margin-top: 64px !important; }
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <nav id="tocBox" class="toc-sticky collapsed" aria-label="도움말 제목 및 목차">
+    <div class="toc-header">
+      <div class="toc-brand">
+        <span class="toc-crumb">인세관리V11 &gt; 이체내역서 및 원천징수</span>
+        <span class="toc-form-name">📖 이체내역서 및 원천징수</span>
+      </div>
+      <div class="toc-actions">
+        <button id="btnToggleToc" type="button" class="toc-btn" onclick="toggleToc()">📑 목차·요약 펼치기 ▾</button>
+      </div>
+    </div>
+    <div class="toc-body">
+      <p class="toc-summary">마감된 정산 지급액을 저자별 합산 또는 계약별 상세로 집계해 소득세·지방소득세(10원 미만 절사)·부가세·실지급액을 자동 산출하고, 기업뱅킹 바로 업로드용 [은행 대량이체] 엑셀과 [시트형 보기 (원천징수 요약)] A4 출력까지 완결하는 자금·세무 화면이에요.</p>
+      <div class="toc-links"><a href="#sec-query" onclick="jumpToSection('sec-query');return false;">① 조회 조건&#183;KPI 요약 배너</a><a href="#sec-grid" onclick="jumpToSection('sec-grid');return false;">② [보기방식] 합산 vs 상세&#183;전 컬럼</a><a href="#sec-tax" onclick="jumpToSection('sec-tax');return false;">③ 원천징수&#183;부가세 계산 규칙</a><a href="#sec-sheet" onclick="jumpToSection('sec-sheet');return false;">④ [시트형 보기 (원천징수 요약)]</a><a href="#sec-export" onclick="jumpToSection('sec-export');return false;">⑤ [이체엑셀] &#183; [은행 대량이체] &#183; 마스킹</a><a href="#sec-options" onclick="jumpToSection('sec-options');return false;">⑥ [옵션] 탭 설정</a><a class="walkthrough-pill" href="#sec-walkthrough" onclick="jumpToSection('sec-walkthrough');return false;">👣 따라하기</a><a class="example-pill" href="#sec-examples" onclick="jumpToSection('sec-examples');return false;">★ 예시를 통한 사용법</a><a class="xref-pill" href="#sec-xref" onclick="jumpToSection('sec-xref');return false;">🔗 연관 도움말</a></div>
+      <div class="search-row">
+        <input id="helpSearchInput" class="search-input" type="search" placeholder="🔍 이 도움말 안에서 캡션·컬럼·질문 검색 (예: 선인세, 상계, 원천세...)" oninput="runHelpSearch()" />
+        <span id="helpSearchStatus" class="search-status"></span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="sec-query" class="card"><div class="sec-head"><h2>① 상단 조회 조건 및 실시간 KPI 요약 배너 완전 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">이체할 기간·출판사·소득세종류·지급일을 선택해 조회하면 상단 KPI 배너에 <strong>총 지급건수 · 세전 인세지급액 · 원천세 합계 · 부가세 합계 · 최종 실지급액</strong>이 즉시 집계돼요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">회사 / 국내외 / 판권구분 / 팀 / 정산주기 / 정산기간 ▼</span></td><td><span class="badge-kind">기본 필터 6종</span></td><td>출판사, 국내서/외서, 판권, 팀, 주기, 정산기간(<strong>[정산기간 ▼]</strong> 클릭 시 상/하반기·분기·최근 2개년 퀵선택)으로 지급 대상을 추려요.<span class="why-note">💡 왜 이 캡션/기능인가요? 국내서 원화 이체와 외서 해외송금을 분리해 자금 집행할 때 [국내외] 필터 하나로 깔끔하게 나눌 수 있어요.</span></td><td>조회 즉시 상단 KPI 요약과 2번 탭 시트형 원천징수 요약표가 동시 갱신돼요.</td></tr><tr><td><span class="cap">소득세종류 / 인세지급일 / 품목 / 저자</span></td><td><span class="badge-kind">세무&#183;상세 필터</span></td><td><strong>[소득세종류]</strong>(사업소득·기타소득·사용료소득·인적용역소득·세금계산서 등)와 특정 <strong>[인세지급일]</strong>, 도서·저자명으로 정밀 필터링해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 세무 대리인에게 “사업소득 3.3% 대상만”, “기타소득 8.8% 대상만”, “세금계산서 대상만” 따로 뽑아 줄 때 1초 만에 분리돼요.</span></td><td>인세지급일을 비워 두면 해당 기간의 모든 지급일 건이 조회돼요.</td></tr><tr><td><span class="cap">조회(&amp;Q) / 이체엑셀(&amp;E) / 은행 대량이체 / 인쇄 미리보기(&amp;P) / 닫기(&amp;C)</span></td><td><span class="badge-kind">핵심 툴바</span></td><td>조회, 이체내역서+원천징수 요약 통합 엑셀, 은행 기업뱅킹 업로드용 5컬럼 엑셀, A4 가로 인쇄 미리보기, 닫기를 실행해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 지급 실무에서 가장 자주 쓰는 3대 산출물(내부 결재용 이체엑셀 · 은행 업로드용 대량이체 · A4 출력)을 상단 버튼으로 바로 꺼내 두었어요.</span></td><td>단축키 <kbd>Alt+Q/E/P/C</kbd>를 지원해요.</td></tr></tbody></table></div></section><section id="sec-grid" class="card"><span id="sec-view"></span><div class="sec-head"><h2>② [보기방식] (저자별 합산 vs 계약별 상세) 및 그리드 전 컬럼 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">은행에 돈을 보낼 때와 도서별 세무 검수를 할 때 필요한 표 구조가 다르므로 <strong>[보기방식]</strong> 콤보로 즉시 전환할 수 있어요.</p><div class="callout tip"><strong>언제 어떤 보기방식을 쓰나요?</strong><br/>• <strong>저자별 합산</strong>: 실제 은행 이체 시 사용! 한 저자가 3권의 책을 썼다면 3권의 인세를 합쳐 <strong>1건의 이체 + 합산 세전금액 기준 원천징수 1회</strong>로 깔끔히 처리해요.<br/>• <strong>계약별 상세</strong>: 세무 검수·도서별 원가 확인 시 사용! 어느 책에서 얼마가 발생했는지 계약 1건당 1행으로 펼쳐 보여줘요.</div><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">보기방식</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>저자별 합산</strong> 또는 <strong>계약별 상세</strong>를 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 저자별 합산으로 은행 이체 수수료를 아끼고, 국세청 원천징수 합산 신고 기준과 정확히 맞추기 위해 2가지 모드를 제공해요.</span></td><td>보기방식을 바꾸면 목록과 2번 탭 시트형 요약이 즉시 동기화돼요.</td></tr><tr><td><span class="cap">국내외 / 팀 / 품목 / 저자 / 적요 / 정산월 / 소득세종류</span></td><td><span class="badge-kind">식별&#183;세목</span></td><td>송금 대상과 은행 통장에 찍힐 <strong>[적요]</strong>(예: <code>26.2Q 인세(하루 10분 외 1건)</code>), 귀속 정산월, 소득세 종류를 보여줘요.<span class="why-note">💡 왜 이 캡션/기능인가요? 저자 통장에 “어느 출판사의 무슨 인세인지” 명확히 찍히도록 적요가 자동 생성돼요.</span></td><td>은행 대량이체 엑셀의 5번째 컬럼(적요)으로 그대로 들어가요.</td></tr><tr><td><span class="cap">인세지급액 / 소득세 / 지방소득세 / 부가세 / 실지급액</span></td><td><span class="badge-kind">금액 5종</span></td><td>세전 인세지급액, 원천징수 소득세, 지방소득세, 세금계산서 부가세, 최종 은행 이체 실지급액이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 하단 합계 푸터에서 이번 달 총 자금 소요액(실지급액 합계)과 다음 달 10일 납부할 원천세 총액을 바로 확인할 수 있어요.</span></td><td>원화 전 항목 정수(원 단위)로 1원 오차 없이 합산돼요.</td></tr><tr><td><span class="cap">인세지급일 / 은행 / 계좌 / 예금주 / 주민/사업자번호 / 주소</span></td><td><span class="badge-kind">계좌&#183;세무 신고</span></td><td>실제 송금할 계좌 정보와 국세청 원천징수 이행상황신고·지급명세서용 주민/사업자번호·주소예요.<span class="why-note">💡 왜 이 캡션/기능인가요? <strong>[주민·사업자번호 마스킹]</strong> 체크로 사내 공유 시에는 뒷자리를 가리고(<code>850101-1******</code>), 세무사 제출 시에만 해제해 안전하게 보호해요.</span></td><td>계좌나 주민번호가 누락된 행이 있으면 이체 전에 한눈에 확인해 보완할 수 있어요.</td></tr></tbody></table></div></section><section id="sec-tax" class="card"><div class="sec-head"><h2>③ 원천징수(10원 미만 절사) &#183; 부가세 &#183; 외서 원천세 계산 규칙</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">모든 세액 계산은 국고금관리법 제47조와 출판사 공통 세무 정책(<code>Sys_CommonSettings</code>)을 따르는 <code>TaxCalculationService</code> 단일 엔진으로 수행해요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">거주자 사업소득 (3.3%)</span></td><td><span class="badge-kind">세법 표준</span></td><td><code>소득세 = 10원 미만 절사(인세지급액 × 3%)</code><br/><code>지방소득세 = 10원 미만 절사(소득세 × 10%)</code><br/><code>실지급액 = 인세지급액 - 소득세 - 지방소득세</code><span class="why-note">💡 왜 이 캡션/기능인가요? 개인 전업 저자 표준 원천징수 방식이에요.</span></td><td>예: 1,000,000원 → 소득세 30,000원 + 지방세 3,000원 → 실지급액 <strong>967,000원</strong>.</td></tr><tr><td><span class="cap">거주자 기타소득 (필요경비 60% → 실효 8.8%)</span></td><td><span class="badge-kind">세법 표준</span></td><td><code>과세표준 = 1원 미만 버림(인세지급액 × 40%)</code><br/><code>소득세 = 10원 미만 절사(과세표준 × 20%)</code><br/><code>지방소득세 = 10원 미만 절사(소득세 × 10%)</code><span class="why-note">💡 왜 이 캡션/기능인가요? 일회성 기고·감수 등 기타소득 저자에게 적용돼요.</span></td><td>예: 1,000,000원 → 소득세 80,000원 + 지방세 8,000원 → 실지급액 <strong>912,000원</strong>.</td></tr><tr><td><span class="cap">법인 &#183; 과세사업자 (세금계산서 부가세)</span></td><td><span class="badge-kind">부가세 처리</span></td><td>원천징수 0원, <strong>부가세 별도</strong>는 <code>부가세 = 반올림(인세지급액 × 10%)</code>, <code>실지급액 = 인세지급액 + 부가세</code> / <strong>부가세 포함</strong>은 공급가액·부가세 역산 분리<span class="why-note">💡 왜 이 캡션/기능인가요? 사업자 저자는 원천징수가 아니라 세금계산서 발행 거래이기 때문이에요.</span></td><td>세금계산서 발행 여부 확인 후 이체하세요.</td></tr><tr><td><span class="cap">외서 원천세 표시 ([옵션] 탭)</span></td><td><span class="badge-kind">외서 옵션</span></td><td>외서 비거주자 원천세를 법령·조세조약 기준으로 계산해 표시할지, 국내 원화 이체 전용으로 숨길지 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 외화 해외송금은 은행 외환송금으로 따로 처리하고 국내 원화 이체만 깔끔히 뽑고 싶은 출판사 실무를 배려한 옵션이에요.</span></td><td>[옵션] 탭에서 출판사 방식에 맞게 선택해 저장해 두세요.</td></tr></tbody></table></div></section><section id="sec-sheet" class="card"><div class="sec-head"><h2>④ 2번 탭 [시트형 보기 (원천징수 요약)] 및 A4 인쇄</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">이체내역서 본표와 하단 <strong>소득유형별(사업소득·기타소득·사용료·세금계산서) 원천징수 요약 집계표</strong>를 한 시트에 깔끔하게 조판해 보여줘요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">시트형 보기 (원천징수 요약) / 엑셀 파일 저장(&amp;X) / 인쇄 미리보기</span></td><td><span class="badge-kind">시트형 탭</span></td><td>결재란·이체 본표·소득유형별 원천세 요약표가 살아있는 <code>=SUM</code> 수식으로 자동 완성돼요.<span class="why-note">💡 왜 이 캡션/기능인가요? 매 분기 지출결의서에 붙이는 이체내역서와 세무사 전달용 원천징수 요약표를 별도 편집 없이 1초 만에 인쇄·저장할 수 있어요.</span></td><td>A4 용지와 안전 여백이 강제 적용되어 표 오른쪽이 잘리지 않아요.</td></tr></tbody></table></div></section><section id="sec-export" class="card"><span id="sec-output"></span><div class="sec-head"><h2>⑤ [이체엑셀(&amp;E)] &#183; [은행 대량이체] &#183; [주민&#183;사업자번호 마스킹]</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">목적에 따라 2가지 전용 엑셀 출력 버튼을 구분해 제공해요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">이체엑셀(&amp;E)</span></td><td><span class="badge-kind">결재&#183;세무용</span></td><td>이체내역서 본표 전체 컬럼 + 하단 소득유형별 원천징수 요약 집계표가 담긴 <code>.xlsx</code> 파일을 저장해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 내부 지출결의서 첨부 및 세무 대리인(원천징수 신고) 제출용 공식 파일이에요.</span></td><td>세무사 제출 시에는 상단 <strong>[주민·사업자번호 마스킹]</strong> 체크를 해제하고 저장하세요.</td></tr><tr><td><span class="cap">은행 대량이체</span></td><td><span class="badge-kind">기업뱅킹 업로드용</span></td><td>은행 기업뱅킹 대량이체 양식에 바로 붙여넣거나 업로드할 수 있는 <strong>딱 5컬럼(은행 · 계좌 · 실지급액 · 예금주 · 적요)</strong> 전용 엑셀을 생성해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 수십~수백 건의 저자 계좌번호와 금액을 은행 사이트에 손으로 하나씩 치다 발생하는 오송금 사고를 0으로 줄여줘요.</span></td><td><strong>[보기방식]=저자별 합산</strong> 상태에서 추출하는 것을 강력히 권장해요.</td></tr><tr><td><span class="cap">주민&#183;사업자번호 마스킹</span></td><td><span class="badge-kind">보안 체크</span></td><td>체크 시 <code>850101-1******</code>처럼 뒷자리를 가려 화면과 출력물에 개인정보가 노출되지 않게 보호해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 경영진·편집팀 공유 자료에 주민등록번호 원문이 그대로 나가는 개인정보법 위반을 막아줘요.</span></td><td>[옵션] 탭에서 기본 마스킹 켜짐 여부를 영구 설정할 수 있어요.</td></tr></tbody></table></div></section><section id="sec-options" class="card"><div class="sec-head"><h2>⑥ [옵션] 탭 5가지 실무 편의 설정</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">출판사 자금·세무 업무 스타일에 맞게 기본 동작을 저장해 둘 수 있어요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">외서 원천세 표시 / 엑셀 저장 후 동작 / 주민&#183;사업자번호 마스킹 기본값 / 0원 이하 포함 / 열 너비 자동 맞춤</span></td><td><span class="badge-kind">옵션 5종</span></td><td>① 외서 원천세 표시 방식 ② 엑셀 저장 직후 자동 열기 여부 ③ 마스킹 기본값 ④ 소액지급보류·미차감(0원 이하) 대상 포함 표시 여부 ⑤ 조회마다 열 너비 자동 맞춤(BestFit)을 설정해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 평소 송금할 때는 0원 이하를 숨겨 깔끔하게 보고, 전체 정산 대조가 필요할 때만 [0원 이하 포함]을 켜서 확인할 수 있어요.</span></td><td>설정은 계정에 자동 저장되어 다음 실행에도 유지돼요.</td></tr></tbody></table></div></section>
+    <section id="sec-walkthrough" class="card wt-box">
+  <div class="sec-head"><h2>👣 따라하기 — 상황별 단계별 실습 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">화면의 실제 버튼·입력칸 캡션을 그대로 따라 누르며 익힐 수 있도록 <strong>기본·전문·신속·예외 4가지 트랙</strong>으로 구성했어요. 원하는 트랙만 골라 보실 수도 있어요.</p>
+  <div class="wt-tabs">
+    <button type="button" class="wt-tab active" onclick="filterWalkthrough('all',this)">전체 보기 (4)</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('basic',this)">🟢 기본·단순</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('pro',this)">🔵 전문·복합</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('fast',this)">⚡ 신속 처리</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('exc',this)">🟠 예외 대처</button>
+  </div>
+  <div class="wt-card" data-track="basic"><div class="wt-card-head"><span class="wt-track-badge wt-track-basic">🟢 기본&#183;단순</span><h3>분기 국내서 은행 대량이체 파일 생성 및 지출결의서 A4 출력하기</h3></div><p class="wt-goal">마감된 2분기 국내서 인세를 저자별로 합산해 은행 업로드 파일과 결재용 출력물을 한 번에 만들어요.</p><ol class="wt-steps"><li><strong>[국내외]</strong>=<code>국내서</code>, <strong>[정산기간 ▼]</strong>=<code>2분기</code>, <strong>[보기방식]</strong>=<code>저자별 합산</code>을 선택하고 <strong>[조회(&amp;Q)]</strong>해요.</li><li>상단 KPI 배너에서 총 지급건수와 최종 <code>실지급액</code> 합계를 확인하고, 계좌번호 누락 행이 없는지 훑어봐요.</li><li><strong>[은행 대량이체]</strong> 버튼을 눌러 5컬럼 기업뱅킹 업로드 엑셀을 저장해요.</li><li><strong>[시트형 보기 (원천징수 요약)]</strong> 탭으로 이동해 <strong>[인쇄 미리보기]</strong>로 지출결의서용 A4 이체내역서를 출력해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 은행 이체 파일과 내부 결재·원천세 요약표가 단 1원의 오차도 없이 1분 만에 완성돼요.</div></div><div class="wt-card" data-track="pro"><div class="wt-card-head"><span class="wt-track-badge wt-track-pro">🔵 전문&#183;복합</span><h3>세무 대리인 제출용 원천징수 신고 자료(주민번호 마스킹 해제 + 소득유형별 분리) 만들기</h3></div><p class="wt-goal">다음 달 10일 원천세 신고를 위해 세무사에게 전달할 정확한 주민번호 포함 신고 엑셀을 추출해요.</p><ol class="wt-steps"><li><strong>[인세지급일]</strong>(또는 해당 지급월 기간)을 지정하고 <strong>[보기방식]</strong>=<code>저자별 합산</code>으로 조회해요.</li><li>상단 <strong>[주민·사업자번호 마스킹]</strong> 체크를 <strong>해제</strong>해 전체 주민/사업자번호가 표시되게 해요.</li><li><strong>[이체엑셀(&amp;E)]</strong>(<kbd>Alt+E</kbd>)을 눌러 본표 + 소득유형별 원천징수 요약 시트가 함께 담긴 엑셀을 저장해 세무사에게 전달해요.</li><li>전달 후 보안을 위해 다시 <strong>[주민·사업자번호 마스킹]</strong> 체크를 켜 두세요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 사업소득·기타소득·사용료소득·세금계산서가 자동 분류된 세무 신고용 엑셀이 즉시 준비돼요.</div></div><div class="wt-card" data-track="fast"><div class="wt-card-head"><span class="wt-track-badge wt-track-fast">⚡ 신속 처리</span><h3>세금계산서 발행 대상(법인&#183;사업자)만 3초 만에 추려 발행 요청하기</h3></div><p class="wt-goal">이체 3일 전, 세금계산서를 먼저 받아야 하는 사업자 저자 목록만 빠르게 뽑아요.</p><ol class="wt-steps"><li>상단 <strong>[소득세종류]</strong> 콤보에서 <code>세금계산서</code>(부가세 대상)만 선택하고 <strong>[조회(&amp;Q)]</strong>해요.</li><li>표에 뜬 사업자 저자들의 [인세지급액](공급가액)·[부가세]·[실지급액](합계)을 확인해 세금계산서 발행을 요청해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 수백 명 중 세금계산서 발행 대상만 3초 만에 정확히 골라낼 수 있어요.</div></div><div class="wt-card" data-track="exc"><div class="wt-card-head"><span class="wt-track-badge wt-track-exc">🟠 예외 대처</span><h3>소액지급보류&#183;미차감(0원 이하) 건까지 포함해 전체 정산 대조하기</h3></div><p class="wt-goal">“왜 정산 건수는 120건인데 이체내역서는 85건만 나오나요?”를 검증하기 위해 0원 이하 건까지 함께 확인해요.</p><ol class="wt-steps"><li><strong>[옵션]</strong> 탭에서 <strong>[실지급액 0원 이하(소액지급보류·미차감 인세) 대상도 목록에 함께 표시]</strong>를 체크해요.</li><li>메인 탭으로 돌아와 <strong>[보기방식]</strong>=<code>계약별 상세</code>로 <strong>[조회(&amp;Q)]</strong>하면 0원 건까지 120건 전체가 표시되어 정산표와 1:1 대조가 가능해요.</li><li>대조가 끝나면 실제 은행 이체 전 반드시 옵션을 다시 해제해 0원 행이 이체 파일에 섞이지 않게 해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 정산 총 건수와 실지급 건수의 차이를 투명하게 100% 대조 검증할 수 있어요.</div></div>
+</section>
+    <section id="sec-examples" class="card qa-box">
+  <div class="sec-head"><h2>★ 예시를 통한 사용법 — 실무 Q&amp;A 완전 정복</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">출판사 인세 담당자분들이 실제 정산 현장에서 가장 자주 묻고 헷갈려하는 질문들을 가상 예시(『하루 10분 공부법』, 김인세, A 에이전시 등)로 명쾌하게 정리했어요.</p>
+  <div class="qa-list"><div class="qa-card"><div class="qa-q">Q1. 같은 저자의 책 2권을 [계약별 상세]로 따로 세금 계산한 합계와 [저자별 합산] 세금이 10원 다를 수 있나요?</div><div class="qa-a"><p>네! 국고금관리법 10원 미만 절사 특성상, 1건씩 따로 절사해 더한 값과 저자별 합산 금액에서 한 번 절사한 값이 10원 차이 날 수 있어요. 실제 은행 이체와 국세청 원천징수 신고는 <strong>[저자별 합산]</strong>이 법적 표준이에요.</p></div></div><div class="qa-card"><div class="qa-q">Q2. [은행 대량이체] 엑셀에 어떤 5개 컬럼이 들어가나요?</div><div class="qa-a"><p>국내 주요 은행 기업뱅킹 대량이체 공통 표준인 <strong>① 은행 ② 계좌 ③ 실지급액 ④ 예금주 ⑤ 적요</strong> 5컬럼이 순서대로 들어가요. 은행별 서식에 맞춰 그대로 복사·업로드하시면 돼요.</p></div></div><div class="qa-card"><div class="qa-q">Q3. 계좌번호가 비어 있는 저자가 목록에 있는데 어디서 고쳐야 하나요?</div><div class="qa-a"><p><strong>[저자 및 에이전시 정보 관리]</strong>에서 해당 저자의 계좌·은행·예금주를 입력해 저장한 뒤, 이 화면에서 <strong>[조회(&Q)]</strong>를 다시 누르면 즉시 반영돼요.</p></div></div><div class="qa-card"><div class="qa-q">Q4. 마감 전(“작성중”)인 정산 데이터도 이체내역서에 나오나요?</div><div class="qa-a"><p>정산마감이 완료된 확정 지급액 기준으로 집계되므로, 이체내역서에 안 보인다면 먼저 [인세일괄정산 (국내서/외서)]에서 <strong>[정산마감(&M)]</strong>이 완료되었는지 확인해 주세요.</p></div></div></div>
+</section>
+    <section id="sec-xref" class="card xref-box">
+  <div class="sec-head"><h2>🔗 연관 도움말 — 이어서 보면 좋은 화면 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">이 화면과 데이터·업무가 직접 이어지는 다른 화면의 도움말이에요. 각 카드를 읽고 지금 필요한 도움이 맞는지 확인한 뒤 클릭해 보세요.</p>
+  <div class="xref-grid"><a class="xref-card" href="frm_V11_RoyaltySettlementReportManage.html#sec-tax"><div class="xref-title">🔗 저자 인세보고서 (출력/메일) →</div><div class="xref-when">언제 보면 좋을까요? 이체내역서 금액과 저자 발송 보고서 금액을 1원 단위까지 대조하거나 메일을 보낼 때</div><div class="xref-benefit">동일한 세무 엔진으로 생성되는 저자 인세보고서 5종 양식과 일괄 메일 발송 방법을 안내해요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementAuthorManage.html#sec-tax"><div class="xref-title">🔗 저자 및 에이전시 정보 관리 — 계좌&#183;세율 보완 →</div><div class="xref-when">언제 보면 좋을까요? 이체내역서에서 계좌 누락이나 소득유형&#183;부가세 오설정을 발견했을 때</div><div class="xref-benefit">저자별 계좌·예금주·거주자/비거주자·부가세 구분을 수정하는 방법을 안내해요.</div></a></div>
+</section>
+  </main>
+</div>
+
+<button type="button" class="float-top" onclick="scrollToTop()">↑ 목차</button>
+<script>
+function toggleToc() {
+  var toc = document.getElementById('tocBox');
+  var btn = document.getElementById('btnToggleToc');
+  if (!toc || !btn) return;
+  toc.classList.toggle('collapsed');
+  btn.textContent = toc.classList.contains('collapsed') ? '📑 목차·요약 펼치기 ▾' : '📑 목차·요약 접기 ▴';
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('highlight-jump');
+  void el.offsetWidth;
+  el.classList.add('highlight-jump');
+}
+
+function filterWalkthrough(track, btn) {
+  var tabs = document.querySelectorAll('.wt-tab');
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var cards = document.querySelectorAll('.wt-card');
+  cards.forEach(function(c) {
+    if (track === 'all' || c.getAttribute('data-track') === track) {
+      c.classList.remove('hidden-by-filter');
+    } else {
+      c.classList.add('hidden-by-filter');
+    }
+  });
+}
+
+function runHelpSearch() {
+  var input = document.getElementById('helpSearchInput');
+  var status = document.getElementById('helpSearchStatus');
+  if (!input || !status) return;
+  var q = input.value.trim().toLowerCase();
+  var sections = document.querySelectorAll('section.card');
+  if (!q) {
+    sections.forEach(function(s) { s.classList.remove('hidden-by-filter'); });
+    document.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(el) {
+      el.classList.remove('hidden-by-filter');
+    });
+    status.textContent = '';
+    return;
+  }
+  var hitSections = 0;
+  sections.forEach(function(sec) {
+    var text = sec.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) {
+      sec.classList.remove('hidden-by-filter');
+      hitSections++;
+      sec.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(item) {
+        if (item.textContent.toLowerCase().indexOf(q) >= 0) {
+          item.classList.remove('hidden-by-filter');
+        } else {
+          item.classList.add('hidden-by-filter');
+        }
+      });
+    } else {
+      sec.classList.add('hidden-by-filter');
+    }
+  });
+  status.textContent = hitSections + '개 섹션 일치';
+}
+</script>
+</body>
+</html>

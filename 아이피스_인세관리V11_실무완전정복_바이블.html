@@ -1,0 +1,860 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아이피스(iPiS) 인세관리 V11 실무 완전 정복 바이블 (배포·소장용)</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --paper: #ffffff;
+  --soft: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --navy: #1e3a8a;
+  --blue: #1d4ed8;
+  --sky: #0284c7;
+  --emerald: #047857;
+  --amber: #b45309;
+  --crimson: #be123c;
+  --font-size: 14.5px;
+}
+body.dark {
+  --bg: #0b1120;
+  --paper: #111827;
+  --soft: #1e293b;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --border-light: #1f2937;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.82;
+  word-break: keep-all;
+  transition: background .2s, color .2s;
+}
+
+/* Reader Toolbar (Hidden on Print) */
+.reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, .96);
+  color: #fff;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.reader-brand { font-weight: 900; font-size: 13.5px; margin-right: 6px; }
+.r-search {
+  flex: 1;
+  min-width: 190px;
+  max-width: 340px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.24);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.r-search::placeholder { color: rgba(255,255,255,.68); }
+.r-btn {
+  border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.r-btn:hover { background: rgba(255,255,255,.22); }
+.r-btn.active { background: #2563eb; border-color: #60a5fa; }
+.r-btn.print-cta { background: #059669; border-color: #34d399; }
+
+/* Book Shell */
+.book-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 20px 90px;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1020px) {
+  .book-shell { grid-template-columns: 1fr; }
+  .book-toc { position: static !important; max-height: none !important; }
+}
+
+/* Sidebar Book TOC */
+.book-toc {
+  position: sticky;
+  top: 60px;
+  background: var(--paper);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 15px 14px;
+  max-height: calc(100vh - 78px);
+  overflow-y: auto;
+  box-shadow: 0 4px 18px rgba(15,23,42,.06);
+}
+.toc-part {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--sky);
+  text-transform: uppercase;
+  margin: 12px 4px 5px;
+  letter-spacing: .4px;
+}
+.toc-part:first-child { margin-top: 2px; }
+.toc-link {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 12.6px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 7px;
+  margin-bottom: 2px;
+}
+.toc-link:hover { background: rgba(29,78,216,.1); color: var(--blue); }
+
+/* Book Paper Pages */
+.book-body { display: flex; flex-direction: column; gap: 22px; }
+.page-card {
+  background: var(--paper);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 32px 38px;
+  box-shadow: 0 6px 24px rgba(15,23,42,.06);
+  scroll-margin-top: 66px;
+}
+@media (max-width: 680px) { .page-card { padding: 22px 18px; } }
+
+/* Cover Page */
+.cover-page {
+  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 52%, #0369a1 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 54px 48px 44px !important;
+  position: relative;
+  overflow: hidden;
+}
+.cover-page::after {
+  content: 'iPiS V11';
+  position: absolute;
+  right: 28px; bottom: 16px;
+  font-size: 86px;
+  font-weight: 900;
+  color: rgba(255,255,255,.06);
+  letter-spacing: -2px;
+  pointer-events: none;
+}
+.cover-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.28);
+  margin-bottom: 18px;
+}
+.cover-title {
+  margin: 0 0 14px;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -.6px;
+}
+.cover-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,.92);
+  max-width: 720px;
+  margin: 0 0 28px;
+  line-height: 1.65;
+}
+.cover-quote {
+  border-left: 4px solid #fbbf24;
+  background: rgba(15,23,42,.35);
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #fef3c7;
+  max-width: 740px;
+  margin-bottom: 28px;
+}
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,.22);
+  padding-top: 18px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.88);
+}
+
+/* Chapter Headings */
+.ch-eyebrow {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--sky);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.page-card h2 {
+  margin: 0 0 12px;
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--navy);
+  border-bottom: 2.5px solid #dbeafe;
+  padding-bottom: 10px;
+  letter-spacing: -.3px;
+}
+body.dark .page-card h2 { color: #93c5fd; border-bottom-color: #1e3a8a; }
+.page-card h3 {
+  margin: 22px 0 8px;
+  font-size: 16.5px;
+  font-weight: 900;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.page-card h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px; height: 16px;
+  border-radius: 3px;
+  background: var(--blue);
+}
+.lead { color: var(--muted); margin: 0 0 16px; }
+
+/* Callout Boxes (Risk / Law / Tip / Case) */
+.box {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-left: 5px solid;
+  break-inside: avoid;
+}
+.box-title { font-weight: 900; font-size: 14px; margin-bottom: 5px; }
+.box.risk { background: #fff1f2; border-color: #e11d48; color: #881337; }
+.box.law  { background: #eff6ff; border-color: #1d4ed8; color: #1e3a8a; }
+.box.tip  { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.box.warn { background: #fffbeb; border-color: #d97706; color: #78350f; }
+body.dark .box.risk { background: rgba(225,29,72,.14); color: #fecdd3; }
+body.dark .box.law  { background: rgba(37,99,235,.16); color: #bfdbfe; }
+body.dark .box.tip  { background: rgba(5,150,105,.15); color: #a7f3d0; }
+body.dark .box.warn { background: rgba(217,119,6,.16); color: #fde68a; }
+
+/* Tables */
+table.btbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 13px;
+  break-inside: auto;
+}
+table.btbl tr { break-inside: avoid; }
+table.btbl th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+body.dark table.btbl th { background: #1e293b; color: #f1f5f9; }
+table.btbl td {
+  padding: 8px 11px;
+  border: 1px solid var(--border-light);
+  vertical-align: top;
+}
+table.btbl tr:nth-child(even) td { background: var(--soft); }
+.num { text-align: right !important; font-family: Consolas, monospace; font-weight: 700; }
+
+/* Step Sequence */
+ol.proc {
+  margin: 10px 0 16px;
+  padding-left: 22px;
+}
+ol.proc li { margin-bottom: 8px; }
+.cap {
+  display: inline-block;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: .92em;
+}
+body.dark .cap { background: rgba(37,99,235,.22); color: #93c5fd; border-color: #1d4ed8; }
+code {
+  background: var(--soft);
+  border: 1px solid var(--border-light);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: .9em;
+}
+
+/* Risk Cards Grid */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.risk-card {
+  border: 1px solid #fecdd3;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  break-inside: avoid;
+}
+.risk-no {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.risk-card h4 { margin: 0 0 6px; font-size: 14.2px; font-weight: 900; }
+.risk-card p { margin: 0; font-size: 12.8px; color: var(--muted); }
+
+/* Checklist */
+.chk-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--soft);
+  cursor: pointer;
+  break-inside: avoid;
+}
+.chk-item input { margin-top: 4px; transform: scale(1.2); }
+.chk-item.done { opacity: .68; text-decoration: line-through; }
+
+.hidden { display: none !important; }
+
+/* Print Optimization (Book Quality A4) */
+@page { size: A4 portrait; margin: 14mm 13mm 16mm 13mm; }
+@media print {
+  body { background: #fff !important; color: #000 !important; font-size: 10.5pt !important; line-height: 1.6 !important; }
+  .reader-bar, .book-toc { display: none !important; }
+  .book-shell { display: block !important; max-width: none !important; padding: 0 !important; }
+  .book-body { gap: 0 !important; }
+  .page-card {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 4mm 0 8mm !important;
+    page-break-before: always;
+  }
+  .cover-page {
+    page-break-before: auto !important;
+    page-break-after: always !important;
+    padding: 28mm 18mm !important;
+    border-radius: 8px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .box, .risk-card, .chk-item, table.btbl tr {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: #000 !important; text-decoration: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="reader-bar">
+  <span class="reader-brand">📕 인세관리 V11 실무 완전 정복 바이블</span>
+  <input id="bookSearch" class="r-search" type="search" placeholder="🔍 책 전체 검색 (예: 10원 절사, 구판승계, T5, 3대 경고, 대량이체...)" oninput="filterBook()" />
+  <button type="button" class="r-btn active" onclick="filterTag('all',this)">전체</button>
+  <button type="button" class="r-btn" onclick="filterTag('risk',this)">🚨 사고예방 핵심만</button>
+  <button type="button" class="r-btn" onclick="filterTag('law',this)">⚖️ 세법·공식만</button>
+  <button type="button" class="r-btn" onclick="changeFont(-1)">가-</button>
+  <button type="button" class="r-btn" onclick="changeFont(1)">가+</button>
+  <button id="btnDark" type="button" class="r-btn" onclick="toggleDark()">🌙 다크</button>
+  <button type="button" class="r-btn print-cta" onclick="window.print()">🖨️ 책처럼 인쇄 / PDF 저장</button>
+</header>
+
+<div class="book-shell">
+  <nav class="book-toc" aria-label="단행본 목차">
+    <div class="toc-part">여는 글</div>
+    <a class="toc-link" href="#cover">표지 · 이 책의 활용법</a>
+    <a class="toc-link" href="#prologue">프롤로그 · 출판 인세 7대 치명 사고</a>
+
+    <div class="toc-part">PART I. 법 · 세무 · 계약의 원리</div>
+    <a class="toc-link" href="#ch1">제1장. 1원도 틀리지 않는 세법·숫자 원칙</a>
+    <a class="toc-link" href="#ch2">제2장. 9대 계약 유형과 마스터 세팅</a>
+
+    <div class="toc-part">PART II. 실전 정산 매뉴얼</div>
+    <a class="toc-link" href="#ch3">제3장. 국내서 정산 (종이·전자·수출)</a>
+    <a class="toc-link" href="#ch4">제4장. 외서 정산과 3대 이상치 경고</a>
+    <a class="toc-link" href="#ch5">제5장. 조회·피벗·예상인세 결산</a>
+
+    <div class="toc-part">PART III. 보고 · 지급 · 해외수출</div>
+    <a class="toc-link" href="#ch6">제6장. 저자 보고서(T1~T5)·오발송 제로</a>
+    <a class="toc-link" href="#ch7">제7장. 이체내역서·원천징수·은행 대량이체</a>
+    <a class="toc-link" href="#ch8">제8장. 해외 번역출판 관리 (1:N 수출)</a>
+
+    <div class="toc-part">PART IV. 이관 · 자습 · 부록</div>
+    <a class="toc-link" href="#ch9">제9장. 기존 엑셀 6단계 무손실 이관</a>
+    <a class="toc-link" href="#ch10">제10장. F1 도움말 &amp; 사내 인수인계</a>
+    <a class="toc-link" href="#appA">부록 A. 사고 예방 12대 최종 체크리스트</a>
+    <a class="toc-link" href="#appB">부록 B. 긴급 트러블슈팅 처방전 12선</a>
+    <a class="toc-link" href="#appC">부록 C. 단축키 &amp; 핵심 용어 사전</a>
+  </nav>
+
+  <main class="book-body">
+    <!-- COVER -->
+    <section id="cover" class="page-card cover-page" data-tags="all">
+      <div class="cover-kicker">아이피스(iPiS) 출판 실무자 배포 · 소장용 완전 독학 바이블</div>
+      <h1 class="cover-title">아이피스(iPiS) 인세관리 V11<br/>실무 완전 정복 바이블</h1>
+      <p class="cover-sub">강의 없이도 이 책 한 권으로 처음부터 마감·신고·송금까지 완벽하게 끝내는 출판사 인세 담당자·편집자·회계팀 필독 실무서</p>
+      <div class="cover-quote">
+        <strong>“출판사에서 인세 관리는 잘하면 당연한 일이고, 실수하면 곧바로 과다 지급·세무 추징·저자 신뢰 추락이라는 치명적 사고로 이어집니다.”</strong><br/>
+        이 책은 단순히 버튼 사용법을 나열한 매뉴얼이 아니라, <strong>실제 출판 현장에서 사고가 터지는 지점을 미리 짚어 주고 아이피스 V11의 안전장치로 사고를 0건으로 만드는 실무 방어 지침서</strong>입니다.
+      </div>
+      <div class="cover-meta">
+        <div><strong>발행</strong><br/>빅씽크 · 아이피스(iPiS)</div>
+        <div><strong>기준 버전</strong><br/>인세관리 V11 (2026.12.17 기준)</div>
+        <div><strong>독자 대상</strong><br/>인세 정산 · 편집/계약 · 회계/세무 · 팀장</div>
+        <div><strong>활용 방식</strong><br/>PC 열람 + A4 책자 인쇄·소장</div>
+      </div>
+    </section>
+
+    <!-- PROLOGUE -->
+    <section id="prologue" class="page-card" data-tags="all risk">
+      <div class="ch-eyebrow">PROLOGUE · 여는 글</div>
+      <h2>왜 인세 업무에서 치명적인 사고가 터지는가? (출판사 7대 사고와 V11 방어막)</h2>
+      <p class="lead">엑셀로 인세를 정산할 때는 1년 내내 잘 맞다가도 <strong>딱 한 번의 수식 복사 실수나 이월 누락</strong>으로 수백만 원의 과다 지급·세무 가산세가 발생합니다. 인세관리 V11은 아래 7가지 실무 사고를 구조적으로 차단하기 위해 설계되었습니다.</p>
+
+      <div class="risk-grid">
+        <div class="risk-card"><span class="risk-no">사고 01</span><h4>미차감인세(선인세·반품 적자) 누락 과다 지급</h4><p><strong>원인:</strong> 직전 분기 반품 마이너스나 잔여 선인세를 다음 분기 엑셀에 옮겨 적다 누락.<br/><strong>V11 방어:</strong> 마감 시 [당기잔액]이 다음 분기 [전기잔액]으로 100% 자동 이월되고 상계 연결 품목까지 자동 차감해요.</p></div>
+        <div class="risk-card"><span class="risk-no">사고 02</span><h4>누진 구간 경계 착오 &amp; 개정판 누적 리셋</h4><p><strong>원인:</strong> 1만 부 돌파 분기에 전체 수량에 10%를 곱하거나, 개정판 출간 시 누적부수를 0으로 초기화.<br/><strong>V11 방어:</strong> 경계 전후 자동 분할 합산 + [구판승계]로 신판에서도 누적부수·잔액이 끊김 없이 이어져요.</p></div>
+        <div class="risk-card"><span class="risk-no">사고 03</span><h4>지방소득세 0.3% 오계산 · 조세조약 추징</h4><p><strong>원인:</strong> 원금×0.3%로 계산해 10원 단위 불일치, 또는 서류 없이 비거주자 10% 임의 적용.<br/><strong>V11 방어:</strong> 국고금관리법 10원 미만 절사 단일 엔진 + [조세조약 서류 확인] 체크로 세무 리스크를 원천 차단해요.</p></div>
+        <div class="risk-card"><span class="risk-no">사고 04</span><h4>특판(50% 이하)을 일반 인세로 과다 산출</h4><p><strong>원인:</strong> 대량 특판 전표를 일반 판매부수와 섞어 정가 10% 그대로 지급.<br/><strong>V11 방어:</strong> 전표 공급률 기준으로 특판 부수 자동 분리 + 계약별 다중 특판 조건(공급가액/정가) 자동 적용해요.</p></div>
+        <div class="risk-card"><span class="risk-no">사고 05</span><h4>외서 해외 보고 재고 마이너스(-) 감사 사고</h4><p><strong>원인:</strong> 보고율만 곱해 보내다 전기재고+발행-판매가 음수가 되어 해외 에이전시 감사 초래.<br/><strong>V11 방어:</strong> 3대 논리 이상치 자동 감지 + 경고 남아 있으면 [정산마감] 전 강제 확인 팝업을 띄워요.</p></div>
+        <div class="risk-card"><span class="risk-no">사고 06</span><h4>공동저자 계좌 유출 · 메일 오발송 사고</h4><p><strong>원인:</strong> 저자 A에게 저자 B의 인세보고서 첨부, 또는 공동저자 계좌번호 원문 노출.<br/><strong>V11 방어:</strong> T5 타 저자 계좌 자동 마스킹(<code>****1234</code>), 발송 전 최종 확인 창, 발송 이력 DB 기록으로 차단해요.</p></div>
+        <div class="risk-card"><span class="risk-no">사고 07</span><h4>은행 대량이체 수기 입력 오송금 사고</h4><p><strong>원인:</strong> 계좌번호·금액 수십 건을 기업뱅킹에 손으로 옮겨 적다 0 하나 더 입력.<br/><strong>V11 방어:</strong> [저자별 합산] 기준 [은행 대량이체] 5컬럼 엑셀을 보고서와 1원 오차 없이 바로 생성해요.</p></div>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">📖 이 책의 3가지 읽는 법</div>
+        <strong>① 처음 도입하는 분:</strong> 제1장 → 제2장 → 제3장(또는 제4장) → 제6장 → 제7장 순서로 한 번 통독하세요.<br/>
+        <strong>② 정산 당일 실무자:</strong> <strong>부록 A(12대 최종 체크리스트)</strong>를 인쇄해 책상에 붙여 두고 순서대로 체크하며 마감하세요.<br/>
+        <strong>③ 급하게 막혔을 때:</strong> 상단 검색창에 증상을 치거나 <strong>부록 B(긴급 트러블슈팅 처방전)</strong>에서 30초 만에 해답을 찾으세요.
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="ch1" class="page-card" data-tags="all law risk">
+      <div class="ch-eyebrow">PART I · 제1장</div>
+      <h2>제1장. 1원도 틀리지 않는 출판 인세 세법 · 숫자 대원칙</h2>
+      <p class="lead">인세 실무자가 가장 먼저 머릿속에 새겨야 할 4가지 불변의 숫자 규칙입니다. 이 4가지만 정확히 알면 저자·세무사·회계팀 누구의 질문에도 흔들리지 않습니다.</p>
+
+      <h3>1. 국고금관리법 제47조: 소득세·지방소득세 각 10원 미만 절사</h3>
+      <p>대한민국 세법상 원천징수하는 <strong>소득세</strong>와 <strong>지방소득세</strong>는 각각 10원 미만을 버립니다(절사). 그리고 지방세법상 지방소득세는 지급 원금에 0.3%를 곱하는 것이 아니라, <strong>이미 10원 미만 절사가 끝난 [소득세액]의 10%</strong>를 계산한 뒤 다시 10원 미만을 절사합니다.</p>
+
+      <table class="btbl">
+        <thead><tr><th>구분 (세전 지급액 909,085원 · 사업소득 예시)</th><th>잘못된 엑셀 방식 (원금×0.3%)</th><th>법정 표준 · V11 방식 (소득세×10%)</th></tr></thead>
+        <tbody>
+          <tr><td>소득세 (3%, 10원 미만 절사)</td><td class="num">27,270원</td><td class="num">27,270원</td></tr>
+          <tr><td>지방소득세 계산식</td><td>909,085 × 0.3% = 2,727.25 → 2,720원(또는 반올림 2,730원)</td><td><strong>27,270 × 10% = 2,727 → 2,720원</strong></td></tr>
+          <tr><td>화면 및 DB 표기</td><td>0.30% (오해 유발)</td><td><strong>소득세율 3% · 지방소득세율 10%</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="box law">
+        <div class="box-title">⚖️ 왜 화면에 [지방소득세율 = 10%]라고 적혀 있나요?</div>
+        담당자가 처음 보면 “어? 0.3% 아닌가요?”라고 깜짝 놀라곤 합니다. 하지만 <strong>10%는 소득세액 대비 10%</strong>라는 법정 정의 그대로입니다. 기타소득(소득세 8% → 지방세 0.8%)이든, 비거주자(소득세 10% → 지방세 1%)든 항상 <strong>소득세의 10%</strong>로 일관되게 적용되기 때문에 10원 단위 오차가 0건이 됩니다.
+      </div>
+
+      <h3>2. 6대 소득 · 과세 유형 완전 비교표 (세전 1,000,000원 기준)</h3>
+      <table class="btbl">
+        <thead><tr><th>소득 · 과세 유형</th><th>적용 대상</th><th>과세표준</th><th>소득세</th><th>지방소득세</th><th>부가세</th><th>실지급액</th></tr></thead>
+        <tbody>
+          <tr><td><strong>거주자 사업소득 (3.3%)</strong></td><td>전업·반복 집필 개인 저자</td><td class="num">1,000,000</td><td class="num">-30,000</td><td class="num">-3,000</td><td class="num">0</td><td class="num">967,000원</td></tr>
+          <tr><td><strong>거주자 기타소득 (경비 60%)</strong></td><td>일회성 기고·감수·추천사</td><td class="num">400,000</td><td class="num">-80,000</td><td class="num">-8,000</td><td class="num">0</td><td class="num">912,000원</td></tr>
+          <tr><td><strong>비거주자 조세조약 (10%)</strong></td><td>제한세율 신청서 수령 해외 저자</td><td class="num">1,000,000</td><td class="num">-100,000</td><td class="num">-10,000 (또는 0)</td><td class="num">0</td><td class="num">890,000원</td></tr>
+          <tr><td><strong>비거주자 서류미비 (20%)</strong></td><td>조세조약 서류 미수령 해외 저자</td><td class="num">1,000,000</td><td class="num">-200,000</td><td class="num">-20,000</td><td class="num">0</td><td class="num">780,000원</td></tr>
+          <tr><td><strong>법인·과세사업자 (부가세 별도)</strong></td><td>출판사·기획사 세금계산서 발행</td><td class="num">1,000,000</td><td class="num">0</td><td class="num">0</td><td class="num">+100,000</td><td class="num">1,100,000원</td></tr>
+          <tr><td><strong>법인·과세사업자 (부가세 포함)</strong></td><td>계약금액에 부가세 포함 약정</td><td class="num">909,091</td><td class="num">0</td><td class="num">0</td><td class="num">90,909</td><td class="num">1,000,000원</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. 반드시 기억해야 할 3가지 용어·단위 표준</h3>
+      <ol class="proc">
+        <li><strong>미차감인세 (구 ‘미차감선인세’ 대체):</strong> 선인세뿐만 아니라 대규모 반품으로 발생한 마이너스(-) 인세, 기타공제 잔액까지 모두 포괄해 다음 분기 흑자에서 차감하는 통합 개념입니다.</li>
+        <li><strong>원화 금액 정수 원칙:</strong> 대한민국 원화(KRW)는 소수점이 없으므로 모든 정산·지급·세액은 원 단위 정수로 확정되며, 외화(USD/EUR/JPY 등)만 소수 둘째 자리까지 관리합니다.</li>
+        <li><strong>비율 0~100 백분율 통일:</strong> 인세율 <code>10%</code>는 <code>10</code>, 보고율 <code>70%</code>는 <code>70</code>, 소득세율 <code>3%</code>는 <code>3</code>으로 전 화면과 DB가 100% 통일되어 있습니다.</li>
+      </ol>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="ch2" class="page-card" data-tags="all risk">
+      <div class="ch-eyebrow">PART I · 제2장</div>
+      <h2>제2장. 출판 계약 9대 표준 유형과 기초 마스터 세팅 전략</h2>
+      <p class="lead">정산 화면에서 발생하는 문제의 90%는 사실 <strong>[저자]와 [계약] 마스터의 잘못된 초기 설정</strong>에서 비롯됩니다. 아래 기준대로만 등록하면 정산이 저절로 굴러갑니다.</p>
+
+      <h3>1. 저자 및 에이전시 정보 관리 — 절대 놓치면 안 되는 4가지</h3>
+      <ol class="proc">
+        <li><span class="cap">저자 구분</span>을 정확히 지정하세요: 해외 에이전시는 반드시 <code>에이전시</code>로 지정해야 계약 화면의 [에이전시] 선택 팝업에 나타납니다.</li>
+        <li><strong>가족 계좌·대리 수령 주의:</strong> <span class="cap">저자/에이전시명</span>과 <span class="cap">주민/사업자번호</span>는 반드시 <strong>세금 신고 명의자(계약 당사자)</strong>로 두고, <span class="cap">예금주</span>만 실제 계좌주 이름으로 적으세요. 그리고 <span class="cap">정산 주의사항</span>에 “가족 계좌 위임장 수령 완료”를 남기세요.</li>
+        <li><strong>비거주자 서류 확인:</strong> 제한세율 적용 신청서와 거주자증명서를 받기 전에는 절대 <span class="cap">조세조약 적용 서류 확인 완료 (비거주자)</span>에 체크하지 마세요. 서류 없이 10%를 적용하면 세무조사 시 차액+가산세를 출판사가 물게 됩니다.</li>
+        <li><strong>거래 종료 저자는 삭제 금지:</strong> 과거 정산 이력이 있는 저자는 <span class="cap">삭제(&amp;D)</span> 대신 <span class="cap">사용함 (활성 레코드)</span> 체크만 해제하세요.</li>
+      </ol>
+
+      <h3>2. 출판 계약 9대 표준 유형 및 V11 등록 공식</h3>
+      <table class="btbl">
+        <thead><tr><th>계약 상황</th><th>계약 등록 방법 (핵심 포인트)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 단독 저자 · 무상계</strong></td><td>종이책 계약 1건 등록 → 저자 지분 <code>100%</code> → 상계 연결 없음.</td></tr>
+          <tr><td><strong>② 공동 저자 (지분 분배)</strong></td><td>[품목기준인세율]에 도서 전체 인세율(예: <code>10%</code>), 저자 그리드에 각 지분(예: <code>60% / 40%</code>) → 확정인세(<code>6% / 4%</code>) 자동 산출.</td></tr>
+          <tr><td><strong>③ 종이책 + 전자책 + 오디오북 (동일 저작물 상계)</strong></td><td><strong>매체마다 반드시 별도 계약 등록</strong> + 같은 <span class="cap">저작물 *</span> 지정 → 섹션 3 <span class="cap">+ 같은 저작물 불러오기</span> 클릭 → 양방향 상계 자동 완성!</td></tr>
+          <tr><td><strong>④ 동일 저자의 A도서 ↔ B도서 상계</strong></td><td>섹션 3 <span class="cap">+ 같은 저자 다른 품목 불러오기</span>로 두 도서를 양방향 상계 연결.</td></tr>
+          <tr><td><strong>⑤ 타 저자 품목 간 특수 상계</strong></td><td>별도 합의가 있을 때 섹션 3 <span class="cap">+ 다른 저자 품목 추가</span>로 연결.</td></tr>
+          <tr><td><strong>⑥ 개정판 (구판승계)</strong></td><td>개정판 계약 등록 시 섹션 1 <span class="cap">구판찾기</span>로 구판 연결 → 구판의 최종 누적부수·미차감인세 자동 승계!</td></tr>
+          <tr><td><strong>⑦ 국내 저자 해외 수출 수익배분</strong></td><td><span class="cap">판권구분 *</span>=<code>수출</code>, <span class="cap">계약구분</span>=<code>해외 번역출판 수익배분 계약</code>으로 1건 등록 → [해외 번역출판 관리]의 국가별 N건과 연결.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box warn">
+        <div class="box-title">⚠️ [정산·지급 주의사항 관리] — 정산 전 5분 사고 예방 루틴</div>
+        분기·반기 정산을 시작하기 전에 반드시 <strong>[정산·지급 주의사항 관리]</strong>를 열어 <span class="cap">주의사항 있는 계약만 보기</span>를 체크하고 이번 정산주기(예: 분기)만 5분간 훑어보세요. “세금계산서 선발행”, “지급 보류”, “특판 별도 합의” 같은 치명적 예외를 정산 전에 100% 걸러낼 수 있습니다.
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="ch3" class="page-card" data-tags="all law">
+      <div class="ch-eyebrow">PART II · 제3장</div>
+      <h2>제3장. 국내서 정산 완전 정복 (종이·전자·오디오북 &amp; 수출·2차저작권)</h2>
+      <p class="lead">국내서 정산은 <strong>매 분기 반복되는 출판사의 심장 업무</strong>입니다. 아래 5단계 표준 절차대로만 움직이면 실수할 틈이 없습니다.</p>
+
+      <h3>1. 국내서 일괄정산 5단계 표준 마감 프로토콜</h3>
+      <ol class="proc">
+        <li><strong>기간·지급일 설정 &amp; 조회:</strong> <span class="cap">정산연월</span>(예: <code>2026-04 ~ 2026-06</code>), <span class="cap">인세지급일</span>(예: <code>2026-07-25</code>), <span class="cap">정산주기</span>=<code>분기</code> 선택 후 <span class="cap">조회(&amp;Q)</span> 클릭.</li>
+        <li><strong>전표 집계 및 자동 정산:</strong> <span class="cap">인세정산(&amp;G)</span> 클릭 → 전표 원장(매출·반품·특판·전자책·오디오북)이 자동 집계되어 일반/특판 인세, 선인세 공제, 상계액, 인세지급액, 당기잔액이 계산됩니다.</li>
+        <li><strong>🔍 돋보기 샘플 검수 &amp; 주의사항 필터:</strong> 고액 도서·변동(누진) 도서·상계 도서 맨 왼쪽의 <span class="cap">🔍</span> 버튼을 눌러 계산식 전문을 확인하고, <span class="cap">주의사항 행만 필터</span>로 알람 계약을 전수 확인합니다.</li>
+        <li><strong>수기 조정 &amp; 초안 저장:</strong> 합의된 예외 금액은 <span class="cap">조정액</span>에 입력하고 <span class="cap">비고</span>에 사유를 적은 뒤 <span class="cap">저장(&amp;S)</span> → <span class="cap">엑셀(&amp;E)</span>로 팀장님 결재를 받습니다.</li>
+        <li><strong>최종 확정 잠금:</strong> 결재가 완료되면 <span class="cap">정산마감(&amp;M)</span>을 눌러 확정합니다. <em>(마감된 정산만 다음 분기 [전기잔액]·[전기누적]으로 이월되고 저자 보고서·이체내역서로 넘어갑니다!)</em></li>
+      </ol>
+
+      <h3>2. 핵심 계산 공식 한눈에 보기</h3>
+      <div class="box law">
+        <div class="box-title">📐 국내서 정산 3단 공식</div>
+        <code>인세정산액 = 인세소계 + 전기잔액 - 선인세공제 - 기타공제 + 상계액 + 조정액</code><br/>
+        <code>인세지급액 = 인세정산액 &gt; 0 이고 소액보류 기준 이상이면 인세정산액 (미만이면 0원)</code><br/>
+        <code>당기잔액 = 인세정산액 - 인세지급액</code> (음수면 미차감인세로 이월, 양수면 소액보류/미지급 이월)
+      </div>
+
+      <h3>3. 판매부수(변동) 구간 분할 &amp; 수출·2차저작권 정산</h3>
+      <ul>
+        <li><strong>누진 구간 경계 예시:</strong> 『하루 10분 공부법』(정가 18,000원, 1만 부까지 8% / 초과 10%)의 전기 누적이 <code>9,500부</code>, 당기 순판매가 <code>1,200부</code>라면 → 잔여 1구간 <code>500부 × 18,000 × 8% = 720,000원</code> + 2구간 <code>700부 × 18,000 × 10% = 1,260,000원</code> = 합계 <strong>1,980,000원</strong>으로 자동 분할 합산됩니다.</li>
+        <li><strong>수출·2차저작권:</strong> <strong>[인세일괄정산 (국내서 : 수출·2차저작권)]</strong>에서 [해외 번역출판 관리]로부터 연동된 <span class="cap">총매출(실입금액)</span> × 저자 배분율(%)로 정산·저장하면 같은 분기 종이책 인세와 합쳐 저자 보고서·이체내역서에 통합됩니다.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="ch4" class="page-card" data-tags="all risk law">
+      <div class="ch-eyebrow">PART II · 제4장</div>
+      <h2>제4장. 외서 정산 완전 정복 (실제 vs 보고 · 보고율 · 3대 이상치 경고)</h2>
+      <p class="lead">외서(해외 번역서)는 해외 에이전시·원출판사에 <strong>재고 수불(전기재고·발행·기증·판매·현재고)</strong>을 반기마다 보고해야 하므로 국내서보다 훨씬 정교한 검증이 필요합니다.</p>
+
+      <h3>1. 실제(Real) vs 보고(Report) 2단 구조와 보고율</h3>
+      <ul>
+        <li><strong>1행(실제):</strong> 아이피스 전표에서 집계된 우리 출판사의 실제 물류·판매 수치입니다.</li>
+        <li><strong>2행(보고):</strong> 실제 수량에 <span class="cap">신간 보고율(%)</span> / <span class="cap">구간 보고율(%)</span>(예: <code>70%</code>, <code>60%</code>, <code>100%</code>)을 곱해 산출한 해외 저작권사 보고 수치입니다.</li>
+        <li><strong>신간/구간 자동 판정:</strong> 계약의 [초판발행일] 연도가 정산 종료 연도와 같으면 <strong>신간</strong>, 이전 연도면 <strong>구간</strong>으로 자동 분류됩니다.</li>
+        <li><strong>부분 적용 꿀팁:</strong> 특정 에이전시 5권만 100% 보고해야 한다면, 5행을 멀티 선택하고 <span class="cap">보고율 적용(&amp;I)</span> → <strong>“선택한 5건에만 적용”</strong>을 누르면 나머지 행은 건드리지 않고 5건만 100%로 바뀝니다.</li>
+      </ul>
+
+      <h3>2. 절대 무시하면 안 되는 [3대 이상치 경고] 처방전</h3>
+      <div class="box risk">
+        <div class="box-title">🚨 해외 에이전시 감사 리스크를 막는 3대 자동 경고</div>
+        <table class="btbl" style="margin:6px 0 0;background:var(--paper);">
+          <thead><tr><th>경고 유형</th><th>발생 조건</th><th>왜 위험한가?</th><th>해결 방법</th></tr></thead>
+          <tbody>
+            <tr><td><strong>경고 ① 발행 이상</strong></td><td>(보고)전기재고 &gt; (보고)순판매인데 (보고)발행부수 &gt; 0</td><td>재고가 남는데 왜 중쇄를 찍었는지 에이전시가 의심</td><td>실제 중쇄 시점 확인 후 보고 발행부수 또는 보고율 조정</td></tr>
+            <tr><td><strong>경고 ② 음수 재고</strong></td><td><strong>(보고)현재고 &lt; 0</strong></td><td>없는 책을 팔았다는 모순 — 절대 그대로 보고 금지!</td><td>누락된 (보고)발행부수 보정 또는 보고율 조정으로 0 이상 맞춤</td></tr>
+            <tr><td><strong>경고 ③ 과다 보고</strong></td><td>(실제)순판매 &lt; (보고)순판매</td><td>실제 판매보다 더 많이 보고해 출판사가 손해 봄</td><td>보고율이 100% 초과인지 또는 수기 입력 오타인지 확인 수정</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. 1~3안 시뮬레이션 비교 &amp; 상계 핀셋조정</h3>
+      <ul>
+        <li><strong>1~3안 시뮬레이션:</strong> [옵션] 탭에서 시뮬레이션 바를 켜면 “보수안(70/60)”, “표준안(80/70)”, “원안(100)”을 최대 3개까지 저장해 <span class="cap">1~3안 비교(&amp;B)</span>에서 총 지급액과 경고 건수를 비교한 뒤 채택된 안을 원클릭으로 불러올 수 있습니다.</li>
+        <li><strong>상계 핀셋조정(&amp;P):</strong> 같은 에이전시·저작물(종이책↔전자책) 사이에서 상계액을 1원 단위로 미세 조정하며, <strong>그룹 상계액 합계 = 0원</strong>이 맞을 때만 적용되므로 회계 불일치가 원천 차단됩니다.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="ch5" class="page-card" data-tags="all law">
+      <div class="ch-eyebrow">PART II · 제5장</div>
+      <h2>제5장. 정산 이후의 조회 · 피벗 분석 · 월말 예상인세 결산</h2>
+      <p class="lead">정산이 끝나면 이제 저자 문의 응대, 팀별 열람, 거래처별 보고 집계, 월말 회계 충당부채 산출이 이어집니다.</p>
+
+      <table class="btbl">
+        <thead><tr><th>화면명</th><th>언제 쓰나요?</th><th>핵심 실무 기능</th></tr></thead>
+        <tbody>
+          <tr><td><strong>인세정산내역 조회 (국내서 / 외서)</strong></td><td>과거 여러 분기·연도 누적 조회, 저자 전화 응대, 결재용 시트 출력</td><td>• 행 더블클릭 → <strong>[도서별 인세 지급 내역]</strong> 팝업 (5초 응대)<br/>• <strong>[통합 권한 설정(&amp;A)]</strong>으로 편집팀장 본인 팀만 열람 + [숨김] 관리<br/>• <strong>[시트형 보기]</strong> 살아있는 <code>=SUM</code> 수식 + A4 안전 여백 인쇄</td></tr>
+          <tr><td><strong>도서별 거래처 인세정산현황</strong></td><td>서점·거래처별 판매/반품과 외서 보고율 연동 환산총매출 피벗 분석</td><td>• <code>공급가 = 반올림(정가×기준공급률)</code><br/>• <code>(보고)인세정산금액 = 올림(순매출액×보고율)</code><br/>• <code>(신고)환산총매출 = 반올림((보고)인세정산금액÷기준공급률)</code> (외서 전용)<br/>• 필드 드래그로 도서↔거래처 관점 1초 전환</td></tr>
+          <tr><td><strong>예상인세 산출</strong></td><td>월말 회계 결산(미지급 인세 충당금), 분기 중간 손익 시뮬레이션</td><td>• <strong>100% DB 무수정 가계산</strong> (마음껏 시험해도 안전)<br/>• 2×2 보고율(국내/외서×신간/구간) 적용 + [직전 보고율 복원]<br/>• <strong>[엑셀변환(&amp;E)] 시 대외비 [보고율] 컬럼 자동 제외</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section id="ch6" class="page-card" data-tags="all risk">
+      <div class="ch-eyebrow">PART III · 제6장</div>
+      <h2>제6장. 저자 인세보고서 (출력/메일) — 오발송 제로 프로토콜</h2>
+      <p class="lead">저자에게 잘못된 금액이나 타인의 보고서를 보내는 사고는 출판사 신뢰에 직결됩니다. 양식 선택부터 3단 안전장치까지 완벽히 익혀 두세요.</p>
+
+      <h3>1. 상황별 T1 ~ T5 보고서 양식 선택 가이드</h3>
+      <table class="btbl">
+        <thead><tr><th>양식</th><th>추천 상황</th><th>핵심 특징</th></tr></thead>
+        <tbody>
+          <tr><td><strong>T1. 계약별 상세</strong></td><td>단독 저자 1권 계약</td><td>도서 1건당 1페이지 상세 내역 (판매·구간·공제·세금)</td></tr>
+          <tr><td><strong>T2. 저자별 통합 (권장)</strong></td><td>다작 저자 (2권 이상)</td><td>종이책·전자책·수출을 1장에 합쳐 총 실지급액 한눈에 안내</td></tr>
+          <tr><td><strong>T3. 상계 상세</strong></td><td>상계가 발생한 저자</td><td>어느 도서 흑자로 어느 도서 미차감인세를 상계했는지 투명 표기</td></tr>
+          <tr><td><strong>T4. 공동저자 개별 / 외서</strong></td><td>공동저자 간 비공개 · 외서</td><td>본인 지분·세금·계좌만 분리 (상호 비밀 유지)</td></tr>
+          <tr><td><strong>T5. 공동저자 통합</strong></td><td>공동저자 대표 · 내부 결재</td><td>전원 배분 합계 표시 + <strong>타 저자 계좌 끝 4자리 외 마스킹(<code>****1234</code>)</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="box risk">
+        <div class="box-title">🚨 메일 오발송 방지 5계명</div>
+        1. <strong>Gmail/네이버는 반드시 16자리 [앱 비밀번호]</strong>를 [옵션] 탭에 등록하고, 공용 발신 계정 사용 시 <strong>[답장 이메일 (Reply-To)]</strong>에 담당자 개인 메일을 넣으세요.<br/>
+        2. <strong>본문 HTML 표 직접 표시 + PDF 첨부</strong> 조합을 유지해 스마트폰 저자와 인쇄 보관 저자를 모두 만족시키세요.<br/>
+        3. 상계 저자는 <span class="cap">상계 건만</span> 필터로 먼저 추려 <strong>T3 양식</strong>으로 보내고, 나머지는 <span class="cap">메일상태</span>=<code>미발송</code>으로 걸러 <strong>T2 양식</strong>으로 보내면 중복 발송이 0건입니다.<br/>
+        4. 발송 직전 <strong>[메일 발송 전 최종 확인]</strong> 창에서 수신자 수·양식·첨부파일을 반드시 눈으로 확인한 뒤 승인하세요.<br/>
+        5. 우편발송 저자는 <span class="cap">발송방식</span>=<code>우편발송</code>으로 걸러 <span class="cap">선택 대상 일괄 실행</span>에서 <strong>[인쇄]</strong>만 체크해 A4로 일괄 출력하세요.
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section id="ch7" class="page-card" data-tags="all risk law">
+      <div class="ch-eyebrow">PART III · 제7장</div>
+      <h2>제7장. 이체내역서 · 원천징수 신고 · 은행 대량이체 무사고 가이드</h2>
+      <p class="lead">돈이 실제로 통장에서 나가는 마지막 관문입니다. 저자 인세보고서와 동일한 세무 엔진을 쓰므로 <strong>보고서 실지급액 = 이체내역서 실지급액</strong>이 1원 단위까지 일치합니다.</p>
+
+      <ol class="proc">
+        <li><strong>[보기방식] 선택 원칙:</strong>
+          <ul>
+            <li>실제 은행 송금 &amp; 국세청 원천징수 신고 → 반드시 <strong><span class="cap">저자별 합산</span></strong>! (한 저자의 여러 도서를 합쳐 1회 송금 + 합산 기준 10원 절사 원천세 1회 계산)</li>
+            <li>도서별 원가 검수 → <strong><span class="cap">계약별 상세</span></strong>! <em>(10원 절사 특성상 상세 합계와 저자 합산 세금이 10원 차이 날 수 있으며, 법적 기준은 저자별 합산입니다.)</em></li>
+          </ul>
+        </li>
+        <li><strong>이체 3일 전 세금계산서 점검:</strong> <span class="cap">소득세종류</span>=<code>세금계산서</code>만 골라 조회해 법인·사업자 저자에게 세금계산서 발행을 먼저 요청하세요.</li>
+        <li><strong>기업뱅킹 업로드 파일 추출:</strong> <span class="cap">은행 대량이체</span> 버튼을 누르면 <strong>5컬럼(은행 · 계좌 · 실지급액 · 예금주 · 적요)</strong> 엑셀이 즉시 생성됩니다. 수기 입력 없이 기업뱅킹에 바로 올리세요.</li>
+        <li><strong>결재용 A4 &amp; 세무사 제출:</strong> 내부 지출결의서용은 <span class="cap">주민·사업자번호 마스킹</span>을 <strong>켠 상태</strong>로 <span class="cap">시트형 보기 (원천징수 요약)</span>에서 A4 인쇄하고, 세무사 제출용 <span class="cap">이체엑셀(&amp;E)</span>만 마스킹을 <strong>해제</strong>해 전달한 뒤 즉시 마스킹을 다시 켜 두세요.</li>
+      </ol>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section id="ch8" class="page-card" data-tags="all">
+      <div class="ch-eyebrow">PART III · 제8장</div>
+      <h2>제8장. 해외 번역출판 관리 (국내 도서 해외 판권 수출 1:N 생애주기)</h2>
+      <p class="lead">우리 책을 대만·일본·태국·유럽 등에 수출할 때, 계약부터 5년간의 반기 보고 추적·외화 입금·국내 저자 배분 정산까지 한 화면에서 관리합니다.</p>
+      <ol class="proc">
+        <li><strong>1:N 연결:</strong> 먼저 [계약 정보 등록 관리]에 국내 저자와의 <code>해외 번역출판 수익배분 계약</code>(판권구분=<code>수출</code>)을 1건 등록하고, 이 화면 상단 <span class="cap">수익배분 계약</span> 컬럼에 국가별 해외 출판사 계약(N건)을 연결합니다.</li>
+        <li><strong>일정 자동 생성:</strong> 현지 출간일이 확정되면 하단 <span class="cap">출간 · 보고시기 일괄생성</span>으로 계약만료일까지 1~N회차 보고 일정을 한 번에 만듭니다.</li>
+        <li><strong>매월 초 미수령 독촉:</strong> 상단 <span class="cap">보고 누락(미수령)만 보기</span>를 체크해 보고완료일이 지났는데 정산서가 안 온 해외 출판사만 5초 만에 추려 독촉합니다.</li>
+        <li><strong>외화→원화 재계산 &amp; 국내서 연계:</strong> 판매보고서와 송금 환율을 입력 → <span class="cap">이월·실입금 재계산</span> → <span class="cap">저장(&amp;S)</span> → <span class="cap">국내서 수출 정산 열기 ↗</span> 클릭으로 국내 저자 배분 정산까지 옮겨적기 0번으로 완결합니다.</li>
+      </ol>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section id="ch9" class="page-card" data-tags="all risk">
+      <div class="ch-eyebrow">PART IV · 제9장</div>
+      <h2>제9장. 기존 엑셀에서 V11으로 무손실 전환하기 (6단계 이관 가이드)</h2>
+      <p class="lead">기존 엑셀을 쓰던 출판사가 중간 시점에 아이피스 V11으로 넘어올 때는 <strong>반드시 1번 탭 → 6번 탭 순서대로</strong> 이관해야 데이터 연결이 완벽합니다.</p>
+      <table class="btbl">
+        <thead><tr><th>순서</th><th>업로드 탭</th><th>적재 대상 및 주의사항</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1단계</strong></td><td>1. 저자 · 에이전시</td><td>기존 아이피스 거래처(주민/사업자번호)와 자동 매칭해 누락 계좌·주소 보완. 가장 먼저 반영 필수!</td></tr>
+          <tr><td><strong>2단계</strong></td><td>2. 계약 정보 (국내·외서·미출간)</td><td>도서 원장 자동 매칭 + 종이책/전자책 코드가 함께 있으면 계약 자동 분리 생성.</td></tr>
+          <tr><td><strong>3단계</strong></td><td>3. 국내서 정산 · 이월</td><td>직전 마감 분기(예: <code>202604~202606</code>)를 마감 이력으로 적재 → 차기 전기누적·전기잔액 자동 이월.</td></tr>
+          <tr><td><strong>4단계</strong></td><td>4. 외서 정산 · 이월</td><td>직전 마감 반기(예: <code>2026-01~2026-06</code>)를 마감 이력으로 적재 → 차기 보고전기재고·잔액 자동 이월.</td></tr>
+          <tr><td><strong>5~6단계</strong></td><td>5. 인세 지급 · 6. 해외 번역출판</td><td>과거 송금 이력 및 국가별 수출 계약 적재.</td></tr>
+        </tbody>
+      </table>
+      <div class="box tip">
+        <div class="box-title">🛡️ 단일 트랜잭션 안전장치</div>
+        업로드 도중 1건이라도 오류가 발생하면 전체가 자동 롤백(원상복구)되어 DB가 반쪽짜리로 꼬이지 않습니다. 미리보기에서 붉은 오류 행의 [검증 메시지]를 먼저 0건으로 정리한 뒤 반영하세요.
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section id="ch10" class="page-card" data-tags="all">
+      <div class="ch-eyebrow">PART IV · 제10장</div>
+      <h2>제10장. 혼자서도 100% 해결하는 F1 스마트 도움말 &amp; 사내 인수인계</h2>
+      <p class="lead">이 책을 다 외우지 않아도 괜찮습니다. 아이피스 V11의 모든 화면 안에 <strong>실시간 도움말과 4트랙 따라하기, 그리고 우리 출판사 전용 메모장</strong>이 들어 있습니다.</p>
+      <ol class="proc">
+        <li><strong>어디서나 <kbd>F1</kbd> 문맥 점프:</strong> 궁금한 입력칸이나 버튼에 커서를 두고 <kbd>F1</kbd>을 누르면 우측 도움말 패널이 열리며 정확히 그 항목의 설명 위치로 스크롤·하이라이트됩니다.</li>
+        <li><strong>4트랙 따라하기 &amp; 연관 도움말 이동:</strong> 모든 도움말에 <code>기본·단순 / 전문·복합 / 신속 처리 / 예외 대처</code> 4트랙 실습 가이드가 있으며, 하단 <strong>[🔗 연관 도움말]</strong> 카드를 클릭하면 패널 안에서 바로 이동하고 상단 초록색 <strong>[← 원래 도움말]</strong> 버튼으로 즉시 돌아올 수 있습니다.</li>
+        <li><strong>1초 호버 힌트 3지선다:</strong> 각 화면의 <span class="cap">옵션</span> 탭에서 <code>도움말 힌트 카드(권장) / 간단한 기본 툴팁만 / 표시 안 함</code> 중 편한 방식을 고르세요.</li>
+        <li><strong>우리 출판사 전용 자체 메모 &amp; 고정 핀:</strong> 도움말 패널 하단에 “매 분기 20일 세무사 전달”, “OO저자 연락처 특이사항” 같은 우리 회사만의 인수인계 메모를 남기고 고정 핀으로 띄워 두세요. 타 출판사에는 절대 보이지 않습니다.</li>
+      </ol>
+    </section>
+
+    <!-- APPENDIX A -->
+    <section id="appA" class="page-card" data-tags="all risk">
+      <div class="ch-eyebrow">APPENDIX A · 인쇄해 책상 앞에 붙여 두는 체크표</div>
+      <h2>부록 A. 인세 사고 예방 12대 최종 검수 체크리스트</h2>
+      <p class="lead">분기·반기 마감 및 송금 직전, 아래 12가지를 순서대로 체크하세요. <em>(PC에서 체크하면 브라우저에 자동 저장되며, 그대로 인쇄해 결재 서류에 첨부할 수도 있습니다.)</em></p>
+      <div id="chkContainer" class="chk-list">
+        <label class="chk-item"><input type="checkbox" data-k="c1" /><span><strong>[마스터 01]</strong> 신규 출간 도서의 종이책·전자책·오디오북 계약이 빠짐없이 등록되고 [정산대상]이 체크되어 있는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c2" /><span><strong>[마스터 02]</strong> [정산·지급 주의사항 관리]에서 이번 정산주기 주의사항·지급보류·계좌변경 건을 모두 확인했는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c3" /><span><strong>[세무 03]</strong> 개인→법인 전환 저자나 비거주자 조세조약 서류 수령 여부를 [저자 정보]에 최신 반영했는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c4" /><span><strong>[정산 04]</strong> 직전 분기/반기가 [정산마감] 완료되어 이번 기간 [전기잔액]과 [전기누적]이 정상 이월되었는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c5" /><span><strong>[정산 05]</strong> 고액 도서·누진(변동) 도서·특판 도서 3~5건의 [🔍] 산출 근거를 열어 1원 단위 검증했는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c6" /><span><strong>[상계 06]</strong> 종이책↔전자책 등 상계 연결 그룹의 [상계액] 합계가 정확히 0원으로 균형 일치하는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c7" /><span><strong>[외서 07]</strong> 외서 정산에서 [경고사유](음수 재고·발행 이상·과다 보고)가 0건으로 해소되었는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c8" /><span><strong>[마감 08]</strong> 최종 결재 완료 후 [정산마감(&amp;M)]을 눌러 “마감완료” 잠금 상태를 확인했는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c9" /><span><strong>[보고서 09]</strong> 상계 저자(T3)·공동저자(T4/T5 계좌 마스킹)·일반 저자(T2) 양식을 구분해 최종 확인 후 발송했는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c10" /><span><strong>[세금계산서 10]</strong> [이체내역서]에서 [소득세종류]=세금계산서 대상 법인·사업자의 세금계산서를 수령했는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c11" /><span><strong>[송금 11]</strong> [이체내역서]를 반드시 [저자별 합산]으로 조회해 계좌 누락 0건 확인 후 [은행 대량이체] 파일을 뽑았는가?</span></label>
+        <label class="chk-item"><input type="checkbox" data-k="c12" /><span><strong>[보안·신고 12]</strong> 사내 공유 자료는 주민번호 마스킹을 켰고, 다음 달 10일 원천세 신고용 엑셀을 세무사에 전달했는가?</span></label>
+      </div>
+    </section>
+
+    <!-- APPENDIX B -->
+    <section id="appB" class="page-card" data-tags="all risk">
+      <div class="ch-eyebrow">APPENDIX B · 30초 현장 해결사</div>
+      <h2>부록 B. 상황별 긴급 트러블슈팅 처방전 12선</h2>
+      <table class="btbl">
+        <thead><tr><th style="width:28%">발생 증상</th><th style="width:32%">원인</th><th style="width:40%">30초 해결 처방</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 도서가 일괄정산 목록에 안 나와요</strong></td><td>국내외 구분 오설정, [정산대상] 미체크, 정산주기 불일치, 계약상태 미진행</td><td>[계약 정보 등록 관리]에서 4가지 확인 후 저장 → 일괄정산 재조회</td></tr>
+          <tr><td><strong>2. 전기잔액/전기누적이 0으로 떠요</strong></td><td>직전 분기/반기가 “작성중”이고 [정산마감]이 안 되어 있음</td><td>직전 기간을 열어 [정산마감(&amp;M)] 완료 후 이번 기간 재조회</td></tr>
+          <tr><td><strong>3. 정산액은 양수인데 지급액이 0원</strong></td><td>계약의 저자별 [소액보류] 기준(예: 1만 원 미만)에 해당</td><td>정상 동작! [당기잔액]에 양수로 남아 다음 분기 인세와 자동 합산됨</td></tr>
+          <tr><td><strong>4. 에이전시가 계약 팝업에 안 떠요</strong></td><td>[저자 정보]에서 [저자 구분]이 개인/사업자로 되어 있음</td><td>[저자 구분]을 <code>에이전시</code>로 변경하고 [사용함] 체크 후 저장</td></tr>
+          <tr><td><strong>5. 마감 후 오타를 발견했어요</strong></td><td>마감완료 상태는 실수 방지를 위해 셀 편집이 잠겨 있음</td><td>[마감해제(&amp;M)] → 수정 → [저장(&amp;S)] → [정산마감(&amp;M)] 재확정</td></tr>
+          <tr><td><strong>6. 외서 [보고 현재고 &lt; 0] 경고</strong></td><td>보고율로 줄어든 발행부수보다 보고 판매부수가 큼</td><td>해당 행의 (보고)발행부수 보정 또는 보고율 조정으로 0 이상 맞춤</td></tr>
+          <tr><td><strong>7. Gmail 메일 발송 인증 실패</strong></td><td>Google 일반 비밀번호는 SMTP 차단됨</td><td>Google 2단계 인증 후 16자리 [앱 비밀번호] 발급받아 [옵션]에 입력</td></tr>
+          <tr><td><strong>8. 일부 저자 메일이 실패·중단됨</strong></td><td>이메일 공백 또는 일시적 네트워크 오류</td><td>누락 이메일 보완 후 [메일상태]=<code>미발송</code> 필터로 남은 건만 재발송</td></tr>
+          <tr><td><strong>9. 합산 vs 상세 세금이 10원 달라요</strong></td><td>국고금관리법 10원 미만 절사 반올림 특성</td><td>정상! 실제 송금·원천세 신고는 [저자별 합산] 기준이 법적 표준</td></tr>
+          <tr><td><strong>10. 예상인세 엑셀에 보고율이 빠져요</strong></td><td>대외비 보고율 유출 방지 자동 제외 정책</td><td>정상 동작! 내부 확인은 화면 그리드 또는 외서 일괄정산에서 확인</td></tr>
+          <tr><td><strong>11. 그리드 컬럼 배치가 초기화돼요</strong></td><td>열 배치 변경 후 레이아웃 저장을 안 함</td><td>원하는 대로 배치 후 그리드 좌상단 <strong>[☰] → [레이아웃 저장]</strong> 클릭</td></tr>
+          <tr><td><strong>12. 연관 도움말 이동 후 못 돌아와요</strong></td><td>다른 화면 도움말을 열람 중인 상태</td><td>도움말 패널 우측 상단 초록색 <strong>[← 원래 도움말]</strong> 버튼 클릭</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- APPENDIX C -->
+    <section id="appC" class="page-card" data-tags="all">
+      <div class="ch-eyebrow">APPENDIX C · 빠른 참고표</div>
+      <h2>부록 C. 공통 단축키 &amp; 핵심 용어 사전</h2>
+      <table class="btbl">
+        <thead><tr><th>단축키</th><th>동작</th><th>단축키</th><th>동작</th></tr></thead>
+        <tbody>
+          <tr><td><code>F1</code></td><td>현재 컨트롤 문맥 도움말 즉시 열기</td><td><code>F11</code></td><td>상단 검색바 접기 / 펼치기 (표 넓히기)</td></tr>
+          <tr><td><code>Alt + Q</code></td><td>조회</td><td><code>Alt + G</code></td><td>인세 자동계산 (일괄정산)</td></tr>
+          <tr><td><code>Alt + A</code></td><td>신규 추가 / 권한 설정</td><td><code>Alt + S</code></td><td>저장 / DB 반영</td></tr>
+          <tr><td><code>Alt + R</code></td><td>복사 / 재계산 / 새로고침</td><td><code>Alt + M</code></td><td>정산마감 / 마감해제 / 메일발송</td></tr>
+          <tr><td><code>Alt + E</code></td><td>엑셀 출력</td><td><code>Alt + P</code></td><td>인쇄 미리보기 / PDF / 핀셋 상계</td></tr>
+          <tr><td><code>Alt + I</code></td><td>외서 보고율 적용</td><td><code>Alt + C</code></td><td>취소 / 창 닫기</td></tr>
+        </tbody>
+      </table>
+
+      <table class="btbl">
+        <thead><tr><th style="width:24%">용어</th><th>실무 정의</th></tr></thead>
+        <tbody>
+          <tr><td><strong>미차감인세</strong></td><td>선인세 잔액 + 대규모 반품 마이너스 인세 + 기타공제 미차감분을 모두 합친 음수(-) 이월 잔액.</td></tr>
+          <tr><td><strong>구판승계</strong></td><td>개정판 출간 시 구판의 최종 누적 판매부수(누진 구간)와 미차감인세를 신판 계약으로 이어받는 기능.</td></tr>
+          <tr><td><strong>양방향 상계</strong></td><td>연결된 두 품목(예: 종이책↔전자책) 중 어느 쪽에 흑자가 나든 다른 쪽의 미차감인세를 자동 보전하는 구조.</td></tr>
+          <tr><td><strong>소액보류</strong></td><td>인세정산액이 약정 기준(예: 1만 원) 미만이면 이번 송금을 0원으로 보류하고 다음 분기에 합산 지급하는 장치.</td></tr>
+          <tr><td><strong>보고율 (외서)</strong></td><td>전산 실제 수량에 곱해 해외 저작권사 보고 수량을 산출하는 비율(예: 신간 70%, 구간 60%, 실판매 100%).</td></tr>
+          <tr><td><strong>(신고)환산총매출</strong></td><td>외서 전용 지표로, <code>반올림((보고)인세정산금액 ÷ 기준공급률)</code>으로 산출하는 해외 신고용 환산 매출.</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:22px;padding-top:12px;border-top:1px solid var(--border-light);font-size:12px;color:var(--muted);text-align:center;">
+        아이피스(iPiS) 인세관리 V11 실무 완전 정복 바이블 · 빅씽크 · 발행일: 2026년 12월 17일 (작성시각: 2026-12-17 10:45:23) · 모든 수치 예시는 중립 가상 데이터입니다.
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+let baseFont = 14.5;
+function changeFont(delta) {
+  baseFont = Math.max(12, Math.min(18.5, baseFont + delta));
+  document.documentElement.style.setProperty('--font-size', baseFont + 'px');
+}
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  document.getElementById('btnDark').textContent = document.body.classList.contains('dark') ? '☀️ 라이트' : '🌙 다크';
+}
+let activeTag = 'all';
+function filterTag(tag, btn) {
+  activeTag = tag;
+  document.querySelectorAll('.reader-bar .r-btn').forEach(b => {
+    if (b.textContent.includes('전체') || b.textContent.includes('사고예방') || b.textContent.includes('세법')) b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  filterBook();
+}
+function filterBook() {
+  const q = (document.getElementById('bookSearch').value || '').trim().toLowerCase();
+  document.querySelectorAll('.page-card').forEach(sec => {
+    const tags = (sec.getAttribute('data-tags') || 'all').split(' ');
+    const okTag = (activeTag === 'all' || tags.includes(activeTag));
+    const okQ = (!q || sec.textContent.toLowerCase().indexOf(q) >= 0);
+    sec.classList.toggle('hidden', !(okTag && okQ));
+  });
+}
+
+// Persist checklist state in localStorage
+const CHK_KEY = 'ipis_v11_bible_chk_v1';
+function loadChecks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHK_KEY) || '{}');
+    document.querySelectorAll('#chkContainer input[type="checkbox"]').forEach(cb => {
+      const k = cb.getAttribute('data-k');
+      if (saved[k]) { cb.checked = true; cb.closest('.chk-item').classList.add('done'); }
+      cb.addEventListener('change', () => {
+        cb.closest('.chk-item').classList.toggle('done', cb.checked);
+        const cur = JSON.parse(localStorage.getItem(CHK_KEY) || '{}');
+        cur[k] = cb.checked;
+        localStorage.setItem(CHK_KEY, JSON.stringify(cur));
+      });
+    });
+  } catch(e) {}
+}
+loadChecks();
+</script>
+</body>
+</html>

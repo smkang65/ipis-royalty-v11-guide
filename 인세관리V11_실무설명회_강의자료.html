@@ -1,0 +1,1320 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아이피스(iPiS) 인세관리 V11 실무 설명회 강의 자료 (4시간 마스터 과정)</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --sky: #0284c7;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --indigo: #4f46e5;
+  --shadow: 0 4px 20px rgba(15, 23, 42, .06);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, .14);
+}
+body.dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 6px 24px rgba(0,0,0,.45);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+  transition: background .25s, color .25s;
+}
+
+/* Top Sticky Presenter Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, .95);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.brand-pill {
+  font-weight: 900;
+  font-size: 13.5px;
+  letter-spacing: -.2px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 4px;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  box-shadow: 0 0 10px #ef4444;
+}
+.top-search {
+  flex: 1;
+  min-width: 190px;
+  max-width: 340px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.top-search::placeholder { color: rgba(255,255,255,.65); }
+.top-search:focus { background: rgba(255,255,255,.2); border-color: #60a5fa; }
+.top-btn {
+  border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+}
+.top-btn:hover { background: rgba(255,255,255,.22); }
+.top-btn.active { background: #2563eb; border-color: #60a5fa; }
+.timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(2, 132, 199, .28);
+  border: 1px solid rgba(56, 189, 248, .45);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.progress-track {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 120;
+  background: transparent;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+  transition: width .2s;
+}
+
+/* Layout */
+.layout {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 90px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static !important; }
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 62px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+.side-title { font-size: 12px; font-weight: 900; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin: 4px 4px 8px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  transition: all .15s;
+}
+.nav-item:hover { background: rgba(37, 99, 235, .1); color: var(--primary); }
+.nav-item.active { background: var(--primary); color: #fff; }
+.nav-time { font-size: 10.5px; opacity: .75; font-family: Consolas, monospace; }
+.role-filter-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.role-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.role-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+
+/* Slides / Sections */
+.content { display: flex; flex-direction: column; gap: 18px; }
+section.slide {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 66px;
+  transition: border-color .2s, box-shadow .2s;
+}
+section.slide.role-match { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.18), var(--shadow); }
+.slide-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.session-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(37,99,235,.12);
+  color: var(--primary);
+}
+body.dark .session-pill { background: rgba(59,130,246,.22); color: #93c5fd; }
+.role-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.rtag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+section.slide h2 { margin: 0 0 8px; font-size: 21px; font-weight: 900; letter-spacing: -.3px; }
+section.slide .lead { margin: 0 0 16px; color: var(--muted); font-size: 13.8px; }
+
+/* Hero Slide */
+.hero-slide {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #1d4ed8 78%, #0284c7 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 32px 32px 28px !important;
+  position: relative;
+  overflow: hidden;
+}
+.hero-slide h1 { margin: 8px 0 10px; font-size: 30px; font-weight: 900; line-height: 1.25; }
+.hero-slide .lead { color: rgba(255,255,255,.9) !important; font-size: 14.5px; }
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.hkpi {
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.hkpi-v { font-size: 22px; font-weight: 900; }
+.hkpi-l { font-size: 11.8px; opacity: .88; }
+
+/* Timetable */
+.timetable {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.tt-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px 15px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.tt-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tt-card.s2 { border-top-color: var(--emerald); }
+.tt-card.s3 { border-top-color: var(--amber); }
+.tt-card.s4 { border-top-color: var(--indigo); }
+.tt-time { font-family: Consolas, monospace; font-size: 12px; font-weight: 800; color: var(--primary); }
+.tt-card h3 { margin: 4px 0 6px; font-size: 15px; font-weight: 900; }
+.tt-card ul { margin: 0; padding-left: 17px; font-size: 12.5px; color: var(--muted); }
+
+/* Architecture Map (Interactive Click-to-Overlay) */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+}
+.arch-node {
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px 13px;
+  cursor: pointer;
+  transition: all .18s;
+  position: relative;
+}
+.arch-node:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+.arch-step { font-size: 10.5px; font-weight: 800; color: var(--primary); }
+.arch-name { font-size: 13.5px; font-weight: 900; margin: 3px 0; }
+.arch-mini { font-size: 11.8px; color: var(--muted); line-height: 1.45; }
+.arch-cta { font-size: 11px; font-weight: 800; color: var(--sky); margin-top: 6px; }
+
+/* Interactive Spotlight Diagram (Pins ①~⑧ + Tour) */
+.spot-wrap {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  padding: 14px;
+}
+.spot-tour-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.spot-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.spot-btn.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+.spot-stage {
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  padding: 16px;
+  min-height: 290px;
+  color: #0f172a;
+}
+body.dark .spot-stage { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+.wire-bar {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 12px; border-radius: 9px;
+  background: rgba(37,99,235,.08); border: 1px dashed #93c5fd;
+  margin-bottom: 12px;
+}
+.wire-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 720px) { .wire-grid { grid-template-columns: repeat(2, 1fr); } }
+.wire-zone {
+  position: relative;
+  border: 1.5px solid #cbd5e1;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 12px 10px 10px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.wire-zone.lit {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, .22);
+  transform: scale(1.02);
+}
+.pin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #e11d48;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  margin-right: 6px;
+}
+.spot-detail {
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border-left: 4px solid #e11d48;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.spot-detail h4 { margin: 0 0 4px; font-size: 14.5px; color: #e11d48; }
+
+/* Live Simulators */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 14px;
+}
+@media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
+.sim-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+.sim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.sim-row label { font-size: 12.8px; font-weight: 800; }
+.sim-input, .sim-select {
+  width: 195px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 700;
+}
+.sim-result-box {
+  background: var(--surface);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.res-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 13px;
+}
+.res-line.total {
+  border-bottom: none;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 2px solid var(--primary);
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--primary);
+}
+.warn-pill {
+  display: inline-block;
+  margin: 4px 4px 0 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #ffe4e6;
+  color: #be123c;
+  border: 1px solid #fda4af;
+}
+.ok-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* Info Cards & Tables */
+.cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.mini-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+}
+.mini-card h4 { margin: 0 0 6px; font-size: 14.2px; font-weight: 800; }
+.mini-card p, .mini-card li { font-size: 12.8px; color: var(--muted); }
+.mini-card ul { margin: 0; padding-left: 18px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 8px; }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+table.tbl th { background: var(--surface-2); font-weight: 800; }
+
+/* Speaker Notes */
+.speaker-note {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #fefce8;
+  border: 1px dashed #eab308;
+  color: #713f12;
+  font-size: 12.8px;
+}
+body.dark .speaker-note { background: rgba(234,179,8,.14); color: #fef08a; border-color: #ca8a04; }
+body.show-notes .speaker-note { display: block; }
+
+/* Modal Overlay */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, .68);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-lg);
+  animation: popIn .18s ease;
+}
+@keyframes popIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+.modal-close { border: none; background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 5px 11px; font-weight: 800; cursor: pointer; font-family: inherit; }
+
+/* Presentation Slide Mode */
+body.present-mode .layout { grid-template-columns: 1fr; max-width: 1120px; }
+body.present-mode .sidebar { display: none; }
+body.present-mode section.slide { display: none; min-height: calc(100vh - 130px); }
+body.present-mode section.slide.current-slide { display: block; }
+.slide-nav-bar {
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  background: rgba(15, 23, 42, .94);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+body.present-mode .slide-nav-bar { display: flex; }
+
+.hidden { display: none !important; }
+kbd {
+  display: inline-block; padding: 1px 5px; font-size: 11px; font-weight: 800;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; font-family: Consolas, monospace;
+}
+@media print {
+  .topbar, .sidebar, .slide-nav-bar, .modal-backdrop { display: none !important; }
+  .layout { display: block; padding: 0; }
+  section.slide { display: block !important; break-inside: avoid; box-shadow: none; margin-bottom: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+<header class="topbar">
+  <div class="brand-pill"><span class="brand-dot"></span> 아이피스(iPiS) 인세관리 V11 실무 설명회</div>
+  <input id="globalSearch" class="top-search" type="search" placeholder="🔍 강의 자료 즉시 검색 (예: 10원 절사, 누진, 보고율, T5, 상계...)" oninput="runSearch()" />
+  <button id="btnPresent" type="button" class="top-btn" onclick="togglePresentMode()">🎬 슬라이드 모드 (P)</button>
+  <button id="btnNotes" type="button" class="top-btn" onclick="toggleNotes()">🎤 발표자 노트 (N)</button>
+  <button id="btnTheme" type="button" class="top-btn" onclick="toggleTheme()">🌙 다크</button>
+  <div class="timer-box">
+    <span>⏱</span><span id="timerDisplay">04:00:00</span>
+    <button type="button" class="top-btn" style="padding:2px 7px;" onclick="toggleTimer()" id="btnTimerStart">시작</button>
+    <button type="button" class="top-btn" style="padding:2px 7px;" onclick="resetTimer()">리셋</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-title">📑 4시간 설명회 목차</div>
+    <a class="nav-item active" href="#s0" onclick="goSlide(0);return false;"><span>🏠 오프닝 · 타임테이블</span><span class="nav-time">14:00</span></a>
+    <a class="nav-item" href="#s1" onclick="goSlide(1);return false;"><span>🗺 V11 전체 지도 (13화면)</span><span class="nav-time">14:10</span></a>
+    <a class="nav-item" href="#s2" onclick="goSlide(2);return false;"><span>1교시 · 저자·세무·계약</span><span class="nav-time">14:25</span></a>
+    <a class="nav-item" href="#s3" onclick="goSlide(3);return false;"><span>🧮 LIVE 원천세 계산기</span><span class="nav-time">14:40</span></a>
+    <a class="nav-item" href="#s4" onclick="goSlide(4);return false;"><span>2교시 · 국내서 일괄정산</span><span class="nav-time">15:00</span></a>
+    <a class="nav-item" href="#s5" onclick="goSlide(5);return false;"><span>📈 LIVE 누진 구간 계산기</span><span class="nav-time">15:20</span></a>
+    <a class="nav-item" href="#s6" onclick="goSlide(6);return false;"><span>2교시 · 외서 정산·스포트라이트</span><span class="nav-time">15:30</span></a>
+    <a class="nav-item" href="#s7" onclick="goSlide(7);return false;"><span>🌍 LIVE 외서 보고율·경고</span><span class="nav-time">15:45</span></a>
+    <a class="nav-item" href="#s8" onclick="goSlide(8);return false;"><span>3교시 · 조회·피벗·예상인세</span><span class="nav-time">16:00</span></a>
+    <a class="nav-item" href="#s9" onclick="goSlide(9);return false;"><span>3교시 · 보고서 T1~T5·이체·수출</span><span class="nav-time">16:25</span></a>
+    <a class="nav-item" href="#s10" onclick="goSlide(10);return false;"><span>4교시 · 엑셀 이관·도움말</span><span class="nav-time">17:00</span></a>
+    <a class="nav-item" href="#s11" onclick="goSlide(11);return false;"><span>❓ 실무 Q&amp;A · 도입 체크리스트</span><span class="nav-time">17:30</span></a>
+
+    <div class="role-filter-box">
+      <div class="side-title">👥 청중 직무별 하이라이트</div>
+      <button type="button" class="role-btn active" onclick="filterRole('all',this)">전체 보기</button>
+      <button type="button" class="role-btn" onclick="filterRole('edit',this)">📝 편집 · 계약 담당</button>
+      <button type="button" class="role-btn" onclick="filterRole('settle',this)">🧮 인세 정산 담당</button>
+      <button type="button" class="role-btn" onclick="filterRole('tax',this)">💳 회계 · 세무 · 자금</button>
+      <button type="button" class="role-btn" onclick="filterRole('exec',this)">📊 경영진 · 팀장</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- SLIDE 0: HERO & TIMETABLE -->
+    <section id="s0" class="slide hero-slide current-slide" data-roles="edit settle tax exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill" style="background:rgba(255,255,255,.18);color:#fff;">📘 아이피스(iPiS) 인세관리 V11 실무 설명회 · 14:00 ~ 18:00 (4시간)</span>
+        <span style="font-size:12px;opacity:.85;">작성일시: 2026-12-17 10:14:02 · 최신 배포 Ver. 2026.12.17.3</span>
+      </div>
+      <h1>엑셀 수작업 인세 정산에서<br/>1원 오차 없는 통합 인세관리 V11로</h1>
+      <p class="lead">저자·계약 등록부터 국내서·외서·수출 일괄정산, 3대 이상치 자동 경고, 저자 인세보고서(T1~T5) 메일 발송, 국고금관리법 기반 원천징수 및 은행 대량이체까지 — 출판사 인세 실무의 처음과 끝을 4시간 만에 완벽하게 마스터해요.</p>
+      <div class="hero-kpis">
+        <div class="hkpi"><div class="hkpi-v">13개 화면</div><div class="hkpi-l">운영 메뉴 풀 스위트</div></div>
+        <div class="hkpi"><div class="hkpi-v">9대 계약유형</div><div class="hkpi-l">단독·공동·상계·구판승계</div></div>
+        <div class="hkpi"><div class="hkpi-v">1원 정밀도</div><div class="hkpi-l">국고금관리법 10원 절사 엔진</div></div>
+        <div class="hkpi"><div class="hkpi-v">T1 ~ T5</div><div class="hkpi-l">5종 보고서 + 본문 HTML 메일</div></div>
+        <div class="hkpi"><div class="hkpi-v">LIVE 체험</div><div class="hkpi-l">강의안 내 3종 실시간 계산기</div></div>
+      </div>
+
+      <div style="margin-top:20px;" class="timetable">
+        <div class="tt-card" style="color:#0f172a;" onclick="goSlide(2)">
+          <div class="tt-time">1교시 · 14:00 ~ 14:50 (50분)</div>
+          <h3>기초 마스터 &amp; 세무 표준</h3>
+          <ul><li>V11 전체 업무 흐름도 (13화면)</li><li>저자·에이전시 세무·계좌 기준</li><li>9대 계약 유형·구간·특판·상계</li><li>LIVE 원천세 계산기 시연</li></ul>
+        </div>
+        <div class="tt-card s2" style="color:#0f172a;" onclick="goSlide(4)">
+          <div class="tt-time" style="color:var(--emerald);">2교시 · 15:00 ~ 15:50 (50분)</div>
+          <h3>핵심 일괄정산 엔진</h3>
+          <ul><li>국내서 종이·전자·오디오 일괄정산</li><li>수출·2차저작권 수익배분 정산</li><li>외서 실제/보고 2단 비교·보고율</li><li>3대 이상치 경고 &amp; 1~3안 시뮬레이션</li></ul>
+        </div>
+        <div class="tt-card s3" style="color:#0f172a;" onclick="goSlide(8)">
+          <div class="tt-time" style="color:var(--amber);">3교시 · 16:00 ~ 16:50 (50분)</div>
+          <h3>조회·분석·보고·지급·수출</h3>
+          <ul><li>국내/외서 누적 조회·시트형 A4</li><li>도서별 거래처 피벗 &amp; 예상인세</li><li>저자 보고서 T1~T5 · 일괄 메일</li><li>이체내역서·은행 대량이체·해외수출</li></ul>
+        </div>
+        <div class="tt-card s4" style="color:#0f172a;" onclick="goSlide(10)">
+          <div class="tt-time" style="color:var(--indigo);">4교시 · 17:00 ~ 18:00 (60분)</div>
+          <h3>이관 · 도움말 · 현장 Q&amp;A</h3>
+          <ul><li>기존 엑셀 6단계 안전 이관</li><li>F1 도움말 · 4트랙 따라하기 · 자체메모</li><li>실무 FAQ &amp; 도입 체크리스트</li><li>출판사별 맞춤 Q&amp;A</li></ul>
+        </div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 오프닝에서 "오늘 끝나고 돌아가시면 기존 엑셀 수식 깨짐·원천세 10원 오차·보고서 수동 메일 발송 3가지 고민이 완전히 해결됩니다"를 강조하고, <kbd>P</kbd> 키로 슬라이드 모드 전환을 시연해 보세요.</div>
+    </section>
+
+    <!-- SLIDE 1: 13-SCREEN ARCHITECTURE MAP -->
+    <section id="s1" class="slide" data-roles="edit settle tax exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">1교시 · 전체 아키텍처 (14:10 ~ 14:25)</span>
+        <div class="role-tags"><span class="rtag">전 직무 공통</span></div>
+      </div>
+      <h2>🗺 인세관리 V11 13개 운영 화면 한눈에 보기 (클릭 시 상세 오버레이)</h2>
+      <p class="lead">각 화면 카드를 클릭하면 <strong>상세 브리핑 오버레이</strong>가 열려 핵심 역할, 주요 캡션, 실무 팁, 도움말 바로가기까지 즉시 확인할 수 있어요.</p>
+      <div id="archGrid" class="arch-grid"></div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 청중이 "화면이 13개나 되나요?"라고 부담을 느낄 수 있습니다. "기초(3) → 정산(3) → 조회/분석(4) → 보고/지급/수출(3) 딱 4단계 흐름이며, 매 분기 실제로 손대는 건 4~5개 화면뿐입니다"라고 안심시켜 주세요.</div>
+    </section>
+
+    <!-- SLIDE 2: SESSION 1 MASTER & CONTRACT -->
+    <section id="s2" class="slide" data-roles="edit settle tax">
+      <div class="slide-eyebrow">
+        <span class="session-pill">1교시 · 기초 마스터 (14:25 ~ 14:40)</span>
+        <div class="role-tags"><span class="rtag">📝 편집·계약</span><span class="rtag">🧮 인세정산</span><span class="rtag">💳 회계·세무</span></div>
+      </div>
+      <h2>1교시 · 저자/에이전시 마스터 · 9대 계약 유형 · 주의사항 알람</h2>
+      <p class="lead">정산 정확도의 80%는 <strong>초기 마스터(저자 세무 + 계약 조건)</strong>에서 결정돼요. 한 번만 정확히 등록해 두면 매 분기 정산이 클릭 몇 번으로 끝나요.</p>
+      <div class="cards-3">
+        <div class="mini-card">
+          <h4>👤 저자 및 에이전시 정보 관리</h4>
+          <ul>
+            <li>개인·사업자·에이전시·원출판사 <strong>단일 마스터 통합</strong></li>
+            <li>거주자(사업 3.3% · 기타 8.8%) / 비거주자(조세조약 10% · 기본 22%) 자동 세율</li>
+            <li>지방소득세율은 <strong>소득세액의 10%</strong> 표준 통일 (0.3% 금지)</li>
+            <li>이메일 1~3 다중 수신 + 에이전시 보고 포털 접속정보 보관</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📑 계약 정보 등록 관리 (9대 유형)</h4>
+          <ul>
+            <li>좌측 <strong>[계약별]</strong> + <strong>[저자별 펼침]</strong> 2단 탐색</li>
+            <li>종이책·전자책·오디오북·수출·2차저작권 <strong>매체별 별도 계약 + 저작물 그룹</strong></li>
+            <li>공동저자 지분율, 누진 구간(변동), 특판 공급률(50% 이하 등) 다중 조건</li>
+            <li><strong>[구판승계]</strong>로 개정판 누적부수·미차감인세 연속 이월</li>
+            <li><strong>양방향 상계</strong> 자동 연결 + 계약서 PDF/URL 인라인 첨부</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔔 정산·지급 주의사항 관리</h4>
+          <ul>
+            <li>전 계약의 주의사항과 <strong>[정산 시 알람]</strong>을 한 표에서 일괄 점검·수정</li>
+            <li><strong>[주의사항 있는 계약만 보기]</strong>로 정산 전 5분 사고 예방</li>
+            <li>계약 마스터와 100% 양방향 실시간 연동</li>
+            <li>종료된 일회성 주의사항은 기록 보존 + 알람 체크만 해제</li>
+          </ul>
+        </div>
+      </div>
+      <table class="tbl" style="margin-top:14px;">
+        <thead><tr><th>핵심 표준 원칙</th><th>기존 엑셀 방식의 문제</th><th>인세관리 V11 표준 해결</th></tr></thead>
+        <tbody>
+          <tr><td><strong>비율 저장 스케일</strong></td><td>시트마다 <code>0.1</code>과 <code>10</code>이 섞여 100배 뻥튀기 오류 빈발</td><td>전 테이블 <strong>0~100 백분율 통일</strong> (<code>10% → 10.0000</code>, <code>70% → 70.0000</code>)</td></tr>
+          <tr><td><strong>미차감인세 용어</strong></td><td>선인세와 반품 마이너스를 따로 관리해 누락 발생</td><td>선인세 + 반품 적자 + 기타공제 모두 <strong>[미차감인세]</strong>로 통합 이월·상계</td></tr>
+          <tr><td><strong>원화 정수 원칙</strong></td><td>소수점 숨김 표시로 합계 1~2원 불일치</td><td>원화 전 컬럼 <strong>정수(원 단위)</strong> + 출판사 공통 세무 정책 단일 엔진 적용</td></tr>
+        </tbody>
+      </table>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> [계약 정보 등록 관리]에서 종이책과 전자책을 별도 계약으로 등록하되 [저작물]로 묶어 [+ 같은 저작물 불러오기]로 상계하는 구조를 꼭 강조하세요. 실무자들이 가장 많이 묻는 포인트입니다.</div>
+    </section>
+
+    <!-- SLIDE 3: LIVE TAX CALCULATOR -->
+    <section id="s3" class="slide" data-roles="settle tax">
+      <div class="slide-eyebrow">
+        <span class="session-pill">1교시 · LIVE 시연 (14:40 ~ 14:50)</span>
+        <div class="role-tags"><span class="rtag">🧮 인세정산</span><span class="rtag">💳 회계·세무</span></div>
+      </div>
+      <h2>🧮 LIVE 시뮬레이터 ① 원천징수 · 부가세 · 10원 미만 절사 실시간 계산기</h2>
+      <p class="lead">국고금관리법 제47조(소득세·지방소득세 각 10원 미만 절사)와 부가세·출판사 부담(세후 보장) 공식이 실제 V11과 1원 단위까지 동일하게 동작해요. 숫자를 직접 바꿔 보세요!</p>
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-row"><label>세전 지급액 (원)</label><input id="taxAmt" class="sim-input" type="number" value="909085" step="10000" oninput="calcTax()" /></div>
+          <div class="sim-row"><label>과세 · 소득 유형</label>
+            <select id="taxType" class="sim-select" onchange="calcTax()">
+              <option value="biz">거주자 사업소득 (3% + 지방세 10%)</option>
+              <option value="other60">거주자 기타소득 (경비60% → 실효 8.8%)</option>
+              <option value="non10">비거주자 조세조약 (10% + 지방세 10%)</option>
+              <option value="non10no">비거주자 조세조약 (10%, 지방세 면제)</option>
+              <option value="non20">비거주자 서류미비 (20% + 지방세 10%)</option>
+              <option value="vat_ex">법인·사업자 (부가세 별도 10%)</option>
+              <option value="vat_in">법인·사업자 (부가세 포함 10%)</option>
+            </select>
+          </div>
+          <div class="sim-row"><label>세금 부담 주체</label>
+            <select id="taxBurden" class="sim-select" onchange="calcTax()">
+              <option value="author">저자 부담 (세전 금액 기준)</option>
+              <option value="pub">출판사 부담 (세후 실수령 보장)</option>
+            </select>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px;">💡 <strong>909,085원</strong>으로 테스트해 보세요! 원금×0.3% 방식과 <strong>소득세(10원 절사)×10%</strong> 방식의 10원 차이를 한눈에 확인할 수 있어요.</div>
+        </div>
+        <div class="sim-result-box" id="taxResultBox"></div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 기본값 909,085원에서 소득세 27,270원 → 지방소득세 2,720원이 나오는 과정을 보여주시며 "지방소득세는 절대 원금의 0.3%가 아니라 10원 절사된 소득세의 10%입니다"를 설명하면 회계팀 반응이 아주 좋습니다.</div>
+    </section>
+
+    <!-- SLIDE 4: SESSION 2 DOMESTIC & EXPORT SETTLEMENT -->
+    <section id="s4" class="slide" data-roles="settle tax">
+      <div class="slide-eyebrow">
+        <span class="session-pill">2교시 · 국내서 일괄정산 (15:00 ~ 15:20)</span>
+        <div class="role-tags"><span class="rtag">🧮 인세정산</span><span class="rtag">💳 회계·세무</span></div>
+      </div>
+      <h2>2교시 · 국내서 일괄정산 (종이·전자·오디오북 &amp; 수출·2차저작권)</h2>
+      <p class="lead"><strong>조회(&amp;Q) → 인세정산(&amp;G) → 🔍 산출근거 검증·조정 후 저장(&amp;S) → 정산마감(&amp;M)</strong> 4단계로 분기 정산을 완결해요.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h4>📘 국내서 : 종이책 · 전자책 · 오디오북</h4>
+          <ul>
+            <li>전표 원장에서 기간 내 매출·반품·특판·전자책·오디오북 자동 집계</li>
+            <li>행 맨 왼쪽 <strong>[🔍] 돋보기</strong> 클릭 시 구간 분할·특판·선인세·상계 <strong>계산식 전문</strong> 투명 공개</li>
+            <li><strong>[상계 연결 품목 함께 보기]</strong>로 부분 검색 시에도 상계 짝꿍 누락 방지</li>
+            <li>소액보류 기준 미만(예: 1만 원 미만)은 지급액 0원 → [당기잔액] 자동 이월</li>
+            <li>대규모 반품 마이너스 인세도 [당기잔액] 음수(미차감인세)로 자동 이월</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🌏 국내서 : 수출 · 2차저작권</h4>
+          <ul>
+            <li>해외 번역출판 수익배분 및 영상·굿즈 등 2차저작권 전용 정산 화면</li>
+            <li>[해외 번역출판 관리]에서 확정된 <strong>[총매출(실입금액)]</strong> 자동 연동</li>
+            <li><code>인세소계 = 총매출(실입금액) × 저자 배분율(%)</code></li>
+            <li>국내 저자 1건 계약에 대만·일본·태국 N개국 입금액 통합 합산 + 🔍 국가별 상세</li>
+            <li>같은 기간 국내서 종이책 정산과 합쳐 저자 보고서·이체내역서 1건 통합 지급</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> [저장(S)]은 초안 저장, [정산마감(M)]은 확정 잠금(다음 분기 전기이월·보고서·이체 연동 기준)임을 명확히 구분해 주세요. 마감 후에도 [마감해제(M)]로 안전하게 정정할 수 있습니다.</div>
+    </section>
+
+    <!-- SLIDE 5: LIVE TIERED ROYALTY CALCULATOR -->
+    <section id="s5" class="slide" data-roles="edit settle">
+      <div class="slide-eyebrow">
+        <span class="session-pill">2교시 · LIVE 시연 (15:20 ~ 15:30)</span>
+        <div class="role-tags"><span class="rtag">📝 편집·계약</span><span class="rtag">🧮 인세정산</span></div>
+      </div>
+      <h2>📈 LIVE 시뮬레이터 ② 판매부수(변동) 누진 구간 자동 분할 계산기</h2>
+      <p class="lead">전기 누적부수 + 당기 순판매부수가 구간 경계(예: 1만 부, 3만 부)를 넘어갈 때 V11이 구간별로 정확히 쪼개서 합산하는 원리를 실시간으로 체험해 보세요.</p>
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-row"><label>도서 정가 (원)</label><input id="tPrice" class="sim-input" type="number" value="18000" step="500" oninput="calcTier()" /></div>
+          <div class="sim-row"><label>전기 누적순판매부수</label><input id="tPrev" class="sim-input" type="number" value="9500" step="500" oninput="calcTier()" /></div>
+          <div class="sim-row"><label>당기 순판매부수</label><input id="tCur" class="sim-input" type="number" value="1200" step="100" oninput="calcTier()" /></div>
+          <div class="sim-row"><label>1구간 (~10,000부) 인세율(%)</label><input id="tR1" class="sim-input" type="number" value="8" step="0.5" oninput="calcTier()" /></div>
+          <div class="sim-row"><label>2구간 (10,001~30,000부) (%)</label><input id="tR2" class="sim-input" type="number" value="10" step="0.5" oninput="calcTier()" /></div>
+          <div class="sim-row"><label>3구간 (30,001부~) (%)</label><input id="tR3" class="sim-input" type="number" value="12" step="0.5" oninput="calcTier()" /></div>
+        </div>
+        <div class="sim-result-box" id="tierResultBox"></div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 전기 누적 9,500부 + 당기 1,200부 입력 시 1구간 500부(8%) + 2구간 700부(10%)로 자동 쪼개지는 모습을 보여주세요. 개정판 [구판승계]를 연결하면 이 전기 누적이 신판에서도 끊기지 않습니다.</div>
+    </section>
+
+    <!-- SLIDE 6: FOREIGN SETTLEMENT + SPOTLIGHT TOUR -->
+    <section id="s6" class="slide" data-roles="settle exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">2교시 · 외서 일괄정산 스포트라이트 (15:30 ~ 15:45)</span>
+        <div class="role-tags"><span class="rtag">🧮 인세정산</span><span class="rtag">📊 경영진·팀장</span></div>
+      </div>
+      <h2>2교시 · 외서 일괄정산 핵심 8대 기능 스포트라이트 투어 (①~⑧)</h2>
+      <p class="lead">번호 버튼이나 아래 와이어프레임 영역을 클릭해 <strong>외서 일괄정산(기준 폼)</strong>의 8대 핵심 장치를 순서대로 살펴보세요.</p>
+      <div class="spot-wrap">
+        <div class="spot-tour-bar">
+          <button type="button" class="spot-btn" onclick="stepSpot(-1)">◀ 이전</button>
+          <button type="button" class="spot-btn active" data-spot="1" onclick="selectSpot(1)">① 기간·필터</button>
+          <button type="button" class="spot-btn" data-spot="2" onclick="selectSpot(2)">② 신간/구간 보고율</button>
+          <button type="button" class="spot-btn" data-spot="3" onclick="selectSpot(3)">③ 실제/보고 2단</button>
+          <button type="button" class="spot-btn" data-spot="4" onclick="selectSpot(4)">④ 재고 역산</button>
+          <button type="button" class="spot-btn" data-spot="5" onclick="selectSpot(5)">⑤ 3대 이상치 경고</button>
+          <button type="button" class="spot-btn" data-spot="6" onclick="selectSpot(6)">⑥ 핀셋 상계</button>
+          <button type="button" class="spot-btn" data-spot="7" onclick="selectSpot(7)">⑦ 1~3안 시뮬레이션</button>
+          <button type="button" class="spot-btn" data-spot="8" onclick="selectSpot(8)">⑧ 2행 비교 탭</button>
+          <button type="button" class="spot-btn" onclick="stepSpot(1)">다음 ▶</button>
+        </div>
+        <div class="spot-stage">
+          <div class="wire-bar">
+            <div class="wire-zone lit" data-spot="1" onclick="selectSpot(1)" style="flex:1;min-width:150px;"><span class="pin-badge">1</span><strong>정산연월 · 필터 · F11</strong></div>
+            <div class="wire-zone" data-spot="2" onclick="selectSpot(2)" style="flex:1;min-width:150px;"><span class="pin-badge">2</span><strong>신간/구간 보고율(%) · 적용(I)</strong></div>
+            <div class="wire-zone" data-spot="7" onclick="selectSpot(7)" style="flex:1;min-width:150px;"><span class="pin-badge">7</span><strong>시뮬레이션 1~3안 비교(B)</strong></div>
+          </div>
+          <div class="wire-grid">
+            <div class="wire-zone" data-spot="3" onclick="selectSpot(3)"><span class="pin-badge">3</span><strong>1행(실제) / 2행(보고)</strong><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">10열 1:1 대응 · 표시모드 전환</div></div>
+            <div class="wire-zone" data-spot="4" onclick="selectSpot(4)"><span class="pin-badge">4</span><strong>보고 현재고 역산</strong><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">전기+발행-기증-순판매</div></div>
+            <div class="wire-zone" data-spot="5" onclick="selectSpot(5)"><span class="pin-badge">5</span><strong>3대 이상치 자동경고</strong><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">음수재고·과다보고 차단</div></div>
+            <div class="wire-zone" data-spot="6" onclick="selectSpot(6)"><span class="pin-badge">6</span><strong>상계 핀셋조정(P)</strong><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">그룹 합계 0원 실시간 검증</div></div>
+          </div>
+          <div class="wire-zone" data-spot="8" onclick="selectSpot(8)" style="margin-top:10px;"><span class="pin-badge">8</span><strong>2번 탭 [실제 / 보고 2행 비교보기 (엑셀형)]</strong> — 기존 엑셀 양식 그대로 위아래 대조 &amp; 엑셀 출력</div>
+        </div>
+        <div id="spotDetail" class="spot-detail"></div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> ◀ 이전 / 다음 ▶ 버튼으로 ①번부터 ⑧번까지 순서대로 하이라이트하며 설명하면 외서 정산의 복잡한 구조를 청중이 5분 만에 직관적으로 이해합니다.</div>
+    </section>
+
+    <!-- SLIDE 7: LIVE FOREIGN REPORT RATE & 3 WARNINGS SIMULATOR -->
+    <section id="s7" class="slide" data-roles="settle exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">2교시 · LIVE 시연 (15:45 ~ 15:55)</span>
+        <div class="role-tags"><span class="rtag">🧮 인세정산</span><span class="rtag">📊 경영진·팀장</span></div>
+      </div>
+      <h2>🌍 LIVE 시뮬레이터 ③ 외서 보고율 슬라이더 &amp; 3대 이상치 경고 체험기</h2>
+      <p class="lead">보고율 슬라이더를 좌우로 움직이거나 발행부수를 바꿔 보며 <strong>(보고)현재고 역산</strong>과 <strong>3대 이상치 경고</strong>가 어떻게 즉시 반응하는지 체험해 보세요!</p>
+      <div class="sim-grid">
+        <div class="sim-panel">
+          <div class="sim-row"><label>보고율 (%): <strong id="fRateLbl" style="color:var(--primary);">70%</strong></label><input id="fRate" type="range" min="10" max="120" value="70" step="5" style="width:195px;" oninput="calcForeign()" /></div>
+          <div class="sim-row"><label>(보고) 전기재고</label><input id="fPrevStock" class="sim-input" type="number" value="800" step="100" oninput="calcForeign()" /></div>
+          <div class="sim-row"><label>(실제) 발행부수</label><input id="fPrint" class="sim-input" type="number" value="0" step="500" oninput="calcForeign()" /></div>
+          <div class="sim-row"><label>(실제) 기증부수</label><input id="fPresent" class="sim-input" type="number" value="50" step="10" oninput="calcForeign()" /></div>
+          <div class="sim-row"><label>(실제) 순판매부수</label><input id="fNet" class="sim-input" type="number" value="1200" step="100" oninput="calcForeign()" /></div>
+          <div class="sim-row"><label>정가(원) × 인세율(%)</label><div style="display:flex;gap:6px;"><input id="fPrice" class="sim-input" style="width:105px;" type="number" value="18000" oninput="calcForeign()" /><input id="fRoyRate" class="sim-input" style="width:84px;" type="number" value="8" oninput="calcForeign()" /></div></div>
+        </div>
+        <div class="sim-result-box" id="foreignResultBox"></div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 슬라이더를 70%에서 90%로 올리면 [(보고)현재고]가 마이너스로 떨어지면서 빨간 이상치 경고가 즉시 켜지고, 발행부수에 1000부를 넣으면 경고가 초록색 정상으로 바뀌는 모습을 시연해 보세요!</div>
+    </section>
+
+    <!-- SLIDE 8: SESSION 3 INQUIRY, PIVOT, ESTIMATE -->
+    <section id="s8" class="slide" data-roles="edit settle tax exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">3교시 · 조회 · 분석 · 가계산 (16:00 ~ 16:25)</span>
+        <div class="role-tags"><span class="rtag">📝 편집·계약</span><span class="rtag">📊 경영진·팀장</span><span class="rtag">💳 회계·세무</span></div>
+      </div>
+      <h2>3교시 · 정산내역 조회 · 도서별 거래처 피벗 · 예상인세 산출</h2>
+      <p class="lead">정산 마감 이후의 누적 아카이브 조회, 권한별 팀 통제, 거래처 교차 피벗 분석, 월말 회계 결산용 예상인세 가계산까지 4개 화면을 연결해 봐요.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h4>📂 인세정산내역 조회 (국내서 / 외서)</h4>
+          <ul>
+            <li>여러 분기·연도를 묶어 <strong>기간 직접지정</strong> 누적 조회</li>
+            <li>행 더블클릭 → <strong>[도서별 인세 지급 내역]</strong> 팝업 (저자 문의 5초 응대!)</li>
+            <li><strong>통합 권한 설정(&amp;A)</strong>: 편집팀장은 본인 팀만 열람 + 관리자 <strong>[숨김]</strong> 제어</li>
+            <li><strong>[시트형 보기]</strong>: 2단 살아있는 <code>=SUM</code> 수식 + A4 안전 여백 인쇄</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📊 도서별 거래처 인세정산현황 (피벗)</h4>
+          <ul>
+            <li>실시간 전표(매출·반품) + 외서 <strong>[보고율]</strong> 실시간 결합 피벗</li>
+            <li><code>공급가 = 반올림(정가×기준공급률)</code>, <code>(보고)인세정산금액 = 올림(순매출×보고율)</code></li>
+            <li><code>(신고)환산총매출 = 반올림((보고)인세정산금액÷기준공급률)</code> (외서 전용)</li>
+            <li>필드 드래그로 <code>도서→거래처</code> ↔ <code>거래처→도서</code> 1초 전환</li>
+          </ul>
+        </div>
+        <div class="mini-card" style="grid-column: 1 / -1;">
+          <h4>🔮 예상인세 산출 (100% 안전한 DB 무수정 가계산)</h4>
+          <ul>
+            <li>월말 회계 충당부채(미지급 인세) 추정 &amp; 분기 중간 손익 시뮬레이션 전용</li>
+            <li><strong>2×2 보고율(국내/외서 × 신간/구간)</strong> 일괄 적용 + <strong>[직전 보고율 복원]</strong></li>
+            <li>누진 <strong>[구간 산출 내역]</strong> 실시간 표시 + <strong>[엑셀변환(&amp;E)] 시 [보고율] 컬럼 자동 제외(보안)</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 경영진과 회계팀에게 특히 어필되는 파트입니다. "예상인세 화면에서 아무리 숫자를 바꿔도 실제 DB는 1건도 건드리지 않으며, 엑셀 출력 시 내부 보고율 컬럼을 자동 제외해 보안 사고를 막습니다"를 강조하세요.</div>
+    </section>
+
+    <!-- SLIDE 9: SESSION 3 REPORT, PAYMENT, EXPORT -->
+    <section id="s9" class="slide" data-roles="settle tax exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">3교시 · 보고 · 지급 · 해외수출 (16:25 ~ 16:50)</span>
+        <div class="role-tags"><span class="rtag">🧮 인세정산</span><span class="rtag">💳 회계·세무</span><span class="rtag">📊 경영진·팀장</span></div>
+      </div>
+      <h2>3교시 · 저자 인세보고서(T1~T5) · 이체내역서 &amp; 원천징수 · 해외 번역출판</h2>
+      <p class="lead">정산 마감 데이터를 단 한 번의 옮겨적기 없이 <strong>저자 메일 발송 → 은행 대량이체 → 원천세 신고 → 해외 판권 수출</strong>까지 자동 완결해요.</p>
+      <div class="cards-3">
+        <div class="mini-card">
+          <h4>📧 저자 인세보고서 (출력/메일)</h4>
+          <ul>
+            <li><strong>T1(계약별) · T2(저자별 통합) · T3(상계 상세) · T4(공동 개별/외서) · T5(공동 통합+계좌 마스킹)</strong></li>
+            <li><strong>본문 HTML 표 직접 삽입</strong> + PDF/엑셀/PNG 복수 첨부</li>
+            <li><strong>[선택 대상 일괄 실행]</strong>: 메일발송 + PDF 백업 + 엑셀 + 인쇄 동시 처리</li>
+            <li>최종 확인 팝업 + 발송 이력 DB 기록 + 미발송만 재발송</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>💳 이체내역서 및 원천징수</h4>
+          <ul>
+            <li><strong>[저자별 합산]</strong>(실제 은행 송금·세무 신고용) ↔ <strong>[계약별 상세]</strong>(검수용)</li>
+            <li><strong>[은행 대량이체]</strong>: 기업뱅킹 즉시 업로드용 5컬럼(은행·계좌·실지급액·예금주·적요)</li>
+            <li><strong>[이체엑셀(&amp;E)]</strong> + <strong>[시트형 보기 (원천징수 요약)]</strong> A4 출력</li>
+            <li><strong>[주민·사업자번호 마스킹]</strong> 원클릭 On/Off로 개인정보 보호</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>✈️ 해외 번역출판 관리</h4>
+          <ul>
+            <li>국내 저자 수익배분 계약(1) : 해외 출판사 수출 계약(N) 연결</li>
+            <li><strong>[출간 · 보고시기 일괄생성]</strong>으로 1~N회차 캘린더 자동 생성</li>
+            <li><strong>[보고 누락(미수령)만 보기]</strong>로 에이전시 독촉 리스트 5초 추출</li>
+            <li>외화→원천세·커미션→원화 실입금 자동 계산 + <strong>[국내서 수출 정산 열기 ↗]</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 저자 인세보고서의 실지급액과 이체내역서의 실지급액이 동일한 단일 세무 엔진(TaxCalculationService)을 쓰기 때문에 "저자에게 보낸 숫자와 실제 통장 입금액이 1원도 틀리지 않는다"는 점을 강조하세요.</div>
+    </section>
+
+    <!-- SLIDE 10: SESSION 4 MIGRATION & HELP SYSTEM -->
+    <section id="s10" class="slide" data-roles="edit settle tax exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">4교시 · 초기 이관 &amp; 스마트 도움말 (17:00 ~ 17:30)</span>
+        <div class="role-tags"><span class="rtag">전 직무 공통</span></div>
+      </div>
+      <h2>4교시 · 기존 엑셀 6단계 안전 이관 &amp; 아이피스 스마트 도움말 활용법</h2>
+      <p class="lead">도입 초기 데이터 이관부터 실무 중 막힐 때 1초 만에 해결하는 도움말 시스템까지 완벽하게 갖춰져 있어요.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h4>📥 기존 엑셀 데이터 일괄 업로드 (6단계 순서)</h4>
+          <ul>
+            <li><strong>1. 저자·에이전시</strong> → <strong>2. 계약(종이·전자 자동분리)</strong> → <strong>3. 국내서 이월</strong> → <strong>4. 외서 이월</strong> → <strong>5. 지급 이력</strong> → <strong>6. 해외 번역출판</strong></li>
+            <li>기존 아이피스 거래처·도서 원장과 자동 매칭 + 미리보기 오류 사전 차단</li>
+            <li><strong>단일 트랜잭션 적재</strong>: 1건이라도 오류 시 전체 롤백으로 DB 무결성 100% 보장</li>
+            <li>13개 시트 <strong>[표준 양식 다운로드(&amp;T)]</strong> 제공</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>📚 F1 스마트 도움말 &amp; 출판사 자체 메모</h4>
+          <ul>
+            <li>어느 칸에서나 <kbd>F1</kbd> → 해당 항목 설명 섹션으로 정확히 스크롤·하이라이트 점프</li>
+            <li>전 14개 화면 <strong>4트랙 따라하기(기본·전문·신속·예외)</strong> + <strong>81건 실무 Q&amp;A</strong></li>
+            <li>하단 <strong>[🔗 연관 도움말]</strong> 클릭 시 패널 안에서 바로 이동 + <strong>[← 원래 도움말]</strong> 복귀</li>
+            <li><strong>[옵션]</strong> 탭 힌트 3지선다 + 하단 <strong>우리 출판사 전용 자체 메모 &amp; 고정 핀</strong></li>
+            <li>중앙 DB 실시간 동기화: 재설치 없이 항상 최신 도움말 자동 반영</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 현장에서 실제로 F1을 누르고, 연관 도움말 카드를 클릭해 이동했다가 [← 원래 도움말]로 돌아오는 장면과 출판사 자체 메모 등록을 시연하면 청중 만족도가 매우 높습니다.</div>
+    </section>
+
+    <!-- SLIDE 11: FAQ & ADOPTION CHECKLIST -->
+    <section id="s11" class="slide" data-roles="edit settle tax exec">
+      <div class="slide-eyebrow">
+        <span class="session-pill">4교시 · 현장 Q&amp;A &amp; 도입 체크리스트 (17:30 ~ 18:00)</span>
+        <div class="role-tags"><span class="rtag">전 직무 공통</span></div>
+      </div>
+      <h2>❓ 설명회 단골 실무 Q&amp;A &amp; 출판사 도입 체크리스트</h2>
+      <p class="lead">도입 직후 실무자분들이 가장 많이 질문하는 핵심 5가지와 첫 분기 정산 전 체크리스트예요.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h4>💬 자주 묻는 핵심 질문 TOP 5</h4>
+          <ul>
+            <li><strong>Q. 지방소득세율이 왜 0.3%가 아니라 10%인가요?</strong><br/>→ 10원 미만 절사된 [소득세액]의 10%가 법정 기준이기 때문이에요.</li>
+            <li><strong>Q. 종이책과 전자책을 한 계약으로 넣나요?</strong><br/>→ 별도 계약으로 등록하고 [저작물]로 묶어 상계 연결하면 선인세는 통합 차감돼요.</li>
+            <li><strong>Q. 마감했는데 오타를 발견했어요!</strong><br/>→ [마감해제(&amp;M)] → 수정 → [저장(&amp;S)] → [정산마감(&amp;M)]으로 안전하게 재확정해요.</li>
+            <li><strong>Q. 예상인세에서 숫자를 막 바꿔도 되나요?</strong><br/>→ 100% 가계산 전용이라 실제 DB는 절대 변하지 않아요.</li>
+            <li><strong>Q. 저자별 합산과 계약별 상세 세금이 10원 다를 수 있나요?</strong><br/>→ 10원 절사 특성상 정상이며, 실제 은행 이체·세무 신고는 [저자별 합산]이 표준이에요.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>✅ 첫 분기 정산 전 6단계 체크리스트 (클릭해 체크)</h4>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:6px;font-size:12.8px;">
+            <label><input type="checkbox" /> 1. [저자 및 에이전시 정보 관리] 계좌·세율·이메일 1~3 검수 완료</label>
+            <label><input type="checkbox" /> 2. [계약 정보 등록 관리] 종이/전자/외서 계약·선인세·기초이월·상계 확인</label>
+            <label><input type="checkbox" /> 3. [정산·지급 주의사항 관리] 정산 직전 특이사항 알람 5분 점검</label>
+            <label><input type="checkbox" /> 4. [인세일괄정산 (국내서/외서)] 자동 집계 → 🔍 검수 → 경고 0건 → 마감</label>
+            <label><input type="checkbox" /> 5. [저자 인세보고서] SMTP 앱 비밀번호 테스트 후 T1~T5 메일 일괄 발송</label>
+            <label><input type="checkbox" /> 6. [이체내역서 및 원천징수] 은행 대량이체 5컬럼 추출 &amp; 원천세 요약 A4 출력</label>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">🎤 <strong>발표자 노트:</strong> 마지막 30분은 각 출판사의 특수 계약(매절·공동저자·해외 조세조약·상계) 질문을 받아 위 LIVE 시뮬레이터 3종으로 즉석에서 숫자를 검증해 드리며 마무리하세요!</div>
+    </section>
+  </main>
+</div>
+
+<!-- Presentation Bottom Nav -->
+<div class="slide-nav-bar">
+  <button type="button" class="top-btn" onclick="stepSlide(-1)">◀ 이전 (←)</button>
+  <span id="slideCounter" style="font-family:Consolas,monospace;font-weight:800;font-size:13px;">1 / 12</span>
+  <button type="button" class="top-btn" onclick="stepSlide(1)">다음 (→) ▶</button>
+  <button type="button" class="top-btn" onclick="togglePresentMode()">종료 (Esc)</button>
+</div>
+
+<!-- Architecture Detail Overlay Modal -->
+<div id="archModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle" style="margin:0;font-size:18px;font-weight:900;"></h3>
+      <button type="button" class="modal-close" onclick="closeModal()">✕ 닫기</button>
+    </div>
+    <div id="modalBody" style="font-size:13.5px;line-height:1.7;"></div>
+  </div>
+</div>
+
+<script>
+// 1. 13-Screen Architecture Data
+const ARCH_DATA = [
+  { step:'1단계 · 기초', name:'저자 및 에이전시 정보 관리', mini:'계좌·원천세·부가세·이메일·포털', href:'frm_V11_RoyaltySettlementAuthorManage.html',
+    points:['개인·사업자·에이전시·원출판사 단일 마스터 관리','거주자(사업 3.3% / 기타 8.8%) · 비거주자(조세조약 10% / 22%) 세율 자동 연동','지방소득세율 = 소득세액의 10% (0~100 백분율 통일)','이메일 1~3 다중 수신 및 에이전시 보고 포털 ID/PW 보관'] },
+  { step:'1단계 · 기초', name:'계약 정보 등록 관리', mini:'9대 유형·구간·특판·상계·첨부', href:'frm_V11_RoyaltyContractManage.html',
+    points:['좌측 [계약별] + [저자별 펼침] 2단 탐색','공동저자 지분율, 누진 구간(변동), 특판 공급률(50% 이하 등) 다중 조건','[구판승계]로 개정판 누적부수·미차감인세 연속 이월','[+ 같은 저작물 불러오기] 양방향 상계 + 계약서 PDF/URL 인라인 첨부'] },
+  { step:'1단계 · 기초', name:'정산·지급 주의사항 관리', mini:'전 계약 알람 대시보드·인라인 편집', href:'frm_V11_RoyaltySettlementNoticeManage.html',
+    points:['전 계약의 주의사항과 [정산 시 알람]을 한 표에서 일괄 점검·수정','[주의사항 있는 계약만 보기]로 정산 전 5분 사고 예방','계약 마스터·일괄정산 화면과 100% 실시간 양방향 연동'] },
+  { step:'2단계 · 정산', name:'인세일괄정산 (국내서)', mini:'종이·전자·오디오 자동집계·마감', href:'frm_V11_RoyaltySettlementDomesticManage.html',
+    points:['판매·반품·특판·전자책·오디오북 전표 자동 집계','행 왼쪽 [🔍] 클릭 시 누진·특판·선인세·상계 계산식 전문 공개','[상계 연결 품목 함께 보기] + 소액보류·반품 마이너스 자동 이월'] },
+  { step:'2단계 · 정산', name:'인세일괄정산 (수출·2차)', mini:'실입금액×배분율 수익배분 정산', href:'frm_V11_RoyaltySettlementDomesticExportDialog.html',
+    points:['[해외 번역출판 관리] 원화 실입금액 자동 연동','국내 저자 1건 수익배분 계약에 N개국 입금 합산 + 🔍 국가별 상세','같은 분기 국내서 종이책 정산과 통합해 보고서·이체 1건 처리'] },
+  { step:'2단계 · 정산', name:'인세일괄정산 (외서)', mini:'실제/보고 2단·보고율·3대경고', href:'frm_V11_RoyaltySettlementForeignManage.html',
+    points:['1행(실제) / 2행(보고) 1:1 비교 + 2번 탭 엑셀형 2행 비교보기','신간/구간 보고율 일괄 적용(멀티 선택 부분 적용 지원)','3대 이상치 자동 경고 + 핀셋 상계(합계 0원 검증) + 1~3안 시뮬레이션'] },
+  { step:'3단계 · 조회', name:'인세정산내역 조회 (국내서)', mini:'누적 이력·권한·시트형 =SUM', href:'frm_V11_RoyaltySettlementDomesticInquiryList.html',
+    points:['여러 분기·연도 기간 직접지정 누적 조회','행 더블클릭 → [도서별 인세 지급 내역] 5초 응대','팀별 통합 권한·숨김 관리 + 살아있는 =SUM 시트형 A4 출력'] },
+  { step:'3단계 · 조회', name:'인세정산내역 조회 (외서)', mini:'실제/보고 모드·외서 시트형', href:'frm_V11_RoyaltySettlementForeignInquiryList.html',
+    points:['실제+보고 / 실제만 / 보고만 표시 모드 원클릭 전환','행 더블클릭으로 외서 선인세 소진 현황 즉시 확인','2단 살아있는 =SUM 시트형 보기 및 A4 안전 여백 인쇄'] },
+  { step:'3단계 · 분석', name:'도서별 거래처 인세정산현황', mini:'실시간 전표×보고율 피벗 분석', href:'frm_V11_RoyaltySettlementCustomerStatusList.html',
+    points:['실시간 매출·반품 전표 + 외서 보고율 결합 피벗 그리드','기준공급률(%) 기반 공급가·(보고)인세정산금액·(신고)환산총매출 자동 산출','마우스 드래그로 도서↔거래처 관점 자유 전환'] },
+  { step:'3단계 · 분석', name:'예상인세 산출', mini:'DB 무수정 가계산·보고율 제외 엑셀', href:'frm_V11_RoyaltySettlementEstimateManage.html',
+    points:['DB에 영향 없는 100% 안전한 월말 충당부채·손익 가계산','2×2 보고율 일괄 적용 + [직전 보고율 복원] + 구간 산출 내역 표시','[엑셀변환] 시 대외비 [보고율] 컬럼 자동 제외'] },
+  { step:'4단계 · 보고', name:'저자 인세보고서 (출력/메일)', mini:'T1~T5·본문HTML·일괄 메일', href:'frm_V11_RoyaltySettlementReportManage.html',
+    points:['T1(계약별)~T5(공동 통합+계좌 마스킹) 5대 표준 양식','메일 본문 인세보고서 표 직접 표시 + PDF/엑셀/PNG 복수 첨부','[선택 대상 일괄 실행]으로 메일+PDF+엑셀+인쇄 동시 완결'] },
+  { step:'4단계 · 지급', name:'이체내역서 및 원천징수', mini:'저자합산·은행 대량이체·원천세', href:'frm_V11_RoyaltySettlementPaymentManage.html',
+    points:['[저자별 합산] ↔ [계약별 상세] 즉시 전환 + 10원 미만 절사 단일 엔진','기업뱅킹 업로드용 [은행 대량이체] 5컬럼 엑셀 즉시 생성','[시트형 보기 (원천징수 요약)] A4 출력 + 주민번호 마스킹 On/Off'] },
+  { step:'4단계 · 수출', name:'해외 번역출판 관리', mini:'수출계약·회차생성·미수령 추적', href:'frm_V11_RoyaltySettlementExportManage.html',
+    points:['국내 수익배분 계약(1) : 해외 출판사 계약(N) 연결','[출간·보고시기 일괄생성] + [보고 누락(미수령)만 보기]','외화→원천세·커미션→원화 실입금 재계산 + 국내서 수출 정산 연계'] }
+];
+
+function renderArchGrid() {
+  const box = document.getElementById('archGrid');
+  box.innerHTML = ARCH_DATA.map((d, i) =>
+    `<div class="arch-node" onclick="openArchModal(${i})">` +
+    `<div class="arch-step">${d.step}</div>` +
+    `<div class="arch-name">${d.name}</div>` +
+    `<div class="arch-mini">${d.mini}</div>` +
+    `<div class="arch-cta">🔍 상세 오버레이 보기 →</div></div>`
+  ).join('');
+}
+
+function openArchModal(i) {
+  const d = ARCH_DATA[i];
+  document.getElementById('modalTitle').textContent = `${d.step} · ${d.name}`;
+  document.getElementById('modalBody').innerHTML =
+    `<p style="color:var(--muted);margin-top:0;">${d.mini}</p>` +
+    `<ul>${d.points.map(p => `<li style="margin-bottom:6px;">${p}</li>`).join('')}</ul>` +
+    `<div style="margin-top:14px;"><a href="${d.href}" target="_blank" style="display:inline-block;background:var(--primary);color:#fff;text-decoration:none;padding:8px 14px;border-radius:9px;font-weight:800;font-size:13px;">📖 이 화면 상세 도움말 새 탭으로 열기 →</a></div>`;
+  document.getElementById('archModal').classList.add('open');
+}
+function closeModal() { document.getElementById('archModal').classList.remove('open'); }
+
+// 2. Spotlight Tour Data (①~⑧)
+const SPOT_DATA = {
+  1: { t:'① 정산연월 · 다중 필터 · 검색바 접기(F11)', b:'반기(1~6월/7~12월) 기간을 선택해 조회하면 초안이 자동 생성돼요. 발행연도=종료연도이면 신간으로 자동 판정되며, <kbd>F11</kbd>로 상단 5행 검색 영역을 접어 그리드를 넓게 쓸 수 있어요.' },
+  2: { t:'② 신간/구간 보고율(%) 일괄 적용 · 멀티 선택 부분 적용', b:'신간(예: 70%)과 구간(예: 60%) 보고율을 입력하고 <strong>[보고율 적용(&I)]</strong>을 누르면 전체 재계산돼요. 특정 에이전시 5건만 멀티 선택해 100%로 부분 적용할 수도 있어요.' },
+  3: { t:'③ 1행(실제) / 2행(보고) 10열 1:1 Banded Grid & 표시 모드', b:'윗줄에 전산 실제 수량·인세, 아랫줄에 해외 보고 수량·인세를 1:1로 나란히 보여줘요. [실제/보고 표시 모드] 콤보로 둘 다 / 실제만 / 보고만 즉시 전환해요.' },
+  4: { t:'④ 보고 현재고 자동 역산 & 차기 전기재고 자동 이월', b:'<code>(보고)현재고 = (보고)전기재고 + (보고)발행부수 - (보고)기증 - (보고)순판매부수</code>로 수불이 1부도 틀리지 않게 역산되며, 마감 시 다음 반기 [(보고)전기재고]로 자동 이월돼요.' },
+  5: { t:'⑤ 해외 보고 3대 이상치 자동 경고', b:'① 전기재고>순판매인데 신규발행>0 ② <strong>보고 현재고 < 0</strong> ③ 실제 순판매 < 보고 순판매 — 3대 논리 오류를 실시간 감지해 마감 전 확인 팝업으로 사고를 막아요.' },
+  6: { t:'⑥ 상계 핀셋조정(&P) — 그룹 합계 0원 실시간 검증', b:'같은 에이전시·저작물(종이책↔전자책) 사이에서 상계 금액을 1원 단위까지 정밀 조정하며, 그룹 내 상계 합계가 0원이 되어야만 적용돼 회계 불일치를 원천 차단해요.' },
+  7: { t:'⑦ 보고율 1~3안 시뮬레이션 저장 · 비교(&B)', b:'보수안(70/60) vs 표준안(80/70) vs 원안(100) 등 최대 3개 안을 스냅샷 저장하고 총 지급액·경고 건수를 표로 비교한 뒤, 채택된 안을 원클릭으로 불러와 마감해요.' },
+  8: { t:'⑧ 2번 탭 [실제 / 보고 2행 비교보기 (엑셀형)]', b:'기존 출판사 엑셀 정산표처럼 도서 1건당 윗줄 실제, 아랫줄 보고 2행 구조로 펼쳐 보며 경영진 검토 및 엑셀 출력에 바로 활용해요.' }
+};
+let curSpot = 1;
+function selectSpot(n) {
+  curSpot = n;
+  document.querySelectorAll('.spot-btn[data-spot]').forEach(b => b.classList.toggle('active', Number(b.dataset.spot) === n));
+  document.querySelectorAll('.wire-zone[data-spot]').forEach(z => z.classList.toggle('lit', Number(z.dataset.spot) === n));
+  const d = SPOT_DATA[n];
+  document.getElementById('spotDetail').innerHTML = `<h4>${d.t}</h4><div>${d.b}</div>`;
+}
+function stepSpot(delta) {
+  let nxt = curSpot + delta;
+  if (nxt < 1) nxt = 8;
+  if (nxt > 8) nxt = 1;
+  selectSpot(nxt);
+}
+
+// 3. Live Calculator 1: Tax
+const fmt = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const trunc10 = n => Math.floor(n / 10) * 10;
+function calcTax() {
+  const amt = Math.max(0, Number(document.getElementById('taxAmt').value) || 0);
+  const tp = document.getElementById('taxType').value;
+  const burden = document.getElementById('taxBurden').value;
+  let incTax = 0, locTax = 0, vat = 0, preTax = amt, actual = amt, note = '';
+
+  if (tp === 'vat_ex') {
+    vat = Math.round(amt * 0.1);
+    actual = amt + vat;
+    note = '법인·과세사업자 부가세 별도: 공급가액 × 10% (원 단위 반올림), 원천징수 없음';
+  } else if (tp === 'vat_in') {
+    const supply = Math.round(amt / 1.1);
+    vat = amt - supply;
+    preTax = supply;
+    actual = amt;
+    note = `법인·과세사업자 부가세 포함: 공급가액(${fmt(supply)}) + 부가세(${fmt(vat)}) = 계약금액 100% 일치`;
+  } else {
+    let effIncRate = 0.03, hasLoc = true, expRate = 0, rawIncRate = 0.03;
+    if (tp === 'other60') { expRate = 0.6; rawIncRate = 0.20; effIncRate = 0.08; }
+    else if (tp === 'non10') { rawIncRate = 0.10; effIncRate = 0.10; }
+    else if (tp === 'non10no') { rawIncRate = 0.10; effIncRate = 0.10; hasLoc = false; }
+    else if (tp === 'non20') { rawIncRate = 0.20; effIncRate = 0.20; }
+
+    if (burden === 'pub') {
+      const totalRate = effIncRate * (hasLoc ? 1.1 : 1.0);
+      preTax = Math.round(amt / (1 - totalRate));
+      const taxBase = Math.floor(preTax * (1 - expRate));
+      incTax = trunc10(taxBase * rawIncRate);
+      locTax = hasLoc ? trunc10(incTax * 0.1) : 0;
+      actual = amt;
+      note = `출판사 부담(세후 보장): 세전 역산(${fmt(preTax)}) 후 원천세 ${fmt(incTax + locTax)} 출판사 부담 → 저자 실수령 ${fmt(actual)}`;
+    } else {
+      const taxBase = Math.floor(amt * (1 - expRate));
+      incTax = trunc10(taxBase * rawIncRate);
+      locTax = hasLoc ? trunc10(incTax * 0.1) : 0;
+      actual = amt - incTax - locTax;
+      note = `과세표준 ${fmt(taxBase)} → 소득세 10원 절사(${fmt(incTax)}) → 지방세(소득세×10%, 10원 절사: ${fmt(locTax)})`;
+    }
+  }
+  document.getElementById('taxResultBox').innerHTML =
+    `<div class="res-line"><span>세전(공급가) 기준금액</span><strong>${fmt(preTax)}</strong></div>` +
+    `<div class="res-line"><span>원천징수 소득세 (10원 미만 절사)</span><strong style="color:var(--rose);">-${fmt(incTax)}</strong></div>` +
+    `<div class="res-line"><span>지방소득세 (소득세 × 10%, 10원 절사)</span><strong style="color:var(--rose);">-${fmt(locTax)}</strong></div>` +
+    `<div class="res-line"><span>부가가치세 (세금계산서)</span><strong style="color:var(--emerald);">+${fmt(vat)}</strong></div>` +
+    `<div class="res-line total"><span>최종 은행 실지급액</span><span>${fmt(actual)}</span></div>` +
+    `<div style="margin-top:8px;font-size:12px;color:var(--muted);">📌 ${note}</div>`;
+}
+
+// 4. Live Calculator 2: Tiered Royalty
+function calcTier() {
+  const price = Math.max(0, Number(document.getElementById('tPrice').value) || 0);
+  const prev = Math.max(0, Number(document.getElementById('tPrev').value) || 0);
+  const cur = Math.max(0, Number(document.getElementById('tCur').value) || 0);
+  const r1 = (Number(document.getElementById('tR1').value) || 0) / 100;
+  const r2 = (Number(document.getElementById('tR2').value) || 0) / 100;
+  const r3 = (Number(document.getElementById('tR3').value) || 0) / 100;
+
+  let rem = cur, pos = prev;
+  const q1 = Math.max(0, Math.min(rem, 10000 - pos)); rem -= q1; pos += q1;
+  const q2 = Math.max(0, Math.min(rem, 30000 - pos)); rem -= q2; pos += q2;
+  const q3 = Math.max(0, rem);
+
+  const a1 = Math.ceil(q1 * price * r1);
+  const a2 = Math.ceil(q2 * price * r2);
+  const a3 = Math.ceil(q3 * price * r3);
+  const tot = a1 + a2 + a3;
+  document.getElementById('tierResultBox').innerHTML =
+    `<div class="res-line"><span>누적 범위</span><strong>${prev.toLocaleString()}부 → ${(prev + cur).toLocaleString()}부 (+${cur.toLocaleString()}부)</strong></div>` +
+    `<div class="res-line"><span>1구간 (~10,000부 · ${(r1*100).toFixed(1)}%)</span><strong>${q1.toLocaleString()}부 → ${fmt(a1)}</strong></div>` +
+    `<div class="res-line"><span>2구간 (10,001~30,000부 · ${(r2*100).toFixed(1)}%)</span><strong>${q2.toLocaleString()}부 → ${fmt(a2)}</strong></div>` +
+    `<div class="res-line"><span>3구간 (30,001부~ · ${(r3*100).toFixed(1)}%)</span><strong>${q3.toLocaleString()}부 → ${fmt(a3)}</strong></div>` +
+    `<div class="res-line total"><span>당기 분할 합산 인세</span><span>${fmt(tot)}</span></div>`;
+}
+
+// 5. Live Calculator 3: Foreign Report Rate & 3 Warnings
+function calcForeign() {
+  const ratePct = Number(document.getElementById('fRate').value) || 70;
+  document.getElementById('fRateLbl').textContent = ratePct + '%';
+  const rate = ratePct / 100;
+  const prevStock = Number(document.getElementById('fPrevStock').value) || 0;
+  const rPrint = Number(document.getElementById('fPrint').value) || 0;
+  const rPresent = Number(document.getElementById('fPresent').value) || 0;
+  const rNet = Number(document.getElementById('fNet').value) || 0;
+  const price = Number(document.getElementById('fPrice').value) || 0;
+  const royRate = (Number(document.getElementById('fRoyRate').value) || 0) / 100;
+
+  const repPrint = Math.round(rPrint * rate);
+  const repPresent = Math.round(rPresent * rate);
+  const repNet = Math.round(rNet * rate);
+  const repCurStock = prevStock + repPrint - repPresent - repNet;
+  const repRoy = Math.ceil(repNet * price * royRate);
+
+  const warns = [];
+  if (prevStock > repNet && repPrint > 0) warns.push('경고 ① 전기재고 > 보고 순판매인데 보고 발행부수 > 0');
+  if (repCurStock < 0) warns.push(`경고 ② 보고 현재고 마이너스 (${repCurStock.toLocaleString()}부 < 0)`);
+  if (rNet < repNet) warns.push(`경고 ③ 보고 순판매(${repNet})가 실제 순판매(${rNet}) 초과`);
+
+  const badgeHtml = warns.length
+    ? warns.map(w => `<span class="warn-pill">⚠️ ${w}</span>`).join('')
+    : '<span class="ok-pill">✅ 이상치 경고 0건 — 해외 에이전시 보고 가능 상태!</span>';
+
+  document.getElementById('foreignResultBox').innerHTML =
+    `<div class="res-line"><span>(보고) 발행 / 기증 / 순판매</span><strong>${repPrint.toLocaleString()} / ${repPresent.toLocaleString()} / ${repNet.toLocaleString()}부</strong></div>` +
+    `<div class="res-line"><span>(보고) 현재고 (역산)</span><strong style="color:${repCurStock < 0 ? 'var(--rose)' : 'var(--emerald)'};">${repCurStock.toLocaleString()}부</strong></div>` +
+    `<div class="res-line total"><span>(보고) 종이책 인세</span><span>${fmt(repRoy)}</span></div>` +
+    `<div style="margin-top:10px;">${badgeHtml}</div>`;
+}
+
+// 6. Presentation Mode, Search, Role Filter, Timer, Theme
+const slides = Array.from(document.querySelectorAll('section.slide'));
+const navItems = Array.from(document.querySelectorAll('.nav-item'));
+let curSlideIdx = 0;
+
+function goSlide(idx) {
+  curSlideIdx = Math.max(0, Math.min(slides.length - 1, idx));
+  slides.forEach((s, i) => s.classList.toggle('current-slide', i === curSlideIdx));
+  navItems.forEach((n, i) => n.classList.toggle('active', i === curSlideIdx));
+  document.getElementById('slideCounter').textContent = `${curSlideIdx + 1} / ${slides.length}`;
+  document.getElementById('progressFill').style.width = `${((curSlideIdx + 1) / slides.length) * 100}%`;
+  if (!document.body.classList.contains('present-mode')) {
+    slides[curSlideIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+function stepSlide(delta) { goSlide(curSlideIdx + delta); }
+
+function togglePresentMode() {
+  document.body.classList.toggle('present-mode');
+  const on = document.body.classList.contains('present-mode');
+  document.getElementById('btnPresent').classList.toggle('active', on);
+  goSlide(curSlideIdx);
+}
+function toggleNotes() {
+  document.body.classList.toggle('show-notes');
+  document.getElementById('btnNotes').classList.toggle('active', document.body.classList.contains('show-notes'));
+}
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  document.getElementById('btnTheme').textContent = document.body.classList.contains('dark') ? '☀️ 라이트' : '🌙 다크';
+}
+
+function runSearch() {
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  slides.forEach(s => {
+    const match = !q || s.textContent.toLowerCase().indexOf(q) >= 0;
+    s.classList.toggle('hidden', !match);
+  });
+}
+
+function filterRole(role, btn) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  slides.forEach(s => {
+    const roles = (s.getAttribute('data-roles') || '').split(' ');
+    if (role === 'all') { s.classList.remove('role-match', 'hidden'); }
+    else {
+      const ok = roles.includes(role);
+      s.classList.toggle('role-match', ok);
+      s.classList.toggle('hidden', !ok);
+    }
+  });
+}
+
+// 4-Hour Countdown Timer
+let remainSec = 4 * 3600;
+let timerId = null;
+function renderTimer() {
+  const h = String(Math.floor(remainSec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((remainSec % 3600) / 60)).padStart(2, '0');
+  const s = String(remainSec % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${h}:${m}:${s}`;
+}
+function toggleTimer() {
+  if (timerId) {
+    clearInterval(timerId); timerId = null;
+    document.getElementById('btnTimerStart').textContent = '시작';
+  } else {
+    timerId = setInterval(() => { if (remainSec > 0) { remainSec--; renderTimer(); } }, 1000);
+    document.getElementById('btnTimerStart').textContent = '일시정지';
+  }
+}
+function resetTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; document.getElementById('btnTimerStart').textContent = '시작'; }
+  remainSec = 4 * 3600;
+  renderTimer();
+}
+
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'p' || e.key === 'P') togglePresentMode();
+  else if (e.key === 'n' || e.key === 'N') toggleNotes();
+  else if (e.key === 'Escape') { closeModal(); if (document.body.classList.contains('present-mode')) togglePresentMode(); }
+  else if (document.body.classList.contains('present-mode')) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); stepSlide(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); }
+  }
+});
+
+window.addEventListener('scroll', () => {
+  if (document.body.classList.contains('present-mode')) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (max > 0) document.getElementById('progressFill').style.width = `${(window.scrollY / max) * 100}%`;
+});
+
+renderArchGrid();
+selectSpot(1);
+calcTax();
+calcTier();
+calcForeign();
+renderTimer();
+</script>
+</body>
+</html>

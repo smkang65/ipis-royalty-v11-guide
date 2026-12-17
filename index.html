@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아이피스(iPiS) 인세관리 V11 실무설명회 자료실</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --warm: #b45309;
+    --warm-soft: #fffbeb;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff;
+    padding: 44px 20px 40px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3.6vw, 36px);
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0 auto;
+    max-width: 720px;
+    color: rgba(255,255,255,0.88);
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: -24px auto 60px;
+    padding: 0 18px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .big-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .big-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    border-color: var(--primary);
+  }
+  .big-card .tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .tag-blue { background: var(--primary-soft); color: var(--primary); }
+  .tag-teal { background: var(--accent-soft); color: var(--accent); }
+  .tag-warm { background: var(--warm-soft); color: var(--warm); }
+  .big-card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .big-card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+    flex: 1;
+  }
+  .big-card .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--primary);
+    color: #fff;
+  }
+  .big-card.teal .cta { background: var(--accent); }
+  .big-card.warm .cta { background: var(--warm); }
+
+  .download-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .download-bar .info strong { font-size: 15px; display: block; }
+  .download-bar .info span { font-size: 13px; color: var(--muted); }
+  .btn-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #15803d;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .btn-dl:hover { background: #166534; }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .section-head h3 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .search-box {
+    padding: 9px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    width: 280px;
+    max-width: 100%;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 12px;
+  }
+  .help-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, transform .15s;
+    display: block;
+  }
+  .help-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .help-item .step {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .help-item .title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .help-item .desc {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">빅씽크 · 아이피스(iPiS) 공식 자료실</div>
+    <h1>인세관리 V11 실무설명회 통합 자료실</h1>
+    <p>강의 프레젠테이션, 출판사 배포용 실무 바이블(단행본), 14개 전체 화면 상세 도움말과 표준 엑셀 양식을 한곳에서 바로 열람하실 수 있습니다.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="main-grid">
+      <a class="big-card" href="인세관리V11_실무설명회_강의자료.html">
+        <span class="tag tag-blue">발표자 · 설명회 라이브</span>
+        <h2>🎤 실무설명회 강의자료</h2>
+        <p>4시간 실무설명회 슬라이드, 타이머, 13개 화면 오버레이 투어, 원천세·구간 누진·외서 보고율 실시간 계산기가 모두 들어 있습니다.</p>
+        <span class="cta">강의자료 바로 열기 →</span>
+      </a>
+
+      <a class="big-card teal" href="아이피스_인세관리V11_실무완전정복_바이블.html">
+        <span class="tag tag-teal">참석자 배포 · A4 인쇄용</span>
+        <h2>📘 실무 완전정복 바이블</h2>
+        <p>강의 없이도 혼자 읽고 실무에 적용하는 단행본 매뉴얼입니다. 7대 치명 사고 예방, 12항목 체크리스트, 긴급 처방전 12선을 수록했습니다.</p>
+        <span class="cta">실무 바이블 열기 / 인쇄 →</span>
+      </a>
+
+      <a class="big-card warm" href="도움말에 대한 설명서.html">
+        <span class="tag tag-warm">14개 화면 통합 포털</span>
+        <h2>📚 도움말에 대한 설명서</h2>
+        <p>인세관리 V11 전체 14개 화면의 모든 버튼·입력칸 설명, 4트랙 따라하기, 81개 실무 Q&amp;A를 한 번에 검색하고 비교할 수 있습니다.</p>
+        <span class="cta">통합 도움말 포털 열기 →</span>
+      </a>
+    </section>
+
+    <section class="download-bar">
+      <div class="info">
+        <strong>📥 기존 엑셀 데이터 일괄 업로드 표준 양식 (.xlsx)</strong>
+        <span>저자·계약·선인세 등 기존 엑셀 데이터를 V11로 한 번에 옮길 때 사용하는 표준 서식 파일입니다.</span>
+      </div>
+      <a class="btn-dl" href="인세관리V11_표준_가져오기_양식.xlsx" download>엑셀 표준 양식 다운로드</a>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h3>📖 화면별 상세 도움말 바로가기 (14개 전 화면)</h3>
+        <input id="filterInput" class="search-box" type="search" placeholder="화면명·키워드 검색 (예: 외서, 원천세, 엑셀)..." autocomplete="off">
+      </div>
+      <div class="help-grid" id="helpGrid">
+        <a class="help-item" href="frm_V11_RoyaltySettlementAuthorManage.html"><div class="step">01 · 기초 마스터</div><div class="title">저자 및 에이전시 정보 관리</div><div class="desc">국내·해외 저자, 에이전시, 원천세율, 계좌·이메일·포털 관리</div></a>
+        <a class="help-item" href="frm_V11_RoyaltyContractManage.html"><div class="step">02 · 기초 마스터</div><div class="title">계약 정보 등록 관리</div><div class="desc">9종 표준계약, 공동저자 지분, 누진 구간 인세율, 선인세 등록</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementNoticeManage.html"><div class="step">03 · 사고 예방</div><div class="title">정산·지급 주의사항 관리</div><div class="desc">정산 시 자동 팝업되는 저자·계약별 특약 및 주의사항 대시보드</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementDomesticManage.html"><div class="step">04 · 핵심 정산</div><div class="title">인세일괄정산 (국내서 : 종이책·전자책·오디오북)</div><div class="desc">구간 분할 누진 계산, 선인세 상계, 원천세 10원 절사 일괄 정산</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementDomesticExportDialog.html"><div class="step">05 · 핵심 정산</div><div class="title">인세일괄정산 (국내서 : 수출·2차저작권)</div><div class="desc">해외 번역출판 수익배분 및 2차적저작물 국내 저자 정산</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementForeignManage.html"><div class="step">06 · 핵심 정산</div><div class="title">인세일괄정산 (외서 : 종이책·전자책·오디오북)</div><div class="desc">보고율·3대 치명 경고·1~3안 시뮬레이션·핀포인트 선인세 상계</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementDomesticInquiryList.html"><div class="step">07 · 조회 및 검증</div><div class="title">인세정산내역 조회 (국내서)</div><div class="desc">확정된 국내서 정산 이력 조회, 시트형 보기 및 마감 관리</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementForeignInquiryList.html"><div class="step">08 · 조회 및 검증</div><div class="title">인세정산내역 조회 (외서)</div><div class="desc">외서 정산 이력·선인세 잔액·해외 보고서 출력 데이터 검증</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementCustomerStatusList.html"><div class="step">09 · 조회 및 검증</div><div class="title">도서별 거래처 인세정산현황</div><div class="desc">도서·거래처별 출고·반품·순판매 피벗 분석 및 정산 근거 확인</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementEstimateManage.html"><div class="step">10 · 예측·경영</div><div class="title">예상인세 산출</div><div class="desc">결산·자금 계획용 미마감 기간 예상 인세 부채 시뮬레이션</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementReportManage.html"><div class="step">11 · 보고서 발송</div><div class="title">저자 인세보고서 (출력/메일)</div><div class="desc">T1~T5 보고서 서식, PDF 일괄 생성 및 오발송 0% 이메일 발송</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementPaymentManage.html"><div class="step">12 · 지급 및 세무</div><div class="title">이체내역서 및 원천징수</div><div class="desc">실지급액 집계, 은행 대량이체 5컬럼 엑셀, 원천징수 신고 자료</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementExportManage.html"><div class="step">13 · 해외 수출</div><div class="title">해외 번역출판 관리</div><div class="desc">국내 저자 수익배분(1) : 해외 출판사 번역계약(N) 전 생애주기</div></a>
+        <a class="help-item" href="frm_V11_RoyaltySettlementExcelUploadDialog.html"><div class="step">14 · 초기 이관</div><div class="title">기존 엑셀 데이터 일괄 업로드</div><div class="desc">기존 저자·계약·선인세 엑셀을 검증 후 DB에 일괄 반영</div></a>
+      </div>
+    </section>
+
+    <footer>
+      빅씽크 · 아이피스(iPiS) 인세관리 V11 실무 자료실 &nbsp;|&nbsp; 오프라인·온라인 모두 100% 동일하게 동작합니다.
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      var input = document.getElementById('filterInput');
+      var items = Array.prototype.slice.call(document.querySelectorAll('.help-item'));
+      input.addEventListener('input', function() {
+        var q = (input.value || '').trim().toLowerCase();
+        items.forEach(function(el) {
+          var txt = el.textContent.toLowerCase();
+          el.style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

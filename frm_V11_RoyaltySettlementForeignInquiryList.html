@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>인세정산내역 조회 (외서) — 아이피스(iPiS) 인세관리 V11 도움말</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #6ee7b7;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --indigo: #4338ca;
+  --indigo-soft: #eef2ff;
+  --indigo-border: #c7d2fe;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, .05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 14px 16px 72px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.container { max-width: 980px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+  color: #fff;
+  padding: 20px 22px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, .22);
+  margin-bottom: 14px;
+}
+.hero-path {
+  display: inline-block;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, .18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: .2px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.hero p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .92);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hero-stat {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, .22);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Sticky TOC */
+.toc-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: blur(8px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .07);
+}
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toc-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--primary-dark);
+}
+.toc-actions { display: flex; gap: 6px; align-items: center; }
+.toc-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.toc-btn:hover { background: #e2e8f0; }
+.toc-body { margin-top: 8px; }
+.toc-sticky.collapsed .toc-body { display: none; }
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.toc-links a {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all .15s;
+}
+.toc-links a:hover { background: #dbeafe; transform: translateY(-1px); }
+.toc-links a.walkthrough-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+  font-weight: 800;
+}
+.toc-links a.walkthrough-pill:hover { background: #d1fae5; }
+.toc-links a.example-pill {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fdba74;
+  font-weight: 800;
+}
+.toc-links a.example-pill:hover { background: #ffedd5; }
+.toc-links a.xref-pill {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #a5b4fc;
+  font-weight: 700;
+}
+.toc-links a.xref-pill:hover { background: #e0e7ff; }
+
+.search-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, .15); }
+.search-status { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* Sections */
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 118px;
+}
+section.card.highlight-jump {
+  animation: pulseBorder 1.8s ease;
+}
+@keyframes pulseBorder {
+  0% { box-shadow: 0 0 0 4px rgba(29, 78, 216, .35); border-color: #2563eb; }
+  100% { box-shadow: var(--shadow); border-color: var(--border); }
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid #eff6ff;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+.back-top {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.back-top:hover { background: #e2e8f0; color: #0f172a; }
+
+.lead { margin: 0 0 12px; color: #334155; }
+
+/* Callouts */
+.callout {
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 10px 0 14px;
+  font-size: 13px;
+  border-left: 4px solid;
+}
+.callout.info { background: #eff6ff; border-color: #2563eb; color: #1e3a8a; }
+.callout.tip { background: #ecfdf5; border-color: #059669; color: #065f46; }
+.callout.warn { background: #fffbeb; border-color: #d97706; color: #92400e; }
+.callout.danger { background: #fff1f2; border-color: #e11d48; color: #9f1239; }
+.callout strong { font-weight: 800; }
+
+/* UI Element Table */
+.el-table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+table.el-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+}
+table.el-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+table.el-table td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+table.el-table tr:nth-child(even) td { background: #fafcff; }
+.cap {
+  display: inline-block;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.2px;
+}
+.badge-kind {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+.why-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #475569;
+  background: #f8fafc;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border-left: 3px solid #94a3b8;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+  font-family: Consolas, monospace;
+}
+
+/* Walkthrough Section */
+section.wt-box {
+  border-color: var(--emerald-border);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 110px);
+}
+section.wt-box .sec-head { border-bottom-color: #a7f3d0; }
+section.wt-box .sec-head h2 { color: #065f46; }
+.wt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wt-tab {
+  border: 1px solid #a7f3d0;
+  background: #ffffff;
+  color: #065f46;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+}
+.wt-tab:hover { background: #d1fae5; }
+.wt-tab.active { background: #047857; color: #fff; border-color: #047857; }
+.wt-card {
+  border: 1px solid #d1fae5;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.wt-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.wt-track-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.wt-track-basic { background: #dcfce7; color: #166534; }
+.wt-track-pro { background: #dbeafe; color: #1e40af; }
+.wt-track-fast { background: #fef9c3; color: #854d0e; }
+.wt-track-exc { background: #ffedd5; color: #9a3412; }
+.wt-card h3 { margin: 0; font-size: 14.5px; color: #0f172a; }
+.wt-goal { margin: 4px 0 10px; font-size: 12.8px; color: #475569; }
+ol.wt-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+ol.wt-steps li {
+  margin-bottom: 7px;
+  line-height: 1.65;
+}
+.wt-result {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px dashed #6ee7b7;
+  font-size: 12.5px;
+  color: #065f46;
+}
+
+/* Q&A Examples Section */
+section.qa-box {
+  border-color: var(--amber-border);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 110px);
+}
+section.qa-box .sec-head { border-bottom-color: #fde68a; }
+section.qa-box .sec-head h2 { color: #9a3412; }
+.qa-list { display: flex; flex-direction: column; gap: 10px; }
+.qa-card {
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.qa-q {
+  font-weight: 800;
+  color: #9a3412;
+  font-size: 13.8px;
+  margin-bottom: 6px;
+}
+.qa-a { color: #1e293b; font-size: 13px; }
+.qa-a p { margin: 4px 0; }
+.qa-formula {
+  margin-top: 6px;
+  padding: 7px 10px;
+  background: #fff7ed;
+  border-left: 3px solid #f97316;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #7c2d12;
+}
+
+/* Cross Reference Section */
+section.xref-box {
+  border-color: var(--indigo-border);
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100px);
+}
+section.xref-box .sec-head { border-bottom-color: #c7d2fe; }
+section.xref-box .sec-head h2 { color: #3730a3; }
+.xref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.xref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #c7d2fe;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .15s;
+}
+.xref-card:hover {
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, .12);
+  transform: translateY(-1px);
+}
+.xref-title {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #3730a3;
+}
+.xref-benefit {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+.xref-when {
+  font-size: 11.5px;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Floating Back-To-Top */
+.float-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  background: #1e3a8a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, .35);
+  font-family: inherit;
+}
+.float-top:hover { background: #1d4ed8; }
+.hidden-by-filter { display: none !important; }
+mark.hl { background: #fef08a; padding: 0 2px; border-radius: 3px; }
+/* 초슬림 통합 헤더+목차 바 (기본 접힘 -> 본문 공간 극대화) */
+body { padding: 8px 12px 64px !important; }
+.toc-sticky {
+  padding: 7px 11px !important;
+  margin-bottom: 10px !important;
+  border-color: #bfdbfe !important;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%) !important;
+}
+.toc-brand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.toc-crumb {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.toc-form-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.toc-summary {
+  font-size: 12.2px;
+  color: #334155;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+section.card { padding: 14px 16px !important; margin-bottom: 11px !important; scroll-margin-top: 64px !important; }
+</style>
+</head>
+<body id="top">
+<div class="container">
+  <nav id="tocBox" class="toc-sticky collapsed" aria-label="도움말 제목 및 목차">
+    <div class="toc-header">
+      <div class="toc-brand">
+        <span class="toc-crumb">인세관리V11 &gt; 인세정산내역 조회 (외서)</span>
+        <span class="toc-form-name">📖 인세정산내역 조회 (외서)</span>
+      </div>
+      <div class="toc-actions">
+        <button id="btnToggleToc" type="button" class="toc-btn" onclick="toggleToc()">📑 목차·요약 펼치기 ▾</button>
+      </div>
+    </div>
+    <div class="toc-body">
+      <p class="toc-summary">역대 모든 외서 정산 내역의 전산(실제) 실적과 해외 보고(Report) 실적을 기간·에이전시·팀별로 통합 조회·비교하고, 살아있는 =SUM 시트형 보기 및 A4 출력까지 제공하는 외서 아카이브 화면이에요.</p>
+      <div class="toc-links"><a href="#sec-query" onclick="jumpToSection('sec-query');return false;">① 상단 검색 필터&#183;기간</a><a href="#sec-compare" onclick="jumpToSection('sec-compare');return false;">② 실제&#183;보고 표시 모드 비교</a><a href="#sec-history" onclick="jumpToSection('sec-history');return false;">③ 더블클릭 도서별 지급이력</a><a href="#sec-auth" onclick="jumpToSection('sec-auth');return false;">④ 통합 권한&#183;숨김 관리</a><a href="#sec-sheet" onclick="jumpToSection('sec-sheet');return false;">⑤ [시트형 보기] &#183; 엑셀 &#183; A4 인쇄</a><a class="walkthrough-pill" href="#sec-walkthrough" onclick="jumpToSection('sec-walkthrough');return false;">👣 따라하기</a><a class="example-pill" href="#sec-examples" onclick="jumpToSection('sec-examples');return false;">★ 예시를 통한 사용법</a><a class="xref-pill" href="#sec-xref" onclick="jumpToSection('sec-xref');return false;">🔗 연관 도움말</a></div>
+      <div class="search-row">
+        <input id="helpSearchInput" class="search-input" type="search" placeholder="🔍 이 도움말 안에서 캡션·컬럼·질문 검색 (예: 선인세, 상계, 원천세...)" oninput="runHelpSearch()" />
+        <span id="helpSearchStatus" class="search-status"></span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="sec-query" class="card"><div class="sec-head"><h2>① 상단 다중 검색 필터 및 기간 조회 완전 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">국내서 조회 화면과 동일한 직관적 필터 구조에 외서 필수 검색 조건(<strong>[에이전시]</strong>)을 더해, 반기·연간 외서 정산 이력을 빠르게 찾아볼 수 있어요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">회사 / 판권구분 / 팀 / 정산주기 / 마감상태</span></td><td><span class="badge-kind">콤보 5종</span></td><td>출판사, 외서 종이책·전자책·오디오북, 팀(도서그룹), 반기/연 주기, 마감확정/작성중 상태로 걸러요.<span class="why-note">💡 왜 이 캡션/기능인가요? 에이전시 보고용 마감확정 데이터만 정확히 추려낼 때 필수예요.</span></td><td>권한에 따라 조회 가능한 팀 범위가 자동 적용돼요.</td></tr><tr><td><span class="cap">계약코드 / 품목 / 에이전시 / 저작물 / 인세지급일</span></td><td><span class="badge-kind">검색 5종</span></td><td>계약코드, 도서코드·명, 에이전시명·저자명, 저작물, 지급일자로 정밀 조회해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 특정 해외 에이전시와의 반기 정산 이력 전체를 1초 만에 모을 수 있어요.</span></td><td><kbd>Enter</kbd> 키로 즉시 조회해요.</td></tr><tr><td><span class="cap">정산기간 / 정산연월 (시작 ~ 종료)</span></td><td><span class="badge-kind">기간 연동</span></td><td>특정 반기·연도를 고르거나 시작~종료 연월을 직접 입력해 여러 반기를 한 번에 묶어 조회해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 연간 외서 총 지급액·보고율 추이를 비교할 때 유용해요.</span></td><td>좌측 7열(정산기간~에이전시)이 고정되어 스크롤해도 행을 놓치지 않아요.</td></tr></tbody></table></div></section><section id="sec-compare" class="card"><div class="sec-head"><h2>② [실제&#183;보고 표시 모드] 및 외서 전 컬럼 해설</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">외서 정산은 컬럼 수가 많기 때문에, 목적에 따라 <strong>전산(실제)</strong>과 <strong>해외 보고(Report)</strong> 컬럼을 선택적으로 표시할 수 있어요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">실제&#183;보고 표시 모드</span></td><td><span class="badge-kind">콤보박스</span></td><td><strong>실제 + 보고 둘 다 보기</strong> / <strong>실제만 보기</strong> / <strong>보고만 보기</strong> 중 선택해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 내부 원가 분석 때는 “실제만”, 에이전시 보고서 대조 때는 “보고만”, 괴리율 검토 때는 “둘 다”로 즉시 전환할 수 있어요.</span></td><td>컬럼 전환 시에도 필터·정렬 상태는 그대로 유지돼요.</td></tr><tr><td><span class="cap">보고율 / (실제)전기재고~인세소계 / (보고)전기재고~인세소계</span></td><td><span class="badge-kind">2단 비교 컬럼</span></td><td>적용된 보고율(<code>70%</code>, <code>100%</code> 등 — 하단 푸터에 평균 보고율 표시)과 실제/보고 각각의 전기재고·발행·기증·현재고·순판매·종이책/전자책 인세·인세소계를 나란히 보여줘요.<span class="why-note">💡 왜 이 캡션/기능인가요? 실제 판매 대비 해외 보고 비율과 재고 차이를 한 화면에서 투명하게 대조할 수 있어요.</span></td><td>열 선택기에서 [원출판사], [계약통화], [선인세(외화)], [적용환율], [경고사유]도 꺼내 볼 수 있어요.</td></tr></tbody></table></div></section><section id="sec-history" class="card"><div class="sec-head"><h2>③ 행 더블클릭 → [도서별 인세 지급 내역] 누적 확인</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">외서 도서 행을 <strong>더블클릭</strong>하면 역대 반기별 보고 판매부수·보고 인세·선인세 차감 누적 현황 팝업이 즉시 열려요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">도서별 인세 지급 내역 팝업</span></td><td><span class="badge-kind">더블클릭</span></td><td>해당 외서 계약의 초판 이후 반기별 정산·지급 이력과 잔여 선인세(미차감인세)를 시간순으로 보여줘요.<span class="why-note">💡 왜 이 캡션/기능인가요? “이 외서 선인세 USD 5,000 중 아직 얼마가 덜 까였나요?” 질문에 3초 만에 정확히 답할 수 있어요.</span></td><td>팝업에서 바로 과거 내역 엑셀 출력도 가능해요.</td></tr></tbody></table></div></section><section id="sec-auth" class="card"><div class="sec-head"><h2>④ [권한 설정(&amp;A)] 및 [숨김 항목 포함] 관리</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">국내서 조회 화면과 동일한 통합 권한 체계를 공유해 팀별 열람 범위와 비공개 행 숨김을 일관되게 관리해요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">권한 설정(&amp;A) / 숨김 / 숨김 항목 포함</span></td><td><span class="badge-kind">권한&#183;숨김</span></td><td>역할·팀별 조회 범위 통제와 관리자 전용 행 숨김/표시 토글이에요.<span class="why-note">💡 왜 이 캡션/기능인가요? 편집팀장은 본인 팀 외서만 조회하고, 관리자는 [숨김 항목 포함]으로 전체를 검수할 수 있어요.</span></td><td>체크 즉시 DB에 반영돼요.</td></tr></tbody></table></div></section><section id="sec-sheet" class="card"><div class="sec-head"><h2>⑤ [시트형 보기] 살아있는 =SUM 수식 &#183; 엑셀 저장 &#183; A4 인쇄</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div><p class="lead">외서 정산 원본 엑셀과 동일한 구조의 <strong>2단 살아있는 <code>=SUM</code> 합계행</strong>(수량·실적 합계 / 인세·정산 합계) 시트형 보기를 제공해요.</p><div class="el-table-wrap"><table class="el-table"><thead><tr><th style="width:19%">화면 캡션</th><th style="width:11%">유형</th><th style="width:42%">의미 · 탄생 배경</th><th style="width:28%">실무 영향 · 주의사항</th></tr></thead><tbody><tr><td><span class="cap">엑셀 파일 저장(&amp;X) / 인쇄 미리보기 / 엑셀(&amp;E)</span></td><td><span class="badge-kind">출력 3종</span></td><td>시트형 탭의 <strong>[엑셀 파일 저장(&X)]</strong>으로 수식·틀고정 포함 <code>.xlsx</code> 저장, <strong>[인쇄 미리보기]</strong>로 A4 안전 여백 인쇄를 바로 실행해요.<span class="why-note">💡 왜 이 캡션/기능인가요? 보고율 셀도 엑셀 표준 <code>%</code> 서식으로 출력되어 엑셀에서 평균·합계 분석을 바로 이어갈 수 있어요.</span></td><td>표준 목록 탭에서는 상단 [엑셀(&E)]로 현재 필터된 표를 바로 저장해요.</td></tr></tbody></table></div></section>
+    <section id="sec-walkthrough" class="card wt-box">
+  <div class="sec-head"><h2>👣 따라하기 — 상황별 단계별 실습 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">화면의 실제 버튼·입력칸 캡션을 그대로 따라 누르며 익힐 수 있도록 <strong>기본·전문·신속·예외 4가지 트랙</strong>으로 구성했어요. 원하는 트랙만 골라 보실 수도 있어요.</p>
+  <div class="wt-tabs">
+    <button type="button" class="wt-tab active" onclick="filterWalkthrough('all',this)">전체 보기 (4)</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('basic',this)">🟢 기본·단순</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('pro',this)">🔵 전문·복합</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('fast',this)">⚡ 신속 처리</button>
+    <button type="button" class="wt-tab" onclick="filterWalkthrough('exc',this)">🟠 예외 대처</button>
+  </div>
+  <div class="wt-card" data-track="basic"><div class="wt-card-head"><span class="wt-track-badge wt-track-basic">🟢 기본&#183;단순</span><h3>특정 에이전시의 2026년 상반기 확정 외서 정산 내역 뽑기</h3></div><p class="wt-goal">『A 에이전시』의 상반기 마감 외서 내역을 조회해 엑셀로 정리해요.</p><ol class="wt-steps"><li><strong>[정산기간]</strong>에서 <code>2026년 상반기</code>, <strong>[마감상태]</strong>=<code>마감확정</code>을 선택해요.</li><li><strong>[에이전시]</strong> 칸에 <code>A 에이전시</code>를 입력하고 <kbd>Enter</kbd>를 눌러 조회해요.</li><li><strong>[실제·보고 표시 모드]</strong>를 <code>보고만 보기</code>로 바꾸고 <strong>[엑셀(&amp;E)]</strong>로 저장해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 에이전시 대조용 깔끔한 보고 수치 전용 엑셀 파일이 5초 만에 완성돼요.</div></div><div class="wt-card" data-track="pro"><div class="wt-card-head"><span class="wt-track-badge wt-track-pro">🔵 전문&#183;복합</span><h3>실제 vs 보고 2단 비교 + 시트형 보기 A4 결재 보고서 출력하기</h3></div><p class="wt-goal">경영진 보고용으로 실제 매출 대비 보고율·보고 인세 차이를 한눈에 보는 시트형 보고서를 인쇄해요.</p><ol class="wt-steps"><li><strong>[실제·보고 표시 모드]</strong>를 <code>실제 + 보고 둘 다 보기</code>로 두고 <strong>[조회(&amp;Q)]</strong>해요.</li><li>하단 푸터에서 <code>평균 보고율</code>과 <code>(실제)인세소계</code> vs <code>(보고)인세소계</code> 차이를 확인해요.</li><li><strong>[시트형 보기]</strong> 탭으로 전환해 2단 <code>=SUM</code> 합계행을 검토한 뒤 <strong>[인쇄 미리보기]</strong>로 A4 출력해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 내부 실제 실적과 해외 보고 실적이 투명하게 비교되는 A4 결재 문서가 완성돼요.</div></div><div class="wt-card" data-track="fast"><div class="wt-card-head"><span class="wt-track-badge wt-track-fast">⚡ 신속 처리</span><h3>행 더블클릭으로 외서 선인세 잔액 및 반기별 추이 3초 확인하기</h3></div><p class="wt-goal">특정 외서의 역대 반기별 판매량과 선인세 소진율을 즉시 확인해요.</p><ol class="wt-steps"><li><strong>[품목]</strong> 칸에 외서 도서명 일부를 치고 <kbd>Enter</kbd>를 눌러요.</li><li>조회된 행을 <strong>더블클릭</strong>해 [도서별 인세 지급 내역] 팝업을 열어 누적 선인세 차감 내역을 확인해요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 계약서와 과거 엑셀을 뒤질 필요 없이 3초 만에 선인세 소진 현황을 파악해요.</div></div><div class="wt-card" data-track="exc"><div class="wt-card-head"><span class="wt-track-badge wt-track-exc">🟠 예외 대처</span><h3>열 선택기에서 [계약통화]&#183;[선인세(외화)]&#183;[경고사유] 꺼내 이상 건 역추적하기</h3></div><p class="wt-goal">과거 반기 정산에서 경고가 남아 마감된 건이나 외화 환율 적용 내역을 사후 감사해요.</p><ol class="wt-steps"><li>그리드 좌상단 <strong>[☰] → [열 선택기]</strong>에서 <code>원출판사</code>, <code>계약통화</code>, <code>선인세(외화)</code>, <code>적용환율</code>, <code>경고사유</code>를 표로 끌어다 놓아요.</li><li>자동 필터 행의 <code>경고사유</code> 칸에 텍스트를 필터링해 과거 경고 이력이 있던 도서를 추적해요.</li><li><strong>[☰] → [레이아웃 저장]</strong>으로 감사 전용 컬럼 배치를 저장해 둬요.</li></ol><div class="wt-result">✅ <strong>완료 확인:</strong> 외화 계약 조건과 과거 경고 사유를 사후 감사 시 즉시 역추적할 수 있어요.</div></div>
+</section>
+    <section id="sec-examples" class="card qa-box">
+  <div class="sec-head"><h2>★ 예시를 통한 사용법 — 실무 Q&amp;A 완전 정복</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">출판사 인세 담당자분들이 실제 정산 현장에서 가장 자주 묻고 헷갈려하는 질문들을 가상 예시(『하루 10분 공부법』, 김인세, A 에이전시 등)로 명쾌하게 정리했어요.</p>
+  <div class="qa-list"><div class="qa-card"><div class="qa-q">Q1. 하단 푸터의 [보고율] 합계가 왜 합산이 아니라 “평균 72.5%”로 나오나요?</div><div class="qa-a"><p>비율(%)은 더하면 의미가 없기 때문에 현재 필터된 행들의 <strong>평균 보고율</strong>을 자동 계산해 보여주도록 설계했어요.</p></div></div><div class="qa-card"><div class="qa-q">Q2. [실제&#183;보고 표시 모드]에서 “보고만 보기”로 바꿨는데 [시트형 보기]에도 적용되나요?</div><div class="qa-a"><p>표준 목록 탭은 선택한 표시 모드대로 간결하게 보여주고, [시트형 보기] 탭은 결재용 원본 양식 그대로 실제·보고 전체 수식 시트를 유지해요.</p></div></div><div class="qa-card"><div class="qa-q">Q3. 외서 전자책 정산 내역도 여기 같이 나오나요?</div><div class="qa-a"><p>네! [판권구분]을 <code>전체</code>로 두면 외서 종이책·전자책·오디오북이 모두 조회되며, <code>전자책</code>만 골라 볼 수도 있어요.</p></div></div><div class="qa-card"><div class="qa-q">Q4. 과거 반기 정산에 오타가 있는 걸 여기서 발견했어요. 이 화면에서 바로 고칠 수 있나요?</div><div class="qa-a"><p>이 화면은 데이터 보호를 위한 <strong>조회 전용 화면</strong>이에요(숨김 체크만 가능). 금액 수정이 필요하면 <strong>[인세일괄정산 (외서)]</strong>에서 해당 기간을 열어 [마감해제(&M)] → 수정 → 재마감하세요.</p></div></div><div class="qa-card"><div class="qa-q">Q5. 에이전시별로 묶어서 소계를 보고 싶어요!</div><div class="qa-a"><p>그리드 좌상단 <strong>[☰] → [그룹 패널]</strong>을 켠 뒤 <code>에이전시</code> 컬럼 헤더를 상단 그룹 패널로 드래그하세요. 에이전시별 접기/펼치기 소계가 즉시 만들어져요.</p></div></div></div>
+</section>
+    <section id="sec-xref" class="card xref-box">
+  <div class="sec-head"><h2>🔗 연관 도움말 — 이어서 보면 좋은 화면 가이드</h2><a class="back-top" href="#top" onclick="scrollToTop();return false;">↑ 목차</a></div>
+  <p class="lead">이 화면과 데이터·업무가 직접 이어지는 다른 화면의 도움말이에요. 각 카드를 읽고 지금 필요한 도움이 맞는지 확인한 뒤 클릭해 보세요.</p>
+  <div class="xref-grid"><a class="xref-card" href="frm_V11_RoyaltySettlementForeignManage.html#sec-calc"><div class="xref-title">🔗 인세일괄정산 (외서) — 수정&#183;재계산&#183;시뮬레이션 →</div><div class="xref-when">언제 보면 좋을까요? 조회에서 발견한 외서 수치를 수정하거나 새 반기 정산을 작성할 때</div><div class="xref-benefit">보고율 적용, 3대 경고 해결, 핀셋 상계, 1~3안 시뮬레이션 절차를 상세히 안내해요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementCustomerStatusList.html#sec-formula"><div class="xref-title">🔗 도서별 거래처 인세정산현황 →</div><div class="xref-when">언제 보면 좋을까요? 외서 도서별 보고율이 거래처별 매출 피벗에 어떻게 반영되는지 볼 때</div><div class="xref-benefit">서점·거래처별 순매출액 × 보고율 기반 정산금액과 (신고)환산총매출 공식을 설명해요.</div></a><a class="xref-card" href="frm_V11_RoyaltySettlementReportManage.html#sec-templates"><div class="xref-title">🔗 저자 인세보고서 (출력/메일) →</div><div class="xref-when">언제 보면 좋을까요? 외서 정산 결과를 에이전시&#183;원출판사 보고서 양식(T4)으로 출력할 때</div><div class="xref-benefit">외서 전용 보고서 양식 구성과 이메일 발송 방법을 안내해요.</div></a></div>
+</section>
+  </main>
+</div>
+
+<button type="button" class="float-top" onclick="scrollToTop()">↑ 목차</button>
+<script>
+function toggleToc() {
+  var toc = document.getElementById('tocBox');
+  var btn = document.getElementById('btnToggleToc');
+  if (!toc || !btn) return;
+  toc.classList.toggle('collapsed');
+  btn.textContent = toc.classList.contains('collapsed') ? '📑 목차·요약 펼치기 ▾' : '📑 목차·요약 접기 ▴';
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('highlight-jump');
+  void el.offsetWidth;
+  el.classList.add('highlight-jump');
+}
+
+function filterWalkthrough(track, btn) {
+  var tabs = document.querySelectorAll('.wt-tab');
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var cards = document.querySelectorAll('.wt-card');
+  cards.forEach(function(c) {
+    if (track === 'all' || c.getAttribute('data-track') === track) {
+      c.classList.remove('hidden-by-filter');
+    } else {
+      c.classList.add('hidden-by-filter');
+    }
+  });
+}
+
+function runHelpSearch() {
+  var input = document.getElementById('helpSearchInput');
+  var status = document.getElementById('helpSearchStatus');
+  if (!input || !status) return;
+  var q = input.value.trim().toLowerCase();
+  var sections = document.querySelectorAll('section.card');
+  if (!q) {
+    sections.forEach(function(s) { s.classList.remove('hidden-by-filter'); });
+    document.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(el) {
+      el.classList.remove('hidden-by-filter');
+    });
+    status.textContent = '';
+    return;
+  }
+  var hitSections = 0;
+  sections.forEach(function(sec) {
+    var text = sec.textContent.toLowerCase();
+    if (text.indexOf(q) >= 0) {
+      sec.classList.remove('hidden-by-filter');
+      hitSections++;
+      sec.querySelectorAll('.el-table tbody tr, .wt-card, .qa-card, .xref-card').forEach(function(item) {
+        if (item.textContent.toLowerCase().indexOf(q) >= 0) {
+          item.classList.remove('hidden-by-filter');
+        } else {
+          item.classList.add('hidden-by-filter');
+        }
+      });
+    } else {
+      sec.classList.add('hidden-by-filter');
+    }
+  });
+  status.textContent = hitSections + '개 섹션 일치';
+}
+</script>
+</body>
+</html>
